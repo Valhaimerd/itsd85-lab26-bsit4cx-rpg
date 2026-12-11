@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dkw5uf06h6fcd"]
+
+[ext_resource type="Script" path="res://scripts/qa/characters/class_terrain_qa.gd" id="1"]
+
+[node name="ClassTerrainQA" type="Node"]
+script = ExtResource("1")

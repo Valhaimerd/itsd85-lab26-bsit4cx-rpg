@@ -1,0 +1,2696 @@
+{
+  "description": "QA-only phase 1 visual action mapping. Not a production gameplay API; skill actions and casting belong to phase 2.",
+  "classes": {
+    "Warrior": {
+      "default_portrait": {
+        "path": "res://assets/characters/warrior/portraits/RENDERED_WARRIOR_DOUBLEAXE_PORTRAIT_DEFAULT_V1.png",
+        "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Portraits\\RENDERED_WARRIOR_DOUBLEAXE_PORTRAIT_DEFAULT_V1.png",
+        "sha256": "08e6b96ee4b867bc36accf771f5367de2188b07ebac72786f1d6dd8e5e7908bb",
+        "crop": [11, 11, 46, 46]
+      },
+      "class": "Warrior",
+      "registry": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\warrior_double_axe_animations.json",
+      "actions": {
+        "idle": {
+          "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_IDLE.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Idle\\RENDERED_WARRIOR_DOUBLEAXE_IDLE.png",
+          "sha256": "9fb9b5e7ec80d103c9940c79972382e60dea9366299237a951267e05d2006e86",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.idle"
+        },
+        "move": {
+          "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_MOVE_V3.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Move\\RENDERED_WARRIOR_DOUBLEAXE_MOVE_V3.png",
+          "sha256": "8b9bd3d71a6809c64afa81c0835cc3457761bcaf64eb7d810194b0e2548202d8",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": true,
+          "status": "source_approved_export_review_required",
+          "source_record": "review_candidates.walk_body_motion_2026_11_15 (user-selected latest for QA; visual review remains required)"
+        },
+        "jump": {
+          "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_JUMP.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Jump\\RENDERED_WARRIOR_DOUBLEAXE_JUMP.png",
+          "sha256": "b0621f985c1838c5fee078b422d09a2642e91d0053da69b91f52d704c93226f6",
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "animations.jump"
+        },
+        "fall": {
+          "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_FALL.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Fall\\RENDERED_WARRIOR_DOUBLEAXE_FALL.png",
+          "sha256": "4d376b12e6de350c3d109708f97c6d7165027b8af8ec99b769e9a28d8d70fa7a",
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "loop": true,
+          "status": "review_required",
+          "source_record": "animations.fall"
+        },
+        "sneak": {
+          "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_SNEAK_COLOR_V1.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Sneak\\RENDERED_WARRIOR_DOUBLEAXE_SNEAK_COLOR_V1.png",
+          "sha256": "38efa89fd2dfc07f7234cd843f5e27b02fa8860a2f6e668bd4f4ba3ff89249c9",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 8,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "idle_match_maintenance_2026_12_06.sneak (derived from animations.sneak)"
+        },
+        "stand_up": {
+          "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_STAND_UP_COLOR_V1.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Stand Up\\RENDERED_WARRIOR_DOUBLEAXE_STAND_UP_COLOR_V1.png",
+          "sha256": "97272e530577540e6cf74f5f8ced8ba1c6e055e598d448af9899eaf8ca352145",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 8,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "idle_match_maintenance_2026_12_06.stand_up (derived from animations.stand_up)"
+        },
+        "dash": {
+          "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_DASH.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Dash\\RENDERED_WARRIOR_DOUBLEAXE_DASH.png",
+          "sha256": "f31b070693218c684a6af08fed59c4d7aadec41786d8ee097d81c74b0044adb3",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "animations.dash"
+        },
+        "attack": {
+          "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_ATTACK.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Attack\\RENDERED_WARRIOR_DOUBLEAXE_ATTACK.png",
+          "sha256": "247ba4c3d287bbfeb1153286e26a5d495060e98d0f8660b351da7328eb223e1d",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "animations.attack"
+        },
+        "attack_move_forward": {
+          "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_ATTACK_MOVE_FORWARD.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Attack Move Forward\\RENDERED_WARRIOR_DOUBLEAXE_ATTACK_MOVE_FORWARD_COLOR_V1.png",
+          "sha256": "d311e2e69ea047cbeb0e6d4202a07d79a580fa4dc34da260ef2446f183f3a965",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "Character Action Runtime Corrections.json clips.Warrior.attack_move_forward"
+        },
+        "attack_move_backward": {
+          "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_ATTACK_MOVE_BACKWARD.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Attack Move Backward\\RENDERED_WARRIOR_DOUBLEAXE_ATTACK_MOVE_BACKWARD.png",
+          "sha256": "30e72682121665ad28c7b85ba477af266ee5377cc4fbfe125ca7b83976d0115b",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "animations.attack_move_backward"
+        },
+        "attack_airborne": {
+          "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_ATTACK_AIRBORNE.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Attack Airborne\\RENDERED_WARRIOR_DOUBLEAXE_ATTACK_AIRBORNE.png",
+          "sha256": "71440af6b5e592148acba7fb8d52e02295a7e14ea973429992045e62d7eef9c3",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "animations.attack_airborne"
+        },
+        "down": {
+          "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_DOWN.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Downed\\Down\\RENDERED_WARRIOR_DOUBLEAXE_DOWN.png",
+          "sha256": "2005b8f5edc15dd29121e6f5c6e28a70da04532eeda7234dd54ca1691741d634",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "review_candidates.down"
+        },
+        "downed_loop": {
+          "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_DOWNED_LOOP.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Downed\\Downed Loop\\RENDERED_WARRIOR_DOUBLEAXE_DOWNED_LOOP.png",
+          "sha256": "dfdfbeb20cacad2e9dae2ca8a27b07cf0e21f59236f767298224e5ddb7f80645",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "review_required",
+          "source_record": "review_candidates.downed_loop",
+          "qa_grounding": {
+            "reference_row": 58,
+            "alpha_threshold": 128,
+            "visible_bottom_rows": [
+              54,
+              54,
+              54,
+              54,
+              54,
+              54,
+              54,
+              54
+            ],
+            "offset_y_native": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "meaning": "QA-only sprite-local placement; source PNG and playback remain unchanged. Lowest visible pixel is a contact proxy, not verified anatomy."
+          }
+        },
+        "revived": {
+          "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_REVIVED.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Downed\\Revived\\RENDERED_WARRIOR_DOUBLEAXE_REVIVED.png",
+          "sha256": "9914af604fe27c4c3bb2af041565c04ee30f249095f583370c8b34a1f3397b28",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "review_candidates.revived"
+        },
+        "ghost_float": {
+          "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_GHOST_FLOAT.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Ghost\\RENDERED_WARRIOR_DOUBLEAXE_GHOST_FLOAT.png",
+          "sha256": "3d075f33a43e4de6a2eccabf021476c1e4dea7cd1741c652edc030eb28f553be",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "review_required",
+          "source_record": "review_candidates.ghost_float"
+        }
+      },
+      "missing": []
+    },
+    "Rogue": {
+      "default_portrait": {
+        "path": "res://assets/characters/rogue/portraits/RENDERED_ROGUE_DUALDAGGERS_PORTRAIT_DEFAULT_V1.png",
+        "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Portraits\\RENDERED_ROGUE_DUALDAGGERS_PORTRAIT_DEFAULT_V1.png",
+        "sha256": "9975091bad79efa3e34f7033f6084c7ebfc1ef344c464dc3faba697a0427877a",
+        "crop": [16, 12, 43, 43]
+      },
+      "class": "Rogue",
+      "registry": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\rogue_dual_daggers_animations.json",
+      "actions": {
+        "idle": {
+          "path": "res://assets/characters/rogue/RENDERED_ROGUE_DUALDAGGERS_IDLE.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Idle\\RENDERED_ROGUE_DUALDAGGERS_IDLE.png",
+          "sha256": "9b130eeca0688442780d17ec54232db0aeaac7054cf9b8316b7076dfabd63b5a",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "review_required",
+          "source_record": "animations.idle"
+        },
+        "move": {
+          "path": "res://assets/characters/rogue/RENDERED_ROGUE_DUALDAGGERS_MOVE_V3.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Move\\RENDERED_ROGUE_DUALDAGGERS_MOVE_V3.png",
+          "sha256": "b70e1052fa47a68dd8ac0dbd7bc81cb48774a2985206150288a082d89876d138",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": true,
+          "status": "source_approved_export_review_required",
+          "source_record": "review_candidates.walk_body_motion_2026_11_15 (user-selected latest for QA; visual review remains required)"
+        },
+        "jump": {
+          "path": "res://assets/characters/rogue/RENDERED_ROGUE_DUALDAGGERS_JUMP_ALIGN_V2.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Jump\\RENDERED_ROGUE_DUALDAGGERS_JUMP_ALIGN_V2.png",
+          "sha256": "dc4712e8663859c119ff72709a1c17b3286ca13b4022d192bb3b61ec742205ee",
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "animations.jump"
+        },
+        "fall": {
+          "path": "res://assets/characters/rogue/RENDERED_ROGUE_DUALDAGGERS_FALL_ALIGN_V2.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Fall\\RENDERED_ROGUE_DUALDAGGERS_FALL_ALIGN_V2.png",
+          "sha256": "798596af43a2dd409b924d5f884719728ce8ef8e62db77fbf2bda67deec2b966",
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "loop": true,
+          "status": "review_required",
+          "source_record": "animations.fall"
+        },
+        "sneak": {
+          "path": "res://assets/characters/rogue/RENDERED_ROGUE_DUALDAGGERS_SNEAK_IDLE_MATCH_V1.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Sneak\\RENDERED_ROGUE_DUALDAGGERS_SNEAK_IDLE_MATCH_V1.png",
+          "sha256": "fb4afd820acd9498cb90e5f37acba93efbe7b6b84bfbec0550b61bdefcce2007",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 8,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "idle_match_maintenance_2026_12_06.sneak (derived from animations.sneak)"
+        },
+        "stand_up": {
+          "path": "res://assets/characters/rogue/RENDERED_ROGUE_DUALDAGGERS_STAND_UP_IDLE_MATCH_V1.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Stand Up\\RENDERED_ROGUE_DUALDAGGERS_STAND_UP_IDLE_MATCH_V1.png",
+          "sha256": "91dc72a4e7b238242f070502bcf0f3caca78c56680e41d12ffa717c35e2e1623",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 8,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "idle_match_maintenance_2026_12_06.stand_up (derived from animations.stand_up)"
+        },
+        "dash": {
+          "path": "res://assets/characters/rogue/RENDERED_ROGUE_DUALDAGGERS_DASH.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Dash\\RENDERED_ROGUE_DUALDAGGERS_DASH.png",
+          "sha256": "164ec361adc4b8b77d21bb9cec28a792227fafab91f9eeb88c5a197c2592072e",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "animations.dash"
+        },
+        "attack": {
+          "path": "res://assets/characters/rogue/RENDERED_ROGUE_DUALDAGGERS_ATTACK.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Attack\\RENDERED_ROGUE_DUALDAGGERS_ATTACK.png",
+          "sha256": "8ba372757432e8294a7075c8d163c98e0a7cbe436fcb98b96888020474394175",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "animations.attack"
+        },
+        "attack_move_forward": {
+          "path": "res://assets/characters/rogue/RENDERED_ROGUE_DUALDAGGERS_ATTACK_MOVE_FORWARD.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Attack Move Forward\\RENDERED_ROGUE_DUALDAGGERS_ATTACK_MOVE_FORWARD.png",
+          "sha256": "fa8ba6c6bfd03b70b37029447f97df3120d6a82c506c6004baa320f3f9296808",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "animations.attack_move_forward"
+        },
+        "attack_move_backward": {
+          "path": "res://assets/characters/rogue/RENDERED_ROGUE_DUALDAGGERS_ATTACK_MOVE_BACKWARD.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Attack Move Backward\\RENDERED_ROGUE_DUALDAGGERS_ATTACK_MOVE_BACKWARD.png",
+          "sha256": "f95e1176de76cd368b518e6e2485b30dec79597d2dd953e25ad9918513dfda14",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "animations.attack_move_backward"
+        },
+        "attack_airborne": {
+          "path": "res://assets/characters/rogue/RENDERED_ROGUE_DUALDAGGERS_ATTACK_AIRBORNE.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Attack Airborne\\RENDERED_ROGUE_DUALDAGGERS_ATTACK_AIRBORNE.png",
+          "sha256": "c470eb08a579af05e703de83b6bad9a8dde562f8d8ee43e61f2900a78000ca59",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "animations.attack_airborne"
+        },
+        "down": {
+          "path": "res://assets/characters/rogue/RENDERED_ROGUE_DUALDAGGERS_DOWN.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Downed\\Down\\RENDERED_ROGUE_DUALDAGGERS_DOWN_COLOR_V1.png",
+          "sha256": "d7d912e9e1a195666f40114568da8841efc067ee3c66558352f9d4607f594d18",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "Character Action Runtime Corrections.json clips.Rogue.down"
+        },
+        "downed_loop": {
+          "path": "res://assets/characters/rogue/RENDERED_ROGUE_DUALDAGGERS_DOWNED_LOOP_V2.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Downed\\Downed Loop\\RENDERED_ROGUE_DUALDAGGERS_DOWNED_LOOP_V2_COLOR_V1.png",
+          "sha256": "9e35ce3cb65ba1074001e7a45d00609d7abbff9628c65856bd7120a717dec31a",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "source_approved_export_review_required",
+          "source_record": "Character Action Runtime Corrections.json clips.Rogue.downed_loop",
+          "qa_grounding": {
+            "reference_row": 58,
+            "alpha_threshold": 128,
+            "visible_bottom_rows": [
+              60,
+              60,
+              60,
+              60,
+              60,
+              60,
+              60,
+              60
+            ],
+            "offset_y_native": [
+              -2,
+              -2,
+              -2,
+              -2,
+              -2,
+              -2,
+              -2,
+              -2
+            ],
+            "meaning": "QA-only sprite-local placement; source pixels and playback unchanged. Lowest visible pixel is a contact proxy, not verified anatomy."
+          }
+        },
+        "revived": {
+          "path": "res://assets/characters/rogue/RENDERED_ROGUE_DUALDAGGERS_REVIVED_V2.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Downed\\Revived\\RENDERED_ROGUE_DUALDAGGERS_REVIVED_V2_COLOR_V1.png",
+          "sha256": "09ac72987550dc4bea11e7e0ea48313f3f60d0551ff1f44dccafb7a0ace292c4",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "source_approved_export_review_required",
+          "source_record": "Character Action Runtime Corrections.json clips.Rogue.revived",
+          "qa_grounding": {
+            "reference_row": 58,
+            "alpha_threshold": 128,
+            "visible_bottom_rows": [
+              61,
+              61,
+              60,
+              60,
+              58,
+              58,
+              58,
+              58
+            ],
+            "offset_y_native": [
+              -3,
+              -3,
+              -2,
+              -2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "meaning": "QA-only sprite-local placement; source pixels and playback unchanged. Lowest visible pixel is a contact proxy, not verified anatomy."
+          }
+        },
+        "ghost_float": {
+          "path": "res://assets/characters/rogue/RENDERED_ROGUE_DUALDAGGERS_GHOST_FLOAT.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Ghost\\RENDERED_ROGUE_DUALDAGGERS_GHOST_FLOAT.png",
+          "sha256": "45ab91279c11e1f4ee8207ef1af28043ab0ba15ef436a65b5b6e6743562bdc0e",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "review_required",
+          "source_record": "review_candidates.ghost_float"
+        }
+      },
+      "missing": []
+    },
+    "Archer": {
+      "default_portrait": {
+        "path": "res://assets/characters/archer/portraits/RENDERED_ARCHER_BOW_PORTRAIT_DEFAULT_V1.png",
+        "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Portraits\\RENDERED_ARCHER_BOW_PORTRAIT_DEFAULT_V1.png",
+        "sha256": "9f5c1bda819edde9fc9814a3940d6be10ccd21cb4289e081b71b1dae9a551bdc",
+        "crop": [17, 20, 39, 39]
+      },
+      "class": "Archer",
+      "registry": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\archer_bow_animations.json",
+      "actions": {
+        "idle": {
+          "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_IDLE_V10.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Idle\\RENDERED_ARCHER_BOW_IDLE_V10.png",
+          "sha256": "062a3a40fe33f85f10e81ca218d35b7b35ec93d5d20266f90f92ef0657c9ad22",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "approved_source_exported_native_review_required",
+          "source_record": "actions.idle"
+        },
+        "move": {
+          "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_MOVE_V3.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Move\\RENDERED_ARCHER_BOW_MOVE_V3.png",
+          "sha256": "0b253b9305f52a0698d834c328ab1062c79a03be4b1e66bcca57c95b0e44c043",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": true,
+          "status": "source_approved_export_review_required",
+          "source_record": "review_candidates.walk_body_motion_2026_11_15 (user-selected latest for QA; visual review remains required)"
+        },
+        "jump": {
+          "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_JUMP.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Jump\\RENDERED_ARCHER_BOW_JUMP.png",
+          "sha256": "6c79e3875c4b4745f89bd59f0e1658890f104a32b423e7c8813b96a9d8745f60",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "approved_source_exported_review_required",
+          "source_record": "actions.jump"
+        },
+        "fall": {
+          "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_FALL.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Fall\\RENDERED_ARCHER_BOW_FALL.png",
+          "sha256": "b181566f336453a018bf8c6dcd49f081ac7e3581ff386e80ce4e9a496578660c",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 8,
+          "loop": true,
+          "status": "approved_source_exported_review_required",
+          "source_record": "actions.fall"
+        },
+        "sneak": {
+          "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_SNEAK.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Sneak\\RENDERED_ARCHER_BOW_SNEAK.png",
+          "sha256": "1c8302ad02e8be85a7118f9de0db9dbf942b17e1c87c3ea5413e637f87d3e710",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 8,
+          "loop": false,
+          "status": "approved_source_exported_review_required",
+          "source_record": "actions.sneak"
+        },
+        "stand_up": {
+          "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_STAND_UP.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Stand Up\\RENDERED_ARCHER_BOW_STAND_UP.png",
+          "sha256": "71042111dd2ded8d3b2cddc8af75356928042f473924d699e6d6700fd06a95b0",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 8,
+          "loop": false,
+          "status": "approved_source_exported_review_required",
+          "source_record": "actions.stand_up"
+        },
+        "dash": {
+          "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_DASH.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Dash\\RENDERED_ARCHER_BOW_DASH.png",
+          "sha256": "9a24129e5494e4fc8f52ffba6f2278df6c5bb2916f450b2050e0776f2319308b",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "approved_source_exported_native_review_required",
+          "source_record": "actions.dash"
+        },
+        "kick": {
+          "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_KICK_V2.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Kick\\RENDERED_ARCHER_BOW_KICK_V2.png",
+          "sha256": "ccd295c115a73dcf35d625bd35e0b8eff0171a1dedccbec73e151f15874846a0",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "approved_source_exported_review_required",
+          "source_record": "actions.kick"
+        },
+        "bow_draw": {
+          "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_BOW_DRAW.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Bow Draw\\RENDERED_ARCHER_BOW_BOW_DRAW.png",
+          "sha256": "b6d815726aed49ae8f9307883e4f9ea362d15045b3039e6e9fdc1ae0bfbb4f22",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "approved_source_exported_review_required",
+          "source_record": "actions.bow_draw"
+        },
+        "aim_hold_forward": {
+          "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_AIM_HOLD_FORWARD_V2.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Aim Hold Forward\\RENDERED_ARCHER_BOW_AIM_HOLD_FORWARD_V2.png",
+          "sha256": "3bd299f17ef05e5772d311d4d72082c3b123ae14523f67432fe99b73838b143c",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "approved_source_exported_review_required",
+          "source_record": "actions.aim_hold_forward"
+        },
+        "aim_hold_up": {
+          "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_AIM_HOLD_UP.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Aim Hold Up\\RENDERED_ARCHER_BOW_AIM_HOLD_UP.png",
+          "sha256": "7d590e7056f73f2352764e0c20766737c46c3c9d7ec2a01a23f899b589677cb3",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "approved_source_exported_review_required",
+          "source_record": "actions.aim_hold_up"
+        },
+        "aim_hold_down": {
+          "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_AIM_HOLD_DOWN.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Aim Hold Down\\RENDERED_ARCHER_BOW_AIM_HOLD_DOWN.png",
+          "sha256": "453b3e96acf90fdd6d8c895b456da314b068c860236d2c154b97dff47ac907f7",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "approved_source_exported_review_required",
+          "source_record": "actions.aim_hold_down"
+        },
+        "bow_release": {
+          "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_BOW_RELEASE.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Bow Release\\RENDERED_ARCHER_BOW_BOW_RELEASE.png",
+          "sha256": "c0e171cc437e8914f51227dd6633eb87d0b8368b3fa43995d035131d5d9709e6",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "approved_source_exported_review_required",
+          "source_record": "actions.bow_release"
+        },
+        "down": {
+          "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_DOWN.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Downed\\Down\\RENDERED_ARCHER_BOW_DOWN.png",
+          "sha256": "680af5ffa9d8cbfdb6384e2daabb8d6e89b9b534a9799b5c43c30875db907b6b",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "review_candidates.down"
+        },
+        "downed_loop": {
+          "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_DOWNED_LOOP_V2.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Downed\\Downed Loop\\RENDERED_ARCHER_BOW_DOWNED_LOOP_V2.png",
+          "sha256": "65c493aaad6281e3126b25aff7c6c464daba5371688509a27686c22da232f6db",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "source_approved_export_review_required",
+          "source_record": "review_candidates.downed_loop (V2 selected for QA, 17 November 2026)",
+          "qa_grounding": {
+            "reference_row": 58,
+            "alpha_threshold": 128,
+            "visible_bottom_rows": [
+              59,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59
+            ],
+            "offset_y_native": [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "meaning": "QA-only sprite-local placement; source pixels and playback unchanged. Lowest visible pixel is a contact proxy, not verified anatomy."
+          }
+        },
+        "revived": {
+          "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_REVIVED_V2.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Downed\\Revived\\RENDERED_ARCHER_BOW_REVIVED_V2.png",
+          "sha256": "24226260dd7e7f45645ad321f33d95d958fc6c1e5a1cafc4f681c54911ea473a",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "source_approved_export_review_required",
+          "source_record": "review_candidates.revived (V2 selected for QA, 17 November 2026)",
+          "qa_grounding": {
+            "reference_row": 58,
+            "alpha_threshold": 128,
+            "visible_bottom_rows": [
+              59,
+              59,
+              59,
+              58,
+              57,
+              56,
+              57,
+              57
+            ],
+            "offset_y_native": [
+              -1,
+              -1,
+              -1,
+              0,
+              1,
+              2,
+              1,
+              1
+            ],
+            "meaning": "QA-only sprite-local placement; source pixels and playback unchanged. Lowest visible pixel is a contact proxy, not verified anatomy."
+          }
+        },
+        "ghost_float": {
+          "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_GHOST_FLOAT.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Ghost\\RENDERED_ARCHER_BOW_GHOST_FLOAT.png",
+          "sha256": "bcd1831dd36993476bec169e7b987e86bcfbbb2b09d8e4cb17e9e7b81b4a813c",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "review_required",
+          "source_record": "review_candidates.ghost_float"
+        }
+      },
+      "missing": []
+    },
+    "Paladin": {
+      "default_portrait": {
+        "path": "res://assets/characters/paladin/portraits/RENDERED_PALADIN_MACESHIELD_PORTRAIT_DEFAULT_V1.png",
+        "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Portraits\\RENDERED_PALADIN_MACESHIELD_PORTRAIT_DEFAULT_V1.png",
+        "sha256": "4d32fa2d19185bd0ddacecf15aaadd8b6f1122cdec841d5c0a72df8a1d296c9d",
+        "crop": [11, 8, 44, 44]
+      },
+      "class": "Paladin",
+      "registry": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\paladin_mace_shield_animations.json",
+      "actions": {
+        "idle": {
+          "path": "res://assets/characters/paladin/RENDERED_PALADIN_MACESHIELD_IDLE.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Idle\\RENDERED_PALADIN_MACESHIELD_IDLE_VISOR_BLUE_V1.png",
+          "sha256": "e9512c1a3cbfcbbfa5a081be7cf285fac6f0b8c7f60b04583dd9c4726095b498",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "review_required",
+          "source_record": "Character Action Runtime Corrections.json clips.Paladin.idle"
+        },
+        "move": {
+          "path": "res://assets/characters/paladin/RENDERED_PALADIN_MACESHIELD_MOVE_V7.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Move\\RENDERED_PALADIN_MACESHIELD_MOVE_V7_VISOR_BLUE_V1.png",
+          "sha256": "fe0b2c36d5fc99a643b0a1c46dbd0079161a21e7a77df0912bb38543bf7ecfb8",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": true,
+          "status": "source_approved_export_review_required",
+          "source_record": "Character Action Runtime Corrections.json clips.Paladin.move"
+        },
+        "jump": {
+          "path": "res://assets/characters/paladin/RENDERED_PALADIN_MACESHIELD_JUMP.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Jump\\RENDERED_PALADIN_MACESHIELD_JUMP_VISOR_BLUE_V1.png",
+          "sha256": "fc985ae727f52f096526788c67abc89d82ba92b68625514bba1bb6d571a90951",
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "Character Action Runtime Corrections.json clips.Paladin.jump"
+        },
+        "fall": {
+          "path": "res://assets/characters/paladin/RENDERED_PALADIN_MACESHIELD_FALL.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Fall\\RENDERED_PALADIN_MACESHIELD_FALL_VISOR_BLUE_V1.png",
+          "sha256": "fc44a5b52fb1d1f274dd429bb587f6e6e9c02266d9280f283d047f6ba0dea390",
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "loop": true,
+          "status": "review_required",
+          "source_record": "Character Action Runtime Corrections.json clips.Paladin.fall"
+        },
+        "sneak": {
+          "path": "res://assets/characters/paladin/RENDERED_PALADIN_MACESHIELD_SNEAK.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Sneak\\RENDERED_PALADIN_MACESHIELD_SNEAK_VISOR_BLUE_V1.png",
+          "sha256": "ce2a2a194ac7deee5d3882abe59fb74335615e02b2b7738b762f5172b4cf17cc",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 8,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "Character Action Runtime Corrections.json clips.Paladin.sneak"
+        },
+        "stand_up": {
+          "path": "res://assets/characters/paladin/RENDERED_PALADIN_MACESHIELD_STAND_UP.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Stand Up\\RENDERED_PALADIN_MACESHIELD_STAND_UP_VISOR_BLUE_V1.png",
+          "sha256": "e295b288e6de94c5efc3756fb57e18610b4b8da20864b7591d92ab7dd7267d24",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 8,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "Character Action Runtime Corrections.json clips.Paladin.stand_up"
+        },
+        "dash": {
+          "path": "res://assets/characters/paladin/RENDERED_PALADIN_MACESHIELD_DASH.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Dash\\RENDERED_PALADIN_MACESHIELD_DASH_VISOR_BLUE_V1.png",
+          "sha256": "88edcc1dc2a97e7a6971c46c36fc0e317744f30aec5558607171d388deb3c62b",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "Character Action Runtime Corrections.json clips.Paladin.dash"
+        },
+        "attack": {
+          "path": "res://assets/characters/paladin/RENDERED_PALADIN_MACESHIELD_ATTACK.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Attack\\RENDERED_PALADIN_MACESHIELD_ATTACK_VISOR_BLUE_V1.png",
+          "sha256": "b0889a3d6eb768c91bd8528779e9c9bf35d2cf3b44a3e70b0fae7cd84af7a417",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "Character Action Runtime Corrections.json clips.Paladin.attack"
+        },
+        "attack_move_forward": {
+          "path": "res://assets/characters/paladin/RENDERED_PALADIN_MACESHIELD_ATTACK_MOVE_FORWARD.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Attack Move Forward\\RENDERED_PALADIN_MACESHIELD_ATTACK_MOVE_FORWARD_VISOR_BLUE_V1.png",
+          "sha256": "a1500b15d9bf06d8ab5c0e5300a82aa81cc47c94b2934ef013abd36b7f5c4f34",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "Character Action Runtime Corrections.json clips.Paladin.attack_move_forward"
+        },
+        "attack_move_backward": {
+          "path": "res://assets/characters/paladin/RENDERED_PALADIN_MACESHIELD_ATTACK_MOVE_BACKWARD_V2.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Attack Move Backward\\RENDERED_PALADIN_MACESHIELD_ATTACK_MOVE_BACKWARD_V2_VISOR_BLUE_V1.png",
+          "sha256": "f70a36a791056f04014bb6d868dde8b68c5bc37b01c7f4fcd9128ea61d9a9889",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "Character Action Runtime Corrections.json clips.Paladin.attack_move_backward"
+        },
+        "attack_airborne": {
+          "path": "res://assets/characters/paladin/RENDERED_PALADIN_MACESHIELD_ATTACK_AIRBORNE.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Attack Airborne\\RENDERED_PALADIN_MACESHIELD_ATTACK_AIRBORNE_VISOR_BLUE_V1.png",
+          "sha256": "0168adeb572dbb0f2ec35dcfcbc0081ac5e308f1b570acf3797f788ea82d3449",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "Character Action Runtime Corrections.json clips.Paladin.attack_airborne"
+        },
+        "down": {
+          "path": "res://assets/characters/paladin/RENDERED_PALADIN_MACESHIELD_DOWN.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Downed\\Down\\RENDERED_PALADIN_MACESHIELD_DOWN_VISOR_BLUE_V1.png",
+          "sha256": "ecf44d24aff637cd0f06a969f8dc34c018b322cd74d2c86e007fb8fd98313325",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "Character Action Runtime Corrections.json clips.Paladin.down"
+        },
+        "downed_loop": {
+          "path": "res://assets/characters/paladin/RENDERED_PALADIN_MACESHIELD_DOWNED_LOOP.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Downed\\Downed Loop\\RENDERED_PALADIN_MACESHIELD_DOWNED_LOOP.png",
+          "sha256": "39162e116deac1c583f63e630fdb8a2cc1a0282c84ffb74899e931e4915b368b",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "review_required",
+          "source_record": "review_candidates.downed_loop",
+          "qa_grounding": {
+            "reference_row": 58,
+            "alpha_threshold": 128,
+            "visible_bottom_rows": [
+              51,
+              51,
+              51,
+              51,
+              51,
+              51,
+              51,
+              51
+            ],
+            "offset_y_native": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "meaning": "QA-only sprite-local placement; source PNG and playback remain unchanged. Lowest visible pixel is a contact proxy, not verified anatomy."
+          }
+        },
+        "revived": {
+          "path": "res://assets/characters/paladin/RENDERED_PALADIN_MACESHIELD_REVIVED.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Downed\\Revived\\RENDERED_PALADIN_MACESHIELD_REVIVED_VISOR_BLUE_V1.png",
+          "sha256": "e0ab245064cab755725c0624d692a11c2d340f47eca5c77996d626b2b989ee48",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "Character Action Runtime Corrections.json clips.Paladin.revived"
+        },
+        "ghost_float": {
+          "path": "res://assets/characters/paladin/RENDERED_PALADIN_MACESHIELD_GHOST_FLOAT.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Ghost\\RENDERED_PALADIN_MACESHIELD_GHOST_FLOAT.png",
+          "sha256": "a7e5ab75b0b9f0ee2a9aba850cb0bd42d99b079f787a3090a0f564f396b9a089",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "review_required",
+          "source_record": "review_candidates.ghost_float"
+        }
+      },
+      "missing": []
+    },
+    "Priest": {
+      "default_portrait": {
+        "path": "res://assets/characters/priest/portraits/RENDERED_PRIEST_STAFF_PORTRAIT_DEFAULT_V1.png",
+        "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Portraits\\RENDERED_PRIEST_STAFF_PORTRAIT_DEFAULT_V1.png",
+        "sha256": "c39e66d292c0ffaab7bbeadecb3ea9d3f47bad412b3f9b299dde3a10de1510b4",
+        "crop": [14, 13, 42, 42]
+      },
+      "class": "Priest",
+      "registry": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\priest_staff_animations.json",
+      "actions": {
+        "idle": {
+          "path": "res://assets/characters/priest/RENDERED_PRIEST_STAFF_IDLE_V3.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Idle\\RENDERED_PRIEST_STAFF_IDLE_V3.png",
+          "sha256": "ec244256a6d1a0c544dc5d7ff9b2a03feeddc392788685031f9d95a8290ec278",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.idle"
+        },
+        "move": {
+          "path": "res://assets/characters/priest/RENDERED_PRIEST_STAFF_MOVE_V17.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Move\\RENDERED_PRIEST_STAFF_MOVE_V17.png",
+          "sha256": "8ff38fcf8f4140368e41e2ce6468467801f290b7e6a16192748359b69fcb2c9e",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": true,
+          "status": "source_approved_export_review_required",
+          "source_record": "review_candidates.walk_body_motion_2026_11_15 (user-selected latest for QA; visual review remains required)"
+        },
+        "jump": {
+          "path": "res://assets/characters/priest/RENDERED_PRIEST_STAFF_JUMP_V4.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Jump\\RENDERED_PRIEST_STAFF_JUMP_V4.png",
+          "sha256": "8ebb9d08cd06f6cebcc6db7751ecde75114ca07aa64c7cf8b249808ce9920f14",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 20,
+          "loop": false,
+          "status": "source_approved_export_review_required",
+          "source_record": "exports.jump V4 (selected for isolated QA; visible smoothness and transitions require review)"
+        },
+        "fall": {
+          "path": "res://assets/characters/priest/RENDERED_PRIEST_STAFF_FALL_V2.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Fall\\RENDERED_PRIEST_STAFF_FALL_V2.png",
+          "sha256": "92c4f72e4dbb55dedb8b1f009221a370db5f3741fb2b229b95da1be8b17755af",
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "loop": true,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.fall"
+        },
+        "sneak": {
+          "path": "res://assets/characters/priest/RENDERED_PRIEST_STAFF_SNEAK_V4.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Sneak\\RENDERED_PRIEST_STAFF_SNEAK_V4.png",
+          "sha256": "f5347958e8fe119c007409362b93653d160baa906b9475d41ef21fadfab391fc",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 8,
+          "loop": false,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.sneak"
+        },
+        "stand_up": {
+          "path": "res://assets/characters/priest/RENDERED_PRIEST_STAFF_STAND_UP_V7.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Stand Up\\RENDERED_PRIEST_STAFF_STAND_UP_V7.png",
+          "sha256": "eacdedbd7c47f43137d582572042d1f61f9770208cf97550a754849f6a2ffa3b",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 8,
+          "loop": false,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.stand_up"
+        },
+        "dash": {
+          "path": "res://assets/characters/priest/RENDERED_PRIEST_STAFF_DASH.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Dash\\RENDERED_PRIEST_STAFF_DASH.png",
+          "sha256": "fb2e543e6f81d2f32bd5f4f18267c3c19dbc3c4f33102cbb1afe4fcd1b805981",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "animations.dash"
+        },
+        "attack": {
+          "path": "res://assets/characters/priest/RENDERED_PRIEST_STAFF_ATTACK_V3.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Attack\\RENDERED_PRIEST_STAFF_ATTACK_V3.png",
+          "sha256": "1d485b53021ef577d8eb928da761a485414b123f755c0ba4ef0a2cffeb472ab4",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.attack"
+        },
+        "attack_move_backward": {
+          "path": "res://assets/characters/priest/RENDERED_PRIEST_STAFF_ATTACK_MOVE_BACKWARD_V1.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Attack Move Backward\\RENDERED_PRIEST_STAFF_ATTACK_MOVE_BACKWARD_V1.png",
+          "sha256": "a0290f046f25ebadd73312b5c9fefb866efe16e8143c05f291af75c5fc0ceadc",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 8,
+          "loop": true,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.attack_move_backward"
+        },
+        "down": {
+          "path": "res://assets/characters/priest/RENDERED_PRIEST_STAFF_DOWN.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Downed\\Down\\RENDERED_PRIEST_STAFF_DOWN.png",
+          "sha256": "aab70b379cb301cd371681cbc6b700dc9855b2d10c876c9612702b6048e51c1b",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "review_candidates.down"
+        },
+        "downed_loop": {
+          "path": "res://assets/characters/priest/RENDERED_PRIEST_STAFF_DOWNED_LOOP.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Downed\\Downed Loop\\RENDERED_PRIEST_STAFF_DOWNED_LOOP.png",
+          "sha256": "d888426c61cee26b8d697c977e3d20936c9634e73fbdef00e00533b7aba9fd48",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "review_required",
+          "source_record": "review_candidates.downed_loop",
+          "qa_grounding": {
+            "reference_row": 58,
+            "alpha_threshold": 128,
+            "visible_bottom_rows": [
+              49,
+              49,
+              49,
+              49,
+              48,
+              48,
+              48,
+              48
+            ],
+            "offset_y_native": [
+              9,
+              9,
+              9,
+              9,
+              10,
+              10,
+              10,
+              10
+            ],
+            "meaning": "QA-only sprite-local placement; source PNG and playback remain unchanged. Lowest visible pixel is a contact proxy, not verified anatomy."
+          }
+        },
+        "revived": {
+          "path": "res://assets/characters/priest/RENDERED_PRIEST_STAFF_REVIVED.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Downed\\Revived\\RENDERED_PRIEST_STAFF_REVIVED.png",
+          "sha256": "9cfe2ab9604303db912b6cc843b9824627e6a3f25e87902f8898d0e6723f39d4",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "review_candidates.revived"
+        },
+        "ghost_float": {
+          "path": "res://assets/characters/priest/RENDERED_PRIEST_STAFF_GHOST_FLOAT.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Ghost\\RENDERED_PRIEST_STAFF_GHOST_FLOAT.png",
+          "sha256": "98eb7a633908b3ab2a6b858b12fad078f3f18149bbe3f44341468401d8a1e414",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "review_required",
+          "source_record": "review_candidates.ghost_float"
+        },
+        "attack_move_forward": {
+          "path": "res://assets/characters/priest/RENDERED_PRIEST_STAFF_ATTACK_MOVE_FORWARD_V2.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Attack Move Forward\\RENDERED_PRIEST_STAFF_ATTACK_MOVE_FORWARD_V2.png",
+          "sha256": "72951fb4f7b96900f3855001caeb7b953b909dcb75e6e5011f1b74c06c044589",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 8,
+          "loop": true,
+          "status": "source_approved_export_review_required",
+          "source_record": "exports.attack_move_forward (selected in isolated Godot QA; review required)"
+        }
+      },
+      "missing": []
+    },
+    "FireMage": {
+      "default_portrait": {
+        "path": "res://assets/characters/fire_mage/portraits/RENDERED_FIREMAGE_STAFF_PORTRAIT_DEFAULT_V1.png",
+        "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Portraits\\RENDERED_FIREMAGE_STAFF_PORTRAIT_DEFAULT_V1.png",
+        "sha256": "59ad1ae5da663321e770ac200c7d2bb729a5bf95e7df064fd06e01d2609f12ce",
+        "crop": [17, 15, 40, 40]
+      },
+      "class": "Fire Mage",
+      "registry": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\fire_mage_staff_animations.json",
+      "actions": {
+        "idle": {
+          "path": "res://assets/characters/fire_mage/RENDERED_FIREMAGE_STAFF_IDLE_COLOR_V2.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Idle\\RENDERED_FIREMAGE_STAFF_IDLE_COLOR_V2.png",
+          "sha256": "cdb85c904faae3cd1ffa0030599e528f5b86c039931413da204a6f8f7b9f9ebc",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.idle"
+        },
+        "move": {
+          "path": "res://assets/characters/fire_mage/RENDERED_FIREMAGE_STAFF_MOVE_V4.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Move\\RENDERED_FIREMAGE_STAFF_MOVE_V4_COLOR_V2.png",
+          "sha256": "9c1ae28a166d5877be12449fc8d664b488fae3bf6602b1fc66fe185952067f21",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": true,
+          "status": "source_approved_export_review_required",
+          "source_record": "Character Action Runtime Corrections.json clips.FireMage.move",
+          "qa_grounding": {
+            "reference_row": 58,
+            "alpha_threshold": 128,
+            "visible_bottom_rows": [
+              54,
+              54,
+              54,
+              54,
+              54,
+              54,
+              54,
+              54
+            ],
+            "offset_y_native": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "meaning": "QA-only uniform sprite-local walk offset; approved source, native pixels and playback remain unchanged. Visible bottom is a contact proxy."
+          }
+        },
+        "jump": {
+          "path": "res://assets/characters/fire_mage/RENDERED_FIREMAGE_STAFF_JUMP_COLOR_V2.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Jump\\RENDERED_FIREMAGE_STAFF_JUMP_COLOR_V2.png",
+          "sha256": "cf3794f84264d84ebcbcb28f62b915eccd21844396879f5668dabaa899849805",
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.jump"
+        },
+        "fall": {
+          "path": "res://assets/characters/fire_mage/RENDERED_FIREMAGE_STAFF_FALL_COLOR_V2.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Fall\\RENDERED_FIREMAGE_STAFF_FALL_COLOR_V2.png",
+          "sha256": "62bf0d58dfe36c460ab000ff906a70185eac50a4aa2b19d9bdb47d82a1c85bbe",
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "loop": true,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.fall"
+        },
+        "sneak": {
+          "path": "res://assets/characters/fire_mage/RENDERED_FIREMAGE_STAFF_SNEAK_COLOR_V2.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Sneak\\RENDERED_FIREMAGE_STAFF_SNEAK_COLOR_V2.png",
+          "sha256": "d840d033b1d3f27d2ddde9fbe62edeebac2a8e3882fb06aa5b398246752006cf",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 8,
+          "loop": false,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.sneak"
+        },
+        "stand_up": {
+          "path": "res://assets/characters/fire_mage/RENDERED_FIREMAGE_STAFF_STAND_UP_COLOR_V2.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Stand Up\\RENDERED_FIREMAGE_STAFF_STAND_UP_COLOR_V2.png",
+          "sha256": "b3743eb6385b1d005a26cf235c0120cac1d90fce58dbc66e6c641a1d1f81569d",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 8,
+          "loop": false,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.stand_up"
+        },
+        "dash": {
+          "path": "res://assets/characters/fire_mage/RENDERED_FIREMAGE_STAFF_DASH.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Dash\\RENDERED_FIREMAGE_STAFF_DASH_COLOR_V2.png",
+          "sha256": "ccc8fe4bf3b142194e29881b7add702fc8bcaa9303551fc1a7b0f90c9cb7d9cf",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "Character Action Runtime Corrections.json clips.FireMage.dash"
+        },
+        "attack": {
+          "path": "res://assets/characters/fire_mage/RENDERED_FIREMAGE_STAFF_ATTACK_V5_COLOR_V2.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Attack\\RENDERED_FIREMAGE_STAFF_ATTACK_V5_COLOR_V2.png",
+          "sha256": "55e541b03c472514a464c9c13d01fbacbc28283796434ab2d44e4a3da653b71a",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "active",
+          "source_record": "animations.attack"
+        },
+        "attack_move_forward": {
+          "path": "res://assets/characters/fire_mage/RENDERED_FIREMAGE_STAFF_ATTACK_MOVE_FORWARD_COLOR_V2.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Attack Move Forward\\RENDERED_FIREMAGE_STAFF_ATTACK_MOVE_FORWARD_COLOR_V2.png",
+          "sha256": "11563b2bc530346bf4fc7d9f5638553d75cbe2e0ad119c59d03a52ea9f3420f6",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": true,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.attack_move_forward"
+        },
+        "attack_move_backward": {
+          "path": "res://assets/characters/fire_mage/RENDERED_FIREMAGE_STAFF_ATTACK_MOVE_BACKWARD_COLOR_V2.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Attack Move Backward\\RENDERED_FIREMAGE_STAFF_ATTACK_MOVE_BACKWARD_COLOR_V2.png",
+          "sha256": "f562f30321502823430fc69e515523bff2466b15a93797b6b6fc428bbfd3b4ea",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": true,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.attack_move_backward"
+        },
+        "down": {
+          "path": "res://assets/characters/fire_mage/RENDERED_FIREMAGE_STAFF_DOWN.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Downed\\Down\\RENDERED_FIREMAGE_STAFF_DOWN_COLOR_V2.png",
+          "sha256": "e3470df9546d5f3e0c60435ae338d782be50cdc440eadb4622170f030eb24d01",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "Character Action Runtime Corrections.json clips.FireMage.down",
+          "qa_grounding": {
+            "reference_row": 58,
+            "alpha_threshold": 128,
+            "visible_bottom_rows": [
+              55,
+              55,
+              56,
+              56,
+              55,
+              55,
+              55,
+              55
+            ],
+            "offset_y_native": [
+              3,
+              3,
+              2,
+              2,
+              3,
+              3,
+              3,
+              3
+            ],
+            "meaning": "QA-only down/revive placement after source-frame inspection; visible bottom is a contact proxy, not verified anatomy. Artwork and physics are unchanged."
+          }
+        },
+        "downed_loop": {
+          "path": "res://assets/characters/fire_mage/RENDERED_FIREMAGE_STAFF_DOWNED_LOOP.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Downed\\Downed Loop\\RENDERED_FIREMAGE_STAFF_DOWNED_LOOP_COLOR_V2.png",
+          "sha256": "b9a3968b37efb89d50715eb3c8d566ef64b984cd8ce23887646b26f822af3237",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "review_required",
+          "source_record": "Character Action Runtime Corrections.json clips.FireMage.downed_loop",
+          "qa_grounding": {
+            "reference_row": 58,
+            "alpha_threshold": 128,
+            "visible_bottom_rows": [
+              51,
+              51,
+              51,
+              51,
+              51,
+              51,
+              51,
+              51
+            ],
+            "offset_y_native": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "meaning": "QA-only sprite-local placement; source PNG and playback remain unchanged. Lowest visible pixel is a contact proxy, not verified anatomy."
+          }
+        },
+        "revived": {
+          "path": "res://assets/characters/fire_mage/RENDERED_FIREMAGE_STAFF_REVIVED.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Downed\\Revived\\RENDERED_FIREMAGE_STAFF_REVIVED_COLOR_V2.png",
+          "sha256": "19bd382eee7876c9c232ed27db6c61ac7efa6100cc86418d152ae76176cb8576",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "Character Action Runtime Corrections.json clips.FireMage.revived",
+          "qa_grounding": {
+            "reference_row": 58,
+            "alpha_threshold": 128,
+            "visible_bottom_rows": [
+              54,
+              54,
+              54,
+              54,
+              53,
+              53,
+              53,
+              53
+            ],
+            "offset_y_native": [
+              4,
+              4,
+              4,
+              4,
+              5,
+              5,
+              5,
+              5
+            ],
+            "meaning": "QA-only down/revive placement after source-frame inspection; visible bottom is a contact proxy, not verified anatomy. Artwork and physics are unchanged."
+          }
+        },
+        "ghost_float": {
+          "path": "res://assets/characters/fire_mage/RENDERED_FIREMAGE_STAFF_GHOST_FLOAT.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Ghost\\RENDERED_FIREMAGE_STAFF_GHOST_FLOAT.png",
+          "sha256": "219ba4fa62615b27cc8df988e0cd2c820098d7281b354c96802b41d320730d69",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "review_required",
+          "source_record": "review_candidates.ghost_float"
+        }
+      },
+      "missing": []
+    },
+    "FrostMage": {
+      "default_portrait": {
+        "path": "res://assets/characters/frost_mage/portraits/RENDERED_FROSTMAGE_STAFF_PORTRAIT_DEFAULT_V1.png",
+        "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Portraits\\RENDERED_FROSTMAGE_STAFF_PORTRAIT_DEFAULT_V1.png",
+        "sha256": "bb9a2f40d941de60ea03be1899df2f930082d2edef9d3b5480c1ef44e2edeafb",
+        "crop": [17, 18, 40, 40]
+      },
+      "class": "Frost Mage",
+      "registry": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\frost_mage_staff_animations.json",
+      "actions": {
+        "idle": {
+          "path": "res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_IDLE.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Idle\\RENDERED_FROSTMAGE_STAFF_IDLE.png",
+          "sha256": "f7ede8088ebe97cf77ee3224e5e7cb265b4bf11c08aec2276b6c4941fc347a91",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.idle"
+        },
+        "move": {
+          "path": "res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_MOVE_V4.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Move\\RENDERED_FROSTMAGE_STAFF_MOVE_V4.png",
+          "sha256": "5ba138addbc323349a1722eab50098ab23c694419ddb0216ab77c8f4a877b977",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": true,
+          "status": "source_approved_export_review_required",
+          "source_record": "review_candidates.walk_body_motion_2026_11_15 (user-selected latest for QA; visual review remains required)"
+        },
+        "jump": {
+          "path": "res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_JUMP_V3.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Jump\\RENDERED_FROSTMAGE_STAFF_JUMP_V3.png",
+          "sha256": "45eca4d5bd0653a927a9ecc47ed777bb31a899ae53c6f5b686393c8dbe91f184",
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.jump"
+        },
+        "fall": {
+          "path": "res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_FALL_V3.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Fall\\RENDERED_FROSTMAGE_STAFF_FALL_V3.png",
+          "sha256": "25e393e3edc79602fc5ca302a391a96483200fa25727e3a71149f0a3bd8c7408",
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "loop": true,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.fall"
+        },
+        "sneak": {
+          "path": "res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_SNEAK.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Sneak\\RENDERED_FROSTMAGE_STAFF_SNEAK.png",
+          "sha256": "89e23c0e0b97d302b046bc58d6f2f57302a279fc14b60b64fe00c11faae137f3",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 8,
+          "loop": false,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.sneak"
+        },
+        "stand_up": {
+          "path": "res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_STAND_UP.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Stand Up\\RENDERED_FROSTMAGE_STAFF_STAND_UP.png",
+          "sha256": "37ca147eb09025f2c2eec3beb122da82bdff4f3a6f74838ab3f30f058878cf72",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 8,
+          "loop": false,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.stand_up"
+        },
+        "dash": {
+          "path": "res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_DASH.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Dash\\RENDERED_FROSTMAGE_STAFF_DASH.png",
+          "sha256": "be6ad24470150ae03fa855892d68fdeab3eb550e3f2e5f09e250f8bb54ea2a4d",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "animations.dash"
+        },
+        "attack": {
+          "path": "res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_ATTACK.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Attack\\RENDERED_FROSTMAGE_STAFF_ATTACK.png",
+          "sha256": "6bde78b05405e0dfea665e4ed94390c5cc51bc29cc2ae7e167fc167180d19c36",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.attack"
+        },
+        "attack_move_forward": {
+          "path": "res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_ATTACK_MOVE_FORWARD.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Attack Move Forward\\RENDERED_FROSTMAGE_STAFF_ATTACK_MOVE_FORWARD.png",
+          "sha256": "1900c1d3e555fca78e4854f016a5abe19afe4cf2d0ce32760934bb5b5bf386a0",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": true,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.attack_move_forward"
+        },
+        "attack_move_backward": {
+          "path": "res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_ATTACK_MOVE_BACKWARD.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Attack Move Backward\\RENDERED_FROSTMAGE_STAFF_ATTACK_MOVE_BACKWARD.png",
+          "sha256": "d6cfea14e375bc21978073c79f1366ad34bb883da817b7aa38d430dceebd03c8",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": true,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.attack_move_backward"
+        },
+        "down": {
+          "path": "res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_DOWN.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Downed\\Down\\RENDERED_FROSTMAGE_STAFF_DOWN.png",
+          "sha256": "658bb89f4191ae855fb49da5c7b381720ed4dfb0d0a4a706a31e0dbe22aa7d32",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "review_candidates.down",
+          "qa_grounding": {
+            "reference_row": 58,
+            "alpha_threshold": 128,
+            "visible_bottom_rows": [
+              53,
+              54,
+              55,
+              56,
+              54,
+              54,
+              55,
+              55
+            ],
+            "offset_y_native": [
+              5,
+              4,
+              3,
+              2,
+              4,
+              4,
+              3,
+              3
+            ],
+            "meaning": "QA-only down/revive placement after source-frame inspection; visible bottom is a contact proxy, not verified anatomy. Artwork and physics are unchanged."
+          }
+        },
+        "downed_loop": {
+          "path": "res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_DOWNED_LOOP.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Downed\\Downed Loop\\RENDERED_FROSTMAGE_STAFF_DOWNED_LOOP.png",
+          "sha256": "1d6ae618d71ef05da83be5c50324290a84dc549439a0ae0f7a84d30730f18b61",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "review_required",
+          "source_record": "review_candidates.downed_loop",
+          "qa_grounding": {
+            "reference_row": 58,
+            "alpha_threshold": 128,
+            "visible_bottom_rows": [
+              53,
+              53,
+              53,
+              53,
+              53,
+              53,
+              53,
+              53
+            ],
+            "offset_y_native": [
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5
+            ],
+            "meaning": "QA-only sprite-local placement; source PNG and playback remain unchanged. Lowest visible pixel is a contact proxy, not verified anatomy."
+          }
+        },
+        "revived": {
+          "path": "res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_REVIVED.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Downed\\Revived\\RENDERED_FROSTMAGE_STAFF_REVIVED.png",
+          "sha256": "4c06b90fbcaadd34c5d315c7f8a961f1a5fc4dc7651dcb1c7becd9453a0fab02",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "review_candidates.revived",
+          "qa_grounding": {
+            "reference_row": 58,
+            "alpha_threshold": 128,
+            "visible_bottom_rows": [
+              58,
+              57,
+              57,
+              57,
+              56,
+              56,
+              56,
+              56
+            ],
+            "offset_y_native": [
+              0,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2,
+              2
+            ],
+            "meaning": "QA-only down/revive placement after source-frame inspection; visible bottom is a contact proxy, not verified anatomy. Artwork and physics are unchanged."
+          }
+        },
+        "ghost_float": {
+          "path": "res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_GHOST_FLOAT.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Ghost\\RENDERED_FROSTMAGE_STAFF_GHOST_FLOAT.png",
+          "sha256": "95cb29a9ddb237cbc29e3f2b1a2bd10901543c59cc5a5486827f5e1105b70fc0",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "review_required",
+          "source_record": "review_candidates.ghost_float"
+        }
+      },
+      "missing": []
+    },
+    "ArcaneMage": {
+      "default_portrait": {
+        "path": "res://assets/characters/arcane_mage/portraits/RENDERED_ARCANEMAGE_STAFF_PORTRAIT_DEFAULT_V1.png",
+        "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Portraits\\RENDERED_ARCANEMAGE_STAFF_PORTRAIT_DEFAULT_V1.png",
+        "sha256": "53f851ff8c18927d28c7f30bd12c3875fa2e196df99af9d4ff0cdf17182fb82d",
+        "crop": [10, 10, 43, 43]
+      },
+      "class": "Arcane Mage",
+      "registry": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\arcane_mage_staff_animations.json",
+      "actions": {
+        "idle": {
+          "path": "res://assets/characters/arcane_mage/RENDERED_ARCANEMAGE_STAFF_IDLE_V18.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Idle\\RENDERED_ARCANEMAGE_STAFF_IDLE_V18.png",
+          "sha256": "5e42bb44eeab002d2fe5570b4fcf957a2207fd742b6c83b833d9e7a3d6395558",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.idle"
+        },
+        "move": {
+          "path": "res://assets/characters/arcane_mage/RENDERED_ARCANEMAGE_STAFF_MOVE_V5.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Move\\RENDERED_ARCANEMAGE_STAFF_MOVE_V5.png",
+          "sha256": "e2ee8a5d20be1cae13a2ed5c399ca8dd2cc63671a030e0788987855456be18da",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": true,
+          "status": "source_approved_export_review_required",
+          "source_record": "review_candidates.walk_body_motion_2026_11_15 (user-selected latest for QA; visual review remains required)"
+        },
+        "jump": {
+          "path": "res://assets/characters/arcane_mage/RENDERED_ARCANEMAGE_STAFF_JUMP_V2_COLOR_V1.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Jump\\RENDERED_ARCANEMAGE_STAFF_JUMP_V2_COLOR_V1.png",
+          "sha256": "c6ebc2734173a93b41ad90a6f1fc6e612de3c305bf4b5a4d0043aeb10d51f466",
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.jump"
+        },
+        "fall": {
+          "path": "res://assets/characters/arcane_mage/RENDERED_ARCANEMAGE_STAFF_FALL_V1.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Fall\\RENDERED_ARCANEMAGE_STAFF_FALL_V1.png",
+          "sha256": "27c39d0b753723951155383a0790dd296317f8ec59348e0578836f2e7f534cf3",
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "loop": true,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.fall"
+        },
+        "sneak": {
+          "path": "res://assets/characters/arcane_mage/RENDERED_ARCANEMAGE_STAFF_SNEAK_V5.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Sneak\\RENDERED_ARCANEMAGE_STAFF_SNEAK_V5.png",
+          "sha256": "5a5e1dfc9ebd8ce36ecc96d7781506235f8287a12c783a8f2b729272010cbe9a",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 8,
+          "loop": false,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.sneak"
+        },
+        "stand_up": {
+          "path": "res://assets/characters/arcane_mage/RENDERED_ARCANEMAGE_STAFF_STAND_UP_V4.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Stand Up\\RENDERED_ARCANEMAGE_STAFF_STAND_UP_V4.png",
+          "sha256": "899f72d9977ef422149dc348cc7f7157f6e488b9f11b23583c024c83d992bd29",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 8,
+          "loop": false,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.stand_up"
+        },
+        "dash": {
+          "path": "res://assets/characters/arcane_mage/RENDERED_ARCANEMAGE_STAFF_DASH.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Dash\\RENDERED_ARCANEMAGE_STAFF_DASH.png",
+          "sha256": "942bb7e140b01a6161fc26ae096447a7bd3f7531fd519e7a939c3b848b9ea464",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "animations.dash"
+        },
+        "attack": {
+          "path": "res://assets/characters/arcane_mage/RENDERED_ARCANEMAGE_STAFF_ATTACK_V1.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Attack\\RENDERED_ARCANEMAGE_STAFF_ATTACK_V1.png",
+          "sha256": "9fe8e50cc6d54e749ca88f12c9856e9390bef8a895e368c3a6f9c8f6b36a3e55",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.attack"
+        },
+        "attack_move_forward": {
+          "path": "res://assets/characters/arcane_mage/RENDERED_ARCANEMAGE_STAFF_ATTACK_MOVE_FORWARD_V1.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Attack Move Forward\\RENDERED_ARCANEMAGE_STAFF_ATTACK_MOVE_FORWARD_V1.png",
+          "sha256": "2a8e095128b1b1190c4db4428dab0b4aab86d29b8950c124394bc40dde635217",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 8,
+          "loop": true,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.attack_move_forward"
+        },
+        "attack_move_backward": {
+          "path": "res://assets/characters/arcane_mage/RENDERED_ARCANEMAGE_STAFF_ATTACK_MOVE_BACKWARD_V1.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Attack Move Backward\\RENDERED_ARCANEMAGE_STAFF_ATTACK_MOVE_BACKWARD_V1.png",
+          "sha256": "af10452b733f7d24e09942832580c36c867c853ad4fc8ef25148e8d5be64d56c",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 8,
+          "loop": true,
+          "status": "recorded; runtime review required",
+          "source_record": "animations.attack_move_backward"
+        },
+        "down": {
+          "path": "res://assets/characters/arcane_mage/RENDERED_ARCANEMAGE_STAFF_DOWN.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Downed\\Down\\RENDERED_ARCANEMAGE_STAFF_DOWN.png",
+          "sha256": "14a626d599230dfe3e757c50fe43109b3afba003038b3e521ef620a4d3e1c097",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "review_candidates.down",
+          "qa_grounding": {
+            "reference_row": 58,
+            "alpha_threshold": 128,
+            "visible_bottom_rows": [
+              56,
+              57,
+              58,
+              58,
+              55,
+              56,
+              56,
+              56
+            ],
+            "offset_y_native": [
+              2,
+              1,
+              0,
+              0,
+              3,
+              2,
+              2,
+              2
+            ],
+            "meaning": "QA-only down/revive placement after source-frame inspection; visible bottom is a contact proxy, not verified anatomy. Artwork and physics are unchanged."
+          }
+        },
+        "downed_loop": {
+          "path": "res://assets/characters/arcane_mage/RENDERED_ARCANEMAGE_STAFF_DOWNED_LOOP.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Downed\\Downed Loop\\RENDERED_ARCANEMAGE_STAFF_DOWNED_LOOP.png",
+          "sha256": "3699145eef8162c17c6385b572e01cfeab3319d3da6a56ee7a011e98da9176c5",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "review_required",
+          "source_record": "review_candidates.downed_loop",
+          "qa_grounding": {
+            "reference_row": 58,
+            "alpha_threshold": 128,
+            "visible_bottom_rows": [
+              51,
+              51,
+              51,
+              51,
+              51,
+              51,
+              51,
+              51
+            ],
+            "offset_y_native": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "meaning": "QA-only sprite-local placement; source PNG and playback remain unchanged. Lowest visible pixel is a contact proxy, not verified anatomy."
+          }
+        },
+        "revived": {
+          "path": "res://assets/characters/arcane_mage/RENDERED_ARCANEMAGE_STAFF_REVIVED.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Downed\\Revived\\RENDERED_ARCANEMAGE_STAFF_REVIVED.png",
+          "sha256": "0282b77ed51bc1b685ea8b0dfb552a287cb6b97bc8ac2b45744eb8bb90e4e10c",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": false,
+          "status": "review_required",
+          "source_record": "review_candidates.revived",
+          "qa_grounding": {
+            "reference_row": 58,
+            "alpha_threshold": 128,
+            "visible_bottom_rows": [
+              54,
+              54,
+              54,
+              53,
+              53,
+              53,
+              53,
+              53
+            ],
+            "offset_y_native": [
+              4,
+              4,
+              4,
+              5,
+              5,
+              5,
+              5,
+              5
+            ],
+            "meaning": "QA-only down/revive placement after source-frame inspection; visible bottom is a contact proxy, not verified anatomy. Artwork and physics are unchanged."
+          }
+        },
+        "ghost_float": {
+          "path": "res://assets/characters/arcane_mage/RENDERED_ARCANEMAGE_STAFF_GHOST_FLOAT.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Ghost\\RENDERED_ARCANEMAGE_STAFF_GHOST_FLOAT.png",
+          "sha256": "2dcb44c20decf4ea37dbc836fbc0ef4ab309a89dd0f01e11092ee4269bf18f53",
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 6,
+          "loop": true,
+          "status": "review_required",
+          "source_record": "review_candidates.ghost_float"
+        }
+      },
+      "missing": []
+    }
+  }
+}

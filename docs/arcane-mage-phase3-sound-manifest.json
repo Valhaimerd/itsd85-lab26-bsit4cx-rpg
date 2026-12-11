@@ -1,0 +1,125 @@
+{
+  "status": "local QA; candidates not auditioned",
+  "cues": {
+    "footstep": {
+      "path": "res://assets/audio/arcane_mage/footstep.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Footsteps\\arcane.wav",
+      "sha256": "9bc97665715414f84ea88e4bd2279c97ff2f3d5401d1f535607ae236b01470e0",
+      "godot_sha256": "4b45e34ab299b0523adde05b5d63eb60878591e9fd0560a40235b8e5db1ffeb2",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "jump": {
+      "path": "res://assets/audio/arcane_mage/jump.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Jump.wav",
+      "sha256": "5b2178b9362306ab0febfd4884abb2b084651cc1c32b4af47fbb3a62578414cd",
+      "godot_sha256": "5b2178b9362306ab0febfd4884abb2b084651cc1c32b4af47fbb3a62578414cd",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "land": {
+      "path": "res://assets/audio/arcane_mage/land.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Fall Impact.wav",
+      "sha256": "b4d262eb5c048167cceca9f5d790f6ad9310c14588ce87f5466c0a978228a4ca",
+      "godot_sha256": "b4d262eb5c048167cceca9f5d790f6ad9310c14588ce87f5466c0a978228a4ca",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "dash": {
+      "path": "res://assets/audio/arcane_mage/dash.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Dash.wav",
+      "sha256": "9fa2b44236c14e6b7a5c8ba2643b4a161f9db45e410289583a2b108dc9c7d87f",
+      "godot_sha256": "5441aeaeae4a74cabfa18cb1166cf8a8f80761df137fec25bb41a5612a7e002f",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "down": {
+      "path": "res://assets/audio/arcane_mage/down.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Down\\Arcane Mage.wav",
+      "sha256": "dae73a81a4dcf59d8d4fb9c0654d82900a6b0fc5a411b00e2ee920fbe69e3322",
+      "godot_sha256": "dae73a81a4dcf59d8d4fb9c0654d82900a6b0fc5a411b00e2ee920fbe69e3322",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "revive": {
+      "path": "res://assets/audio/arcane_mage/revive.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Revive\\Arcane Mage.wav",
+      "sha256": "5d74e151b26505f3a7b42c6d9e20cf14409f703e2e7513266e500668cb2da0e0",
+      "godot_sha256": "5d74e151b26505f3a7b42c6d9e20cf14409f703e2e7513266e500668cb2da0e0",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "staff_swing": {
+      "path": "res://assets/audio/arcane_mage/staff_swing.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Weapon Basic Melee Attack\\Staff Smack.wav",
+      "sha256": "05cd51e030a8744963c5316cb844f006154aa371637b001b200239881453c1c2",
+      "godot_sha256": "85310187dfb964d18318d658aba1273449fa98e7ce01c7c0a74be29716621acd",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "staff_hit": {
+      "path": "res://assets/audio/arcane_mage/staff_hit.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Weapon Basic Melee Impact\\Staff Hit.wav",
+      "sha256": "34ef950cf6415c564a0bb8dab83e9acaaff631e6fffcc737d3678c42ece538c8",
+      "godot_sha256": "8d2285cfa1538aa2bb71ce3720a5f6aae72753f8e358ea93fd746c23e85d3d0c",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "formation": {
+      "path": "res://assets/audio/arcane_mage/formation.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Formation\\Arcane Mage.wav",
+      "sha256": "5dbf51a905a0fba14586b8005b53184b197ae07b79f75c64e648a8b2004b01b1",
+      "godot_sha256": "5dbf51a905a0fba14586b8005b53184b197ae07b79f75c64e648a8b2004b01b1",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "release": {
+      "path": "res://assets/audio/arcane_mage/release.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Release\\Arcane Mage.wav",
+      "sha256": "20c2893599cbbfbfd45a56361d78b8a6522307949061695a05b4e4c40bba8d83",
+      "godot_sha256": "20c2893599cbbfbfd45a56361d78b8a6522307949061695a05b4e4c40bba8d83",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "blast": {
+      "path": "res://assets/audio/arcane_mage/blast.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Impact\\Arcane Blast.wav",
+      "sha256": "ccfa4e07d843441866cb0f68b22411cb748f5e729e701ebe62f73c0feca0f80b",
+      "godot_sha256": "ccfa4e07d843441866cb0f68b22411cb748f5e729e701ebe62f73c0feca0f80b",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "missile": {
+      "path": "res://assets/audio/arcane_mage/missile.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Impact\\Arcane Missiles.wav",
+      "sha256": "3fc44cb0ef01615bd682944d4878324ee30ba8bad8cea93d045d2c15db8aa94f",
+      "godot_sha256": "3fc44cb0ef01615bd682944d4878324ee30ba8bad8cea93d045d2c15db8aa94f",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "beam": {
+      "path": "res://assets/audio/arcane_mage/beam.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Impact\\Arcane Beam.wav",
+      "sha256": "5bfc6b216fe8a501e51ae02b28a3afddcf41aca935b4845f6777ebeb1a1b49e4",
+      "godot_sha256": "5bfc6b216fe8a501e51ae02b28a3afddcf41aca935b4845f6777ebeb1a1b49e4",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "fissile": {
+      "path": "res://assets/audio/arcane_mage/fissile.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Impact\\Fissile Magic.wav",
+      "sha256": "f5c3160577a7f25c576196005e51411d09abe8f040d74eb0e858c81079d4e2f0",
+      "godot_sha256": "f5c3160577a7f25c576196005e51411d09abe8f040d74eb0e858c81079d4e2f0",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "blink": {
+      "path": "res://assets/audio/arcane_mage/blink.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Impact\\Burst Blink.wav",
+      "sha256": "70a1e42f8873ad28c3fd0b01de3fa9d61ea24de81cd68775920b608b32951cb0",
+      "godot_sha256": "70a1e42f8873ad28c3fd0b01de3fa9d61ea24de81cd68775920b608b32951cb0",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    }
+  }
+}

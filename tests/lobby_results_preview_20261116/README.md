@@ -1,0 +1,9 @@
+# Lobby, countdown and results preview
+
+Run `res://tests/lobby_results_preview_20261116/preview.tscn` directly. This standalone preview extends the earlier UI-flow test and reuses approved panel, field, button and animated-menu sources via absolute workspace paths. It does not replace the main scene or provide portable production imports. The approved Bebu RPG logo and blank lobby row are used in the appropriate views. The approved countdown and two results images are visual concepts; this preview assembles its own live controls.
+
+The example Join view includes a local example lobby and manual-search field. Clicking the example opens the four-slot lobby; Start reports that map selection is deferred. No network discovery, joining, host/guest permissions, readiness or real game transition is implemented. The arena behind the countdown is a static illustrative HUD image; the results use a forest and cloth backdrop. The countdown numeral and three blank modifier slots are examples, not a real timer or a modifier-count rule. Clear and failure are examples; the disabled Next state in the failure view does not define actual stage eligibility. Retry and Next do not start a real game.
+
+Press `5` for Join, `6` for Lobby, `7` for the countdown concept, `8` for the clear result, or `9` for the failure result. Shortcuts are suppressed while text-entry has focus. The inherited preview also supports `1`–`4` for its earlier mockups. Close the preview window when finished.
+
+Run with `-- --mock-smoke` for automated input checks and screenshots. Godot 4.7.2 checked example search entry, mouse navigation into the sample lobby, the deferred-map message, both example result states and the countdown presentation. Captures cover 1280 × 720, with additional lobby and failure captures at 960 × 540 and 1024 × 768 desktop windows. Networking, real countdown synchronization, real results, physical phone input and safe areas remain untested.

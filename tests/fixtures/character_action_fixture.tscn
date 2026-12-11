@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/CharacterIdleLineup.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/characters/shared/character_action_qa.gd" id="2"]
+
+[sub_resource type="RectangleShape2D" id="ElevationShape"]
+size = Vector2(80, 112)
+
+[sub_resource type="RectangleShape2D" id="SoftPlatformShape"]
+size = Vector2(70, 12)
+
+[node name="CharacterActionQA" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Elevation" type="StaticBody2D" parent="." index="5"]
+position = Vector2(1060, 504)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Elevation"]
+shape = SubResource("ElevationShape")
+
+[node name="Surface" type="Polygon2D" parent="Elevation"]
+color = Color(0.36, 0.43, 0.35, 1)
+polygon = PackedVector2Array(-40, -56, 40, -56, 40, 56, -40, 56)
+
+[node name="SoftPlatform" type="StaticBody2D" parent="." index="6"]
+position = Vector2(795, 438)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SoftPlatform"]
+shape = SubResource("SoftPlatformShape")
+one_way_collision = true
+
+[node name="Surface" type="Polygon2D" parent="SoftPlatform"]
+color = Color(0.95, 0.62, 0.32, 1)
+polygon = PackedVector2Array(-35, -6, 35, -6, 35, 6, -35, 6)

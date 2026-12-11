@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bq5ge6s03l3gg"
+path="res://.godot/imported/Wave Start.mp3-f22776497419feb869d40dafec9e5b20.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/stage1/Wave Start.mp3"
+dest_files=["res://.godot/imported/Wave Start.mp3-f22776497419feb869d40dafec9e5b20.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

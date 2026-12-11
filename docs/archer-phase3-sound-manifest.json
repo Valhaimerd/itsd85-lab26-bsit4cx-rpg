@@ -1,0 +1,117 @@
+{
+  "status": "local QA; candidates not auditioned",
+  "cues": {
+    "jump": {
+      "path": "res://assets/audio/archer/jump.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Jump.wav",
+      "sha256": "5b2178b9362306ab0febfd4884abb2b084651cc1c32b4af47fbb3a62578414cd",
+      "godot_sha256": "5b2178b9362306ab0febfd4884abb2b084651cc1c32b4af47fbb3a62578414cd",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "land": {
+      "path": "res://assets/audio/archer/land.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Fall Impact.wav",
+      "sha256": "b4d262eb5c048167cceca9f5d790f6ad9310c14588ce87f5466c0a978228a4ca",
+      "godot_sha256": "b4d262eb5c048167cceca9f5d790f6ad9310c14588ce87f5466c0a978228a4ca",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "dash": {
+      "path": "res://assets/audio/archer/dash.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Dash.wav",
+      "sha256": "9fa2b44236c14e6b7a5c8ba2643b4a161f9db45e410289583a2b108dc9c7d87f",
+      "godot_sha256": "5441aeaeae4a74cabfa18cb1166cf8a8f80761df137fec25bb41a5612a7e002f",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "footstep": {
+      "path": "res://assets/audio/archer/footstep.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Footsteps\\archer.wav",
+      "sha256": "7597f3ae48737a9696f70adc6bd747a09e3cb713553e1ae3ceeb16f9d9b85616",
+      "godot_sha256": "857c322edeeb23b6817af030a1981fedd5d66452a13d4973bd72d135931b98dc",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "down": {
+      "path": "res://assets/audio/archer/down.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Down\\Archer.wav",
+      "sha256": "345276770c08804b434beffe6164724badc0ccabb393b66f168e587a506b4f46",
+      "godot_sha256": "345276770c08804b434beffe6164724badc0ccabb393b66f168e587a506b4f46",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "revive": {
+      "path": "res://assets/audio/archer/revive.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Revive\\Archer.wav",
+      "sha256": "d23d99c8633c251a77649c20b2cc03a0ae2cec33c7495bed2418378d080c9adb",
+      "godot_sha256": "d23d99c8633c251a77649c20b2cc03a0ae2cec33c7495bed2418378d080c9adb",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "bow_draw": {
+      "path": "res://assets/audio/archer/bow_draw.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Projectile Release\\Bow Draw.wav",
+      "sha256": "a26048175834e8d997fba7d90d37b50f6f7cb4566d56b7d32d874efd1b82d061",
+      "godot_sha256": "a26048175834e8d997fba7d90d37b50f6f7cb4566d56b7d32d874efd1b82d061",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "bow_release": {
+      "path": "res://assets/audio/archer/bow_release.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Projectile Release\\Bow Release.wav",
+      "sha256": "31266fec886b27cbfd0b3907e7be90bb4fe361cba212ddfb3fc6595395e9720a",
+      "godot_sha256": "31266fec886b27cbfd0b3907e7be90bb4fe361cba212ddfb3fc6595395e9720a",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "arrow_impact": {
+      "path": "res://assets/audio/archer/arrow_impact.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Projectile Impact\\Arrow Impact.wav",
+      "sha256": "9b77f0fa56e81183e0b6aefaf5448bcb1035157eea7814b778e89748b5ca0874",
+      "godot_sha256": "9b77f0fa56e81183e0b6aefaf5448bcb1035157eea7814b778e89748b5ca0874",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "kick": {
+      "path": "res://assets/audio/archer/kick.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Weapon Basic Melee Attack\\Kick.wav",
+      "sha256": "a5eb1c0a4442418241a73b025483afa4b8596862943e46261a4b564600c9d0de",
+      "godot_sha256": "d367c1b9b593b535e75abfff1c58da05402093457e0dec3149379fd885aba8ae",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "kick_hit": {
+      "path": "res://assets/audio/archer/kick_hit.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Weapon Basic Melee Impact\\Kick Hit.wav",
+      "sha256": "f921605ea0df4c2bf32dc3c9780dc405d402c1ee1cb7bb859823fe6ee66d0bfd",
+      "godot_sha256": "0cbd66d5873f5c2ea47c4ae8e4aa8adb01941bfa0759f9830e2ba42bc425390c",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged. Added RIFF padding.",
+      "selection": "provisional; listening review pending"
+    },
+    "power": {
+      "path": "res://assets/audio/archer/power.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Skill Effects\\Power Shot Buff.wav",
+      "sha256": "dd8fa8a667a43ef1e7c33cba13377a9530eaad6bec5c1b99968281cbbb0f660c",
+      "godot_sha256": "460a60abc840ea2a4891fac5fe156f4fb6f782077164b06d483e5fea9e1863af",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "barrage": {
+      "path": "res://assets/audio/archer/barrage.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Skill Effects\\Barrage.wav",
+      "sha256": "67644fe67cade8aa563979c647edc87682853c1c5525ea458a2dee7aa6753f61",
+      "godot_sha256": "5731e032158002289769b3c6af54153c8342cf6ce95b8f21c5cfb42d8da5c42e",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "rain": {
+      "path": "res://assets/audio/archer/rain.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Skill Effects\\Rain of Arrows Release.wav",
+      "sha256": "8c36c1fbbbf0920d2c828b6357667be925bd4f7766533f72a9350e6c20a48be0",
+      "godot_sha256": "8c36c1fbbbf0920d2c828b6357667be925bd4f7766533f72a9350e6c20a48be0",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    }
+  }
+}

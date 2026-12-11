@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bdkyk47l5i8k2"]
+
+[ext_resource type="PackedScene" uid="uid://ccgf6r0jf5d0r" path="res://tests/fixtures/class_qa/WarriorSkillQA.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/warrior_terrain_qa.gd" id="2"]
+
+[node name="ClassTerrainQA" unique_id=1505551463 instance=ExtResource("1")]
+script = ExtResource("2")

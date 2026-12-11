@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://ccgf6r0jf5d0r"]
+
+[ext_resource type="PackedScene" path="res://tests/fixtures/character_action_fixture.tscn" id="1"]
+[ext_resource type="Script" uid="uid://dnfdlmjxgf2j0" path="res://scripts/characters/warrior/warrior_skill_qa.gd" id="2"]
+[ext_resource type="Script" uid="uid://cyfjh16suki8i" path="res://scripts/ui/hud/warrior_skill_hud.gd" id="3"]
+[ext_resource type="Script" uid="uid://cw1o15hb6vjxc" path="res://scripts/warrior_test_enemy.gd" id="4"]
+[ext_resource type="Script" uid="uid://c8y5n4kmgmtv0" path="res://scripts/warrior_test_ally.gd" id="5"]
+
+[sub_resource type="RectangleShape2D" id="WideFloor"]
+size = Vector2(3200, 160)
+
+[sub_resource type="RectangleShape2D" id="LongPlatform"]
+size = Vector2(400, 12)
+
+[sub_resource type="RectangleShape2D" id="UpperPlatform"]
+size = Vector2(300, 12)
+
+[node name="WarriorSkillQA" unique_id=1718773696 instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Floor" parent="." index="2"]
+position = Vector2(1600, 640)
+
+[node name="CollisionShape2D" parent="Floor" index="0"]
+shape = SubResource("WideFloor")
+
+[node name="Surface" parent="Floor" index="1"]
+polygon = PackedVector2Array(-1600, -80, 1600, -80, 1600, 80, -1600, 80)
+
+[node name="RightBoundary" parent="." index="4"]
+position = Vector2(3124, 360)
+
+[node name="PlatformOne" type="StaticBody2D" parent="." index="24" unique_id=479301071]
+position = Vector2(1400, 454)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformOne" index="0" unique_id=1231962238]
+shape = SubResource("LongPlatform")
+one_way_collision = true
+
+[node name="Surface" type="Polygon2D" parent="PlatformOne" index="1" unique_id=596773015]
+color = Color(0.95, 0.62, 0.32, 1)
+polygon = PackedVector2Array(-200, -6, 200, -6, 200, 6, -200, 6)
+
+[node name="PlatformTwo" type="StaticBody2D" parent="." index="25" unique_id=1406848126]
+position = Vector2(1670, 342)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformTwo" index="0" unique_id=709313884]
+shape = SubResource("UpperPlatform")
+one_way_collision = true
+
+[node name="Surface" type="Polygon2D" parent="PlatformTwo" index="1" unique_id=1653484085]
+color = Color(0.87, 0.54, 0.28, 1)
+polygon = PackedVector2Array(-150, -6, 150, -6, 150, 6, -150, 6)
+
+[node name="PlatformThree" type="StaticBody2D" parent="." index="26" unique_id=1632640328]
+position = Vector2(1900, 230)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformThree" index="0" unique_id=1311072139]
+shape = SubResource("UpperPlatform")
+one_way_collision = true
+
+[node name="Surface" type="Polygon2D" parent="PlatformThree" index="1" unique_id=1340163113]
+color = Color(0.8, 0.48, 0.25, 1)
+polygon = PackedVector2Array(-150, -6, 150, -6, 150, 6, -150, 6)
+
+[node name="TestEnemy" type="Area2D" parent="." index="27" unique_id=1633518968]
+position = Vector2(720, 560)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4")
+
+[node name="TestAlly" type="Node2D" parent="." index="28" unique_id=1036608770]
+position = Vector2(570, 560)
+script = ExtResource("5")
+
+[node name="SkillHUD" type="CanvasLayer" parent="." index="29" unique_id=927827890]
+layer = 10
+script = ExtResource("3")

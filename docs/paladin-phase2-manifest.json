@@ -1,0 +1,251 @@
+{
+  "assets": {
+    "basic_motion": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_ATTACK_MOTION_EFFECT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Basic Mace Attack\\Motion\\RENDERED_PALADIN_MACESHIELD_ATTACK_MOTION_EFFECT.png",
+      "sha256": "e37a631aa2467964ad3fee72f02ca6da90d9521d4a6b84faae74123825854a02",
+      "frames": 4,
+      "fps": 20,
+      "loop": false,
+      "review": "approved source; native and runtime review required"
+    },
+    "basic_impact": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_ATTACK_HIT_EFFECT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Basic Mace Attack\\Impact\\RENDERED_PALADIN_MACESHIELD_ATTACK_HIT_EFFECT.png",
+      "sha256": "bf1ee917ddf4e8ed7fb1c485d1336a98678ca5760978a8ed4e38eedd3b32bd76",
+      "frames": 4,
+      "fps": 20,
+      "loop": false,
+      "review": "approved source; native and runtime review required"
+    },
+    "guard_raise": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_GUARD_RAISE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Guard\\Raise\\RENDERED_PALADIN_MACESHIELD_GUARD_RAISE_VISOR_BLUE_V1.png",
+      "sha256": "69021e89e97f8fa4eb0f49f07fd79d80e90c5be19e629528b7e95740e8270a6b",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "review": "approved source; native and runtime review required"
+    },
+    "guard_hold": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_GUARD_HOLD.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Guard\\Hold\\RENDERED_PALADIN_MACESHIELD_GUARD_HOLD_VISOR_BLUE_V1.png",
+      "sha256": "0eefd63ec023eb8e7ff7506d3b66eb698ef14d07bebf27bd91fba5a004cca251",
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "review": "approved source; native and runtime review required"
+    },
+    "guard_forward": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_GUARD_MOVE_FORWARD.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Guard\\Move Forward\\RENDERED_PALADIN_MACESHIELD_GUARD_MOVE_FORWARD_VISOR_BLUE_V1.png",
+      "sha256": "666dcd5870d27b21e7efba1aa0d0567bc9c279f7220a763f9cc9709ad9b77f01",
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "review": "approved source; native and runtime review required"
+    },
+    "guard_backward": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_GUARD_MOVE_BACKWARD.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Guard\\Move Backward\\RENDERED_PALADIN_MACESHIELD_GUARD_MOVE_BACKWARD_VISOR_BLUE_V1.png",
+      "sha256": "08e71e40d31879baa913d408d0ce41136336531ddd8c1def2cf472fdb1e0952a",
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "review": "approved source; native and runtime review required"
+    },
+    "guard_lower": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_GUARD_LOWER.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Guard\\Lower\\RENDERED_PALADIN_MACESHIELD_GUARD_LOWER_VISOR_BLUE_V1.png",
+      "sha256": "a7dfa8320f8de4488506a7dfa22298cd61a3fead95ad13d2f3c178689e27c260",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "review": "approved source; native and runtime review required"
+    },
+    "mace_raise": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_PURGEHEAL_RAISE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Purge Heal\\Raise\\RENDERED_PALADIN_MACESHIELD_PURGEHEAL_RAISE_VISOR_BLUE_V1.png",
+      "sha256": "d801e727a86ec9301fe94b5f3cf24e563ac044787197551a89f662cbdd084009",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "review": "approved source; native and runtime review required"
+    },
+    "mace_hold": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_PURGEHEAL_HOLD.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Purge Heal\\Hold\\RENDERED_PALADIN_MACESHIELD_PURGEHEAL_HOLD_VISOR_BLUE_V1.png",
+      "sha256": "ade34e08378af7db0360157cdbdd3667d605dc47910674d996a2446e5ab48623",
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "review": "approved source; native and runtime review required"
+    },
+    "mace_recover": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_PURGEHEAL_RELEASE_RECOVER.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Purge Heal\\Release Recover\\RENDERED_PALADIN_MACESHIELD_PURGEHEAL_RELEASE_RECOVER_VISOR_BLUE_V1.png",
+      "sha256": "630b4de189b41d14676be7bcd90381b8905e52eca443dfbda57c89c12bffd576",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "review": "approved source; native and runtime review required"
+    },
+    "purge_glow": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_PURGEHEAL_MACE_GLOW.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Purge Heal\\Mace Glow\\RENDERED_PALADIN_MACESHIELD_PURGEHEAL_MACE_GLOW.png",
+      "sha256": "ee3ac5be0170979a2fbc98aa59042f54ae96b84cae0c8e908fbef249d2eb93b9",
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "review": "approved source; native and runtime review required"
+    },
+    "purge_strike": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_PURGEHEAL_ENEMY_STRIKE_SILVER.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Purge Heal\\Enemy Strike\\RENDERED_PALADIN_MACESHIELD_PURGEHEAL_ENEMY_STRIKE_SILVER.png",
+      "sha256": "0b2c4a561d44fa88553a60dab0a31cd5c19df41e595b47ad9dd360af9f359178",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "review": "approved source; native and runtime review required"
+    },
+    "purge_heal": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_PURGEHEAL_SELF_HEAL.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Purge Heal\\Self Heal\\RENDERED_PALADIN_MACESHIELD_PURGEHEAL_SELF_HEAL.png",
+      "sha256": "74a14cbb763742cb846bdf2a33755c173e56b714dbe76aa2a61edadb19fdf8ae",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "review": "approved source; native and runtime review required"
+    },
+    "oath_pulse": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_DIVINEOATH_MACE_PULSE_SILVER.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Divine Oath\\Mace Pulse\\RENDERED_PALADIN_MACESHIELD_DIVINEOATH_MACE_PULSE_SILVER.png",
+      "sha256": "482357948ca8bcceaee30b4b13bb0adab7e4408148341fd59c4a3ab0d9fa5fa9",
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "review": "approved source; native and runtime review required"
+    },
+    "oath_hammer": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_DIVINEOATH_HOLY_HAMMER_SILVER.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Divine Oath\\Holy Hammer\\RENDERED_PALADIN_MACESHIELD_DIVINEOATH_HOLY_HAMMER_SILVER.png",
+      "sha256": "aa89ef4915982e773aa98261a2d51923380f7aa3b5502290f440b610aa3a2770",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "review": "approved source; native and runtime review required"
+    },
+    "oath_impact": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_DIVINEOATH_IMPACT_SILVER.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Divine Oath\\Impact\\RENDERED_PALADIN_MACESHIELD_DIVINEOATH_IMPACT_SILVER.png",
+      "sha256": "5341d057016b5b88d85b3a84ace0e75a06f76588c558b5cb2a1a3591d6115c87",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "review": "approved source; native and runtime review required"
+    },
+    "oath_glint": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_DIVINEOATH_EMPOWERMENT_GLINT_SILVER.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Divine Oath\\Empowerment Glint\\RENDERED_PALADIN_MACESHIELD_DIVINEOATH_EMPOWERMENT_GLINT_SILVER.png",
+      "sha256": "ace8f943adea806ae9b0756e0c4660bf463bfa1f021c6a544ea50093f7a82bd1",
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "review": "approved source; native and runtime review required"
+    },
+    "banner_appear": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_BATTLEBANNER_APPEARANCE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Battle Banner\\Appearance\\RENDERED_PALADIN_MACESHIELD_BATTLEBANNER_APPEARANCE.png",
+      "sha256": "9f1b1bd34f1e0287b9ba08873d1d6f81b7e3b7cc22bad397f708fc63959b14a5",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "review": "approved source; native and runtime review required"
+    },
+    "banner_loop": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_BATTLEBANNER_WAVING.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Battle Banner\\Waving\\RENDERED_PALADIN_MACESHIELD_BATTLEBANNER_WAVING.png",
+      "sha256": "d62cbaaa32f67e341d6131da0d57ba0602eb612018ee5c5bee565196b2398153",
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "review": "User-requested aligned export; source approved, live playback and attachment remain review-required"
+    },
+    "banner_fade": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_BATTLEBANNER_DISAPPEARANCE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Battle Banner\\Disappearance\\RENDERED_PALADIN_MACESHIELD_BATTLEBANNER_DISAPPEARANCE.png",
+      "sha256": "cb39ec73dbcdddb4efd5f28232725f54acb41d1512eec60dc68c791a0c0323b4",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "review": "User-requested aligned export; source approved; transition and live playback review required"
+    },
+    "stun": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_STUN_LOOP_WHITE_V1.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Stun\\RENDERED_PALADIN_MACESHIELD_STUN_LOOP_WHITE_V1.png",
+      "sha256": "38018caac2887dac79f2ae5f4ab83c9b5a7252d5f3e02618eda23db6df038ec2",
+      "frames": 10,
+      "fps": 10,
+      "loop": true,
+      "review": "approved source; native and runtime review required"
+    },
+    "banner_particle_1": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_BATTLEBANNER_AREA_PARTICLES_VARIANT_1.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Battle Banner\\Area Particles\\Variant 1\\RENDERED_PALADIN_MACESHIELD_BATTLEBANNER_AREA_PARTICLES_VARIANT_1.png",
+      "sha256": "9be62f07ce87416f1c3222bdb7f710bc476f63bae1b8ae52ee3022f84985dd44",
+      "frames": 8,
+      "fps": 6.6666667,
+      "loop": false,
+      "review": "approved source; native and runtime review required"
+    },
+    "banner_particle_2": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_BATTLEBANNER_AREA_PARTICLES_VARIANT_2.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Battle Banner\\Area Particles\\Variant 2\\RENDERED_PALADIN_MACESHIELD_BATTLEBANNER_AREA_PARTICLES_VARIANT_2.png",
+      "sha256": "0198b145751dd680a27b85ff2ad9ba4fa8605989fa9892532e5f86305fe94dd7",
+      "frames": 8,
+      "fps": 6.6666667,
+      "loop": false,
+      "review": "approved source; native and runtime review required"
+    },
+    "banner_particle_3": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_BATTLEBANNER_AREA_PARTICLES_VARIANT_3.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Battle Banner\\Area Particles\\Variant 3\\RENDERED_PALADIN_MACESHIELD_BATTLEBANNER_AREA_PARTICLES_VARIANT_3.png",
+      "sha256": "909c61aa88e46863cf11fbfcdf7abaabb6866de5d93c79b8a716e4abd32300fd",
+      "frames": 8,
+      "fps": 6.6666667,
+      "loop": false,
+      "review": "approved source; native and runtime review required"
+    },
+    "banner_particle_4": {
+      "path": "res://assets/characters/paladin/skills/RENDERED_PALADIN_MACESHIELD_BATTLEBANNER_AREA_PARTICLES_VARIANT_4.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Battle Banner\\Area Particles\\Variant 4\\RENDERED_PALADIN_MACESHIELD_BATTLEBANNER_AREA_PARTICLES_VARIANT_4.png",
+      "sha256": "9f01962e72dcda2a39a88d607003dbe3b76b86d20e5ccc6d9c9f20f170616ddd",
+      "frames": 8,
+      "fps": 6.6666667,
+      "loop": false,
+      "review": "approved source; native and runtime review required"
+    }
+  },
+  "icons": {
+    "Guard": {
+      "path": "res://assets/ui/phase2/Paladin/Guard.png",
+      "sha256": "04b79b6b23af29c0daf1618997300d6cb9896b942348775c33cde2695fdd8bf6"
+    },
+    "Purge Heal": {
+      "path": "res://assets/ui/phase2/Paladin/Purge Heal.png",
+      "sha256": "20e8eecce44f70df90d98352bf39b7900811ac65eb1c273cdb62e378b6243f8d"
+    },
+    "Divine Oath": {
+      "path": "res://assets/ui/phase2/Paladin/Divine Oath.png",
+      "sha256": "a5a42d6d657bbe2b0dd844d1879845c6ff192cc552f78f9da325cb5124791abe"
+    },
+    "Battle Banner": {
+      "path": "res://assets/ui/phase2/Paladin/Battle Banner.png",
+      "sha256": "b1b5540bf0e9ff8c7189ef1c5345ae2c2de676427d7f1d4eb84e719058f3ac2a"
+    },
+    "Vanguard": {
+      "path": "res://assets/ui/phase2/Paladin/Vanguard.png",
+      "sha256": "e54a10c0bdd27f2cc056f9600aa2cea9700dddf77cdaa490aa6d76b15e7ba83e"
+    }
+  }
+}

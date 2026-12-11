@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d0xure50aveuk"]
+
+[ext_resource type="Script" uid="uid://duu0mqpuounxr" path="res://scripts/qa/characters/class_skill_qa.gd" id="1"]
+
+[node name="ClassSkillQA" type="Node" unique_id=518806930]
+script = ExtResource("1")

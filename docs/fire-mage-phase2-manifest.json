@@ -1,0 +1,301 @@
+{
+  "assets": {
+    "fireball_flight": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_FIREBALL_FLIGHT_V2.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Fireball\\Flight\\RENDERED_FIREMAGE_STAFF_FIREBALL_FLIGHT_V2.png",
+      "sha256": "ac00a13f6b93e16be109e6ac2fc0b0de3e5fe7d6075fcd72ecf95826908ac74f",
+      "frames": 8,
+      "fps": 12.5,
+      "loop": true,
+      "cell": 64,
+      "review": "official_source_approved_exported_playback_review_required"
+    },
+    "fireball_impact": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_FIREBALL_IMPACT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Fireball\\Impact\\RENDERED_FIREMAGE_STAFF_FIREBALL_IMPACT.png",
+      "sha256": "bc7dbb91080919402b0a4fb1888a85db997b6c87adb09f1057510c6fced8692f",
+      "frames": 8,
+      "fps": 12.5,
+      "loop": false,
+      "cell": 64,
+      "review": "source_approved_exported_playback_review_required"
+    },
+    "fireball_formation": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_FIREBALL_FORMATION.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Fireball\\Formation\\RENDERED_FIREMAGE_STAFF_FIREBALL_FORMATION.png",
+      "sha256": "b53c398873d9446e0af568c1d37933e55640582dee8933b1adbb06c0c64c159e",
+      "frames": 8,
+      "fps": 12.5,
+      "loop": false,
+      "cell": 64,
+      "review": "source_approved_exported_playback_review_required"
+    },
+    "fireball_hold": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_FIREBALL_HOLD.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Fireball\\Hold\\RENDERED_FIREMAGE_STAFF_FIREBALL_HOLD.png",
+      "sha256": "c47c477a508d46749e0f82a7d6b5b723618f09c4bf1eedc93bd805b83b7a4dc6",
+      "frames": 8,
+      "fps": 12.5,
+      "loop": true,
+      "cell": 64,
+      "review": "source_approved_exported_playback_review_required"
+    },
+    "meteor_flight": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_METEOR_FLIGHT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Meteor\\Flight\\RENDERED_FIREMAGE_STAFF_METEOR_FLIGHT.png",
+      "sha256": "88f4e439dea35be674b97b0979be6d1f39847d593c154e53ef409010dd777f44",
+      "frames": 8,
+      "fps": 11.11111111111111,
+      "loop": true,
+      "cell": 128,
+      "review": "source_approved_exported_playback_review_required"
+    },
+    "meteor_formation": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_METEOR_FORMATION.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Meteor\\Formation\\RENDERED_FIREMAGE_STAFF_METEOR_FORMATION.png",
+      "sha256": "254016792ec353d38ad0999bdb933acf6f64cd26a8e3d3d63c198c334798b6ce",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "cell": 64,
+      "review": "source_approved_exported_playback_review_required"
+    },
+    "meteor_hold": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_METEOR_HOLD.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Meteor\\Hold\\RENDERED_FIREMAGE_STAFF_METEOR_HOLD.png",
+      "sha256": "72c36e7976f60965128bdc671e68d023f54605501f85fd50009c72b9d434ecb7",
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "cell": 64,
+      "review": "source_approved_exported_transition_and_playback_review_required"
+    },
+    "meteor_release_shatter": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_METEOR_RELEASE_SHATTER.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Meteor\\Release Shatter\\RENDERED_FIREMAGE_STAFF_METEOR_RELEASE_SHATTER.png",
+      "sha256": "3690e08ce02a12fcf55605e26b7a3d544ac74dd8868771b3bf26063ff8d03a1a",
+      "frames": 8,
+      "fps": 11.11111111111111,
+      "loop": false,
+      "cell": 64,
+      "review": "source_approved_exported_transition_and_playback_review_required"
+    },
+    "meteor_impact": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_METEOR_IMPACT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Meteor\\Impact\\RENDERED_FIREMAGE_STAFF_METEOR_IMPACT.png",
+      "sha256": "67c900703855dc7f316ec54fd1d581442a6ec875b2e13cbb36782a9e801b49f3",
+      "frames": 8,
+      "fps": 12.5,
+      "loop": false,
+      "cell": 128,
+      "review": "source_approved_exported_transition_and_playback_review_required"
+    },
+    "wall_wall_hold": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_WALLOFFLAMES_WALL_HOLD_V2.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Wall of Flames\\Wall Hold\\RENDERED_FIREMAGE_STAFF_WALLOFFLAMES_WALL_HOLD_V2.png",
+      "sha256": "4561c048333fb634adf2b9d318f26cb0c0a08e2b220804d57dbc357aef6526a3",
+      "frames": 8,
+      "fps": 10.0,
+      "loop": true,
+      "cell": 64,
+      "review": "source_approved_exported_runtime_review_required"
+    },
+    "wall_mini_formation": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_WALLOFFLAMES_MINI_FORMATION.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Wall of Flames\\Mini Formation\\RENDERED_FIREMAGE_STAFF_WALLOFFLAMES_MINI_FORMATION.png",
+      "sha256": "1b7a4d6af398470c7cadb083dfc16e397b377026686b1ad66e309f3e80fb0a59",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "cell": 64,
+      "review": "source_approved_exported_playback_and_transition_review_required"
+    },
+    "wall_mini_hold": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_WALLOFFLAMES_MINI_HOLD.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Wall of Flames\\Mini Hold\\RENDERED_FIREMAGE_STAFF_WALLOFFLAMES_MINI_HOLD.png",
+      "sha256": "e4c353a4ddd6b840849a327989cc61ac9a6a5482ccdfce1eedb68391a4be9a5d",
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "cell": 64,
+      "review": "source_approved_exported_playback_and_transition_review_required"
+    },
+    "wall_mini_release": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_WALLOFFLAMES_MINI_RELEASE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Wall of Flames\\Mini Release\\RENDERED_FIREMAGE_STAFF_WALLOFFLAMES_MINI_RELEASE.png",
+      "sha256": "5b94c42b50f574781746b8240f831c2e8910d4eebe25fb43fba6cc84d379192f",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "cell": 64,
+      "review": "source_approved_exported_playback_and_transition_review_required"
+    },
+    "wall_wall_disappear": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_WALLOFFLAMES_WALL_DISAPPEAR_V2.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Wall of Flames\\Wall Disappear\\RENDERED_FIREMAGE_STAFF_WALLOFFLAMES_WALL_DISAPPEAR_V2.png",
+      "sha256": "deaa62f267efb6f96cbbead3541c0fbf7c9b93803959f3ac14eb76093d4c6ac1",
+      "frames": 8,
+      "fps": 10.0,
+      "loop": false,
+      "cell": 64,
+      "review": "source_approved_exported_runtime_review_required"
+    },
+    "wall_wall_formation": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_WALLOFFLAMES_WALL_FORMATION_V2.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Wall of Flames\\Wall Formation\\RENDERED_FIREMAGE_STAFF_WALLOFFLAMES_WALL_FORMATION_V2.png",
+      "sha256": "5185f7a475541cdb7488aecd253ef270a4e66788a67bec3b2399079730116e7a",
+      "frames": 8,
+      "fps": 10.0,
+      "loop": false,
+      "cell": 64,
+      "review": "source_approved_exported_runtime_review_required"
+    },
+    "basic_motion": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_ATTACK_MOTION_EFFECT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Basic Staff Attack\\Motion\\RENDERED_FIREMAGE_STAFF_ATTACK_MOTION_EFFECT.png",
+      "sha256": "ed31c914b06883b332b9db6cb7d7b5845d6dfb73805436d2dae89997107c27de",
+      "frames": 4,
+      "fps": 20,
+      "loop": false,
+      "cell": 64,
+      "review": "source approved; runtime review required"
+    },
+    "basic_impact": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_ATTACK_HIT_EFFECT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Basic Staff Attack\\Impact\\RENDERED_FIREMAGE_STAFF_ATTACK_HIT_EFFECT.png",
+      "sha256": "dbcdbdd7f926d686d2b97fa4f52b44819a9d5b3a0469ac6446b87a8eb055659e",
+      "frames": 4,
+      "fps": 20,
+      "loop": false,
+      "cell": 64,
+      "review": "source approved; runtime review required"
+    },
+    "cast_sheet": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_CHANNELING_COLOR_V2.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Channeling\\RENDERED_FIREMAGE_STAFF_CHANNELING_COLOR_V2.png",
+      "sha256": "12430ebde3055bccf3f55b7b21f638f311c84f34e9ddb52b789075b36ae2578e",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "cell": 64,
+      "review": "body registry selected; runtime review required"
+    },
+    "cast_release": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_CAST_RELEASE_COLOR_V2.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Cast Release\\RENDERED_FIREMAGE_STAFF_CAST_RELEASE_COLOR_V2.png",
+      "sha256": "bfdaaeeb763c882bfdfdb0bc882ec9a9281a6ee1357f324bfedf2327caad57f9",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "cell": 64,
+      "review": "body registry selected; runtime review required"
+    },
+    "meteor_explosion": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_METEOR_EXPLOSION.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Meteor\\Explosion\\RENDERED_FIREMAGE_STAFF_METEOR_EXPLOSION.png",
+      "sha256": "7963986a9efdf90534b7aa1b1853debe9b294b70e045d3bc0408823a9c6b8753",
+      "frames": 8,
+      "fps": 12.5,
+      "loop": false,
+      "cell": 64,
+      "review": "source approved; native still and GIF timing checked; runtime review required"
+    },
+    "breath_formation": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_FIREBREATH_FORMATION.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Fire Breath\\Formation\\RENDERED_FIREMAGE_STAFF_FIREBREATH_FORMATION.png",
+      "sha256": "d1543ca381e7726bd21559109f4514c80239dfea32b211ac226192face3eb11c",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "cell": 64,
+      "review": "source_approved_exported_runtime_review_required"
+    },
+    "breath_hold": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_FIREBREATH_FORMATION_HOLD.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Fire Breath\\Formation Hold\\RENDERED_FIREMAGE_STAFF_FIREBREATH_FORMATION_HOLD.png",
+      "sha256": "6c88256558251b282c12d1076ce548ef58a5864d3868f5775c5c147b63f5462a",
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "cell": 64,
+      "review": "source_approved_exported_runtime_review_required"
+    },
+    "breath_flame_1": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_FIREBREATH_FLAME_VARIANT_1.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Fire Breath\\Flame Variant 1\\RENDERED_FIREMAGE_STAFF_FIREBREATH_FLAME_VARIANT_1.png",
+      "sha256": "cf84b4c926cd414fde19283527d3fe01fa5bc929087c7625edc13e499f48c279",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "cell": 64,
+      "review": "source_approved_exported_runtime_review_required"
+    },
+    "breath_flame_2": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_FIREBREATH_FLAME_VARIANT_2.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Fire Breath\\Flame Variant 2\\RENDERED_FIREMAGE_STAFF_FIREBREATH_FLAME_VARIANT_2.png",
+      "sha256": "27b7f68836b7e72e65e48602121ae35988e9678cb810a8bf89374b33e25b7daf",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "cell": 64,
+      "review": "source_approved_exported_runtime_review_required"
+    },
+    "breath_flame_3": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_FIREBREATH_FLAME_VARIANT_3.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Fire Breath\\Flame Variant 3\\RENDERED_FIREMAGE_STAFF_FIREBREATH_FLAME_VARIANT_3.png",
+      "sha256": "b721c73728cf958426736b3a1f707c069f84219f147fa53e0d398cfe125add99",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "cell": 64,
+      "review": "source_approved_exported_runtime_review_required"
+    },
+    "breath_flame_4": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_FIREBREATH_FLAME_VARIANT_4.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Fire Breath\\Flame Variant 4\\RENDERED_FIREMAGE_STAFF_FIREBREATH_FLAME_VARIANT_4.png",
+      "sha256": "a2a865aa59b49d545c812bced1e17089bc34759251e57212ef62d3661477070d",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "cell": 64,
+      "review": "source_approved_exported_runtime_review_required"
+    },
+    "burn_particle": {
+      "path": "res://assets/characters/fire_mage/skills/RENDERED_FIREMAGE_STAFF_BURNING_PARTICLE_V3.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Skills\\Burning\\RENDERED_FIREMAGE_STAFF_BURNING_PARTICLE_V3.png",
+      "sha256": "e009efd08c5ebec57ae4352ed8cdc19b3632a0f26575180da5bdcb0cf42098b8",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "cell": 64,
+      "review": "source_approved_exported_residual_alpha_runtime_review_required"
+    }
+  },
+  "icons": {
+    "Fireball": {
+      "path": "res://assets/ui/phase2/Fire Mage/Fireball.png",
+      "sha256": "d2fcd1fee27cf6da132b9f6279cdaf05d12e8adb65cbae38847e00ff3d7f32d6",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Fire Mage\\Fireball.png"
+    },
+    "Fire Breath": {
+      "path": "res://assets/ui/phase2/Fire Mage/Fire Breath.png",
+      "sha256": "c57072fd70861745e078f56bd141a98053c264ba8f5ea0a173aace6984fa9d87",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Fire Mage\\Fire Breath.png"
+    },
+    "Meteor": {
+      "path": "res://assets/ui/phase2/Fire Mage/Meteor.png",
+      "sha256": "fe350b9f46b4f1a268df0463c47a17415d85b4dabeaab0863f16396a7e705746",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Fire Mage\\Meteor.png"
+    },
+    "Wall of Flames": {
+      "path": "res://assets/ui/phase2/Fire Mage/Wall of Flames.png",
+      "sha256": "0aa01e9a84c1b357358a33cf05d90ea4fcc1219ea3ec8fe4bc39c33075174c62",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Fire Mage\\Wall of Flames.png"
+    },
+    "Scorching Flames": {
+      "path": "res://assets/ui/phase2/Fire Mage/Scorching Flames.png",
+      "sha256": "e5f0d1464f83d6b0c0abe3eff67b1ccba0ab6647fa0d5443293a56e8ce48e4b2",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Fire Mage\\Scorching Flames.png"
+    }
+  }
+}

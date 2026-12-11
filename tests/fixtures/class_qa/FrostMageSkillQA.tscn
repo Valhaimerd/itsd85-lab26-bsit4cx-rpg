@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cv23vp7pasldr"]
+
+[ext_resource type="PackedScene" uid="uid://b4aiki4m08jx5" path="res://tests/fixtures/class_qa/RogueSkillQA.tscn" id="1"]
+[ext_resource type="Script" uid="uid://cmatnagis3qrl" path="res://scripts/characters/frost_mage/frost_mage_skill_qa.gd" id="2"]
+[ext_resource type="Script" uid="uid://gie6fg1pfjoi" path="res://scripts/ui/hud/frost_mage_skill_hud.gd" id="3"]
+
+[node name="FrostMageSkillQA" unique_id=1256142570 instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="SkillHUD" parent="." index="29" unique_id=927827890]
+script = ExtResource("3")

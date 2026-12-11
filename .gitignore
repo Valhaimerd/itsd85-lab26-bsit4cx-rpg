@@ -1,0 +1,15 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+*.apk
+*.aab
+*.ipa
+*.jks
+*.keystore
+*.p12
+.env
+.env.*
+export/
+export_credentials.cfg
+local.properties

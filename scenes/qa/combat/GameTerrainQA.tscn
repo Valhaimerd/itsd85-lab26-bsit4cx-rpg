@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dbtsewrblguvi"]
+
+[ext_resource type="Script" uid="uid://dw2i3ithxcw2p" path="res://scripts/qa/combat/game_terrain_qa.gd" id="1"]
+
+[node name="GameTerrainQA" type="Node" unique_id=1791940919]
+script = ExtResource("1")

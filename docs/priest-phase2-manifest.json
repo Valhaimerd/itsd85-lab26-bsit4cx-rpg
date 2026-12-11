@@ -1,0 +1,246 @@
+{
+  "assets": {
+    "basic_motion": {
+      "path": "res://assets/characters/priest/skills/RENDERED_PRIEST_STAFF_ATTACK_MOTION_EFFECT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Skills\\Basic Staff Attack\\Motion\\RENDERED_PRIEST_STAFF_ATTACK_MOTION_EFFECT.png",
+      "sha256": "4a223e8e7bcee390e805cdddfb0b77d9fd1e0c08e9a064ccdecc64ff11cf6811",
+      "frames": 4,
+      "cell": 64,
+      "fps": 20,
+      "loop": false,
+      "review": "approved_source_exported_review_required"
+    },
+    "basic_impact": {
+      "path": "res://assets/characters/priest/skills/RENDERED_PRIEST_STAFF_ATTACK_HIT_EFFECT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Skills\\Basic Staff Attack\\Impact\\RENDERED_PRIEST_STAFF_ATTACK_HIT_EFFECT.png",
+      "sha256": "eb95ed8d8c2ce0543ecc05dcf1c6fc51d0a3f58ed66e967ac8180f0079d6a5fb",
+      "frames": 4,
+      "cell": 64,
+      "fps": 20,
+      "loop": false,
+      "review": "approved_source_exported_review_required"
+    },
+    "radiant_mini_formation": {
+      "path": "res://assets/characters/priest/skills/RENDERED_PRIEST_STAFF_RADIANTBURST_MINI_FORMATION.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Skills\\Radiant Burst\\Mini Formation\\RENDERED_PRIEST_STAFF_RADIANTBURST_MINI_FORMATION.png",
+      "sha256": "187ca8adb1b37762d3d6f6d3853d49eb6e26d07db3451e9202956679c0b62252",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "radiant_mini_hold": {
+      "path": "res://assets/characters/priest/skills/RENDERED_PRIEST_STAFF_RADIANTBURST_MINI_HOLD.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Skills\\Radiant Burst\\Mini Hold\\RENDERED_PRIEST_STAFF_RADIANTBURST_MINI_HOLD.png",
+      "sha256": "1b25ecb98608a0447aa614244b84509ec31770eca6a3616e4e1047fd00ef43f8",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "radiant_damage_burst": {
+      "path": "res://assets/characters/priest/skills/RENDERED_PRIEST_STAFF_RADIANTBURST_DAMAGE_BURST.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Skills\\Radiant Burst\\Damage Burst\\RENDERED_PRIEST_STAFF_RADIANTBURST_DAMAGE_BURST.png",
+      "sha256": "275944e859f72975209cf8ae83ef44b3e5aa4629c49f73e49c852471c19b10d4",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "radiant_healing_burst": {
+      "path": "res://assets/characters/priest/skills/RENDERED_PRIEST_STAFF_RADIANTBURST_HEALING_BURST.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Skills\\Radiant Burst\\Healing Burst\\RENDERED_PRIEST_STAFF_RADIANTBURST_HEALING_BURST.png",
+      "sha256": "84181ac4f7e6237e47941d2a2830f619c657504ec0b7eb3dc3c19c834ee5d620",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "penance_mini_formation": {
+      "path": "res://assets/characters/priest/skills/RENDERED_PRIEST_STAFF_PENANCE_MINI_FORMATION.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Skills\\Penance\\Mini Formation\\RENDERED_PRIEST_STAFF_PENANCE_MINI_FORMATION.png",
+      "sha256": "9868dbe9d9dd0a2c8ce1e1a8f421e5001e2129cc0d26263b03ff26e45076a5aa",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "penance_mini_hold": {
+      "path": "res://assets/characters/priest/skills/RENDERED_PRIEST_STAFF_PENANCE_MINI_HOLD.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Skills\\Penance\\Mini Hold\\RENDERED_PRIEST_STAFF_PENANCE_MINI_HOLD.png",
+      "sha256": "cf4747116b357cd224b2a3225f3bb1eccf1d817f4ce20d1a7952c67d362a351a",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "penance_bolt_flight": {
+      "path": "res://assets/characters/priest/skills/RENDERED_PRIEST_STAFF_PENANCE_BOLT_FLIGHT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Skills\\Penance\\Bolt Flight\\RENDERED_PRIEST_STAFF_PENANCE_BOLT_FLIGHT.png",
+      "sha256": "9fa4b451b0917d3dcb85e8a0fd013f74d0854b3941b17dd6d4c0770c4f482641",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "penance_impact": {
+      "path": "res://assets/characters/priest/skills/RENDERED_PRIEST_STAFF_PENANCE_IMPACT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Skills\\Penance\\Impact\\RENDERED_PRIEST_STAFF_PENANCE_IMPACT.png",
+      "sha256": "69e77e9732c2a41f9d97da2d6f713f5618327f4c2b2443a9518e8391595b6b9f",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "penance_absorption_glint": {
+      "path": "res://assets/characters/priest/skills/RENDERED_PRIEST_STAFF_PENANCE_ABSORPTION_GLINT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Skills\\Penance\\Absorption Glint\\RENDERED_PRIEST_STAFF_PENANCE_ABSORPTION_GLINT.png",
+      "sha256": "5138d8d0bb9bafbb623959fb4c894014ff0acf7c0b6b50bdb917eb8bee424441",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "circle_mini_formation": {
+      "path": "res://assets/characters/priest/skills/RENDERED_PRIEST_STAFF_CIRCLEOFHEALING_MINI_FORMATION.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Skills\\Circle of Healing\\Mini Formation\\RENDERED_PRIEST_STAFF_CIRCLEOFHEALING_MINI_FORMATION.png",
+      "sha256": "b148cbd8cc226a81927bd8499716d100b351e0477044161ff6ce31e766c31eba",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "circle_mini_hold": {
+      "path": "res://assets/characters/priest/skills/RENDERED_PRIEST_STAFF_CIRCLEOFHEALING_MINI_HOLD.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Skills\\Circle of Healing\\Mini Hold\\RENDERED_PRIEST_STAFF_CIRCLEOFHEALING_MINI_HOLD.png",
+      "sha256": "5df89d98a012d52f9301d74566318fcd2a3a0c090c6c081fb447b5e68e3ebd5d",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "circle_healing_pulse": {
+      "path": "res://assets/characters/priest/skills/RENDERED_PRIEST_STAFF_CIRCLEOFHEALING_HEALING_PULSE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Skills\\Circle of Healing\\Healing Pulse\\RENDERED_PRIEST_STAFF_CIRCLEOFHEALING_HEALING_PULSE.png",
+      "sha256": "b4a348d300570ef9155de75f9449bb1df82704edefb1ec36d2179be94a751de2",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "barrier_mini_formation": {
+      "path": "res://assets/characters/priest/skills/RENDERED_PRIEST_STAFF_BARRIER_MINI_FORMATION.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Skills\\Barrier\\Mini Formation\\RENDERED_PRIEST_STAFF_BARRIER_MINI_FORMATION.png",
+      "sha256": "d4d4aaad52e9b4a0c638cfeaab790288226a8143e6a5fcfe50c320f16e48bfee",
+      "frames": 8,
+      "cell": 128,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "barrier_mini_hold": {
+      "path": "res://assets/characters/priest/skills/RENDERED_PRIEST_STAFF_BARRIER_MINI_HOLD.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Skills\\Barrier\\Mini Hold\\RENDERED_PRIEST_STAFF_BARRIER_MINI_HOLD.png",
+      "sha256": "3ffee53a412776c77ec070bd7e00f75762a1ad07422bdce15dc963be8b356470",
+      "frames": 8,
+      "cell": 128,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "barrier_appearance": {
+      "path": "res://assets/characters/priest/skills/RENDERED_PRIEST_STAFF_BARRIER_APPEARANCE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Skills\\Barrier\\Appearance\\RENDERED_PRIEST_STAFF_BARRIER_APPEARANCE.png",
+      "sha256": "404925639396bb1fc47a5e146238514d0b776dd046cf111e78a5952e8c6af0cb",
+      "frames": 8,
+      "cell": 128,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "barrier_hold": {
+      "path": "res://assets/characters/priest/skills/RENDERED_PRIEST_STAFF_BARRIER_HOLD.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Skills\\Barrier\\Hold\\RENDERED_PRIEST_STAFF_BARRIER_HOLD.png",
+      "sha256": "4e274b7a7f86404749de9e6517311736b953faf41148ef12d76233d94b605185",
+      "frames": 8,
+      "cell": 128,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "barrier_disappearance": {
+      "path": "res://assets/characters/priest/skills/RENDERED_PRIEST_STAFF_BARRIER_DISAPPEARANCE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Skills\\Barrier\\Disappearance\\RENDERED_PRIEST_STAFF_BARRIER_DISAPPEARANCE.png",
+      "sha256": "b50bd5568fbd1742256a7296e060e1ab85ddc4621a79cb23df0e8213971a0442",
+      "frames": 8,
+      "cell": 128,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "cast_enter": {
+      "path": "res://assets/characters/priest/RENDERED_PRIEST_STAFF_CHANNELING_V1.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Channeling\\RENDERED_PRIEST_STAFF_CHANNELING_V1.png",
+      "sha256": "ab9f87225a6481097c41e99ea9093598d07107b3132a3311891fb65fc2877be1",
+      "start": 0,
+      "frames": 2,
+      "cell": 64,
+      "fps": 8,
+      "loop": false
+    },
+    "cast_hold": {
+      "path": "res://assets/characters/priest/RENDERED_PRIEST_STAFF_CHANNELING_V1.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Channeling\\RENDERED_PRIEST_STAFF_CHANNELING_V1.png",
+      "sha256": "ab9f87225a6481097c41e99ea9093598d07107b3132a3311891fb65fc2877be1",
+      "start": 2,
+      "frames": 6,
+      "cell": 64,
+      "fps": 6,
+      "loop": true
+    },
+    "cast_release": {
+      "path": "res://assets/characters/priest/RENDERED_PRIEST_STAFF_CAST_RELEASE_V1.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Priest\\Cast Release\\RENDERED_PRIEST_STAFF_CAST_RELEASE_V1.png",
+      "sha256": "4960751d575969152462201cf9dffbd09b8e0a2707b13b129a6b35185640c9e9",
+      "start": 0,
+      "frames": 8,
+      "cell": 64,
+      "fps": 10,
+      "loop": false
+    }
+  },
+  "icons": {
+    "Radiant Burst": {
+      "path": "res://assets/ui/phase2/Priest/Radiant Burst.png",
+      "sha256": "b7c4d098d0e403752c3d004639992e385c7a1518391dfe088321e82832f6fb56"
+    },
+    "Penance": {
+      "path": "res://assets/ui/phase2/Priest/Penance.png",
+      "sha256": "08467b59ac94461c4f9915f07c74c917613a3cbbefd175e33d1726ab1f96e179"
+    },
+    "Circle of Healing": {
+      "path": "res://assets/ui/phase2/Priest/Circle of Healing.png",
+      "sha256": "f990c933032e6f5311126df675e6f4781841dff243407be5ee946994ac881c44"
+    },
+    "Barrier": {
+      "path": "res://assets/ui/phase2/Priest/Barrier.png",
+      "sha256": "d7425af1c05154a526543632c2bd141d6110f803a25b765b3c3bd0ddfd9b0f64"
+    },
+    "Healing Focus": {
+      "path": "res://assets/ui/phase2/Priest/Healing Focus.png",
+      "sha256": "c8125c35e2b4ed81f1e950e2f6cd5c124a575b18cba72716bb41f60ae03e5307"
+    }
+  }
+}

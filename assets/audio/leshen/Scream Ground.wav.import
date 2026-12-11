@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://0lv53mwpmcmf"
+path="res://.godot/imported/Scream Ground.wav-3917a6ad7da38178fdce76678b683086.sample"
+
+[deps]
+
+source_file="res://assets/audio/leshen/Scream Ground.wav"
+dest_files=["res://.godot/imported/Scream Ground.wav-3917a6ad7da38178fdce76678b683086.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

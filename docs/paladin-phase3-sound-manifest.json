@@ -1,0 +1,117 @@
+{
+  "status": "local QA; candidates not auditioned",
+  "cues": {
+    "footstep": {
+      "path": "res://assets/audio/paladin/footstep.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Footsteps\\paladin.wav",
+      "sha256": "000e5c6332fb2b26a106b29f28b3eaf97513f30327f03f3b849c3857b51cbe27",
+      "godot_sha256": "42106cdc7236bf2ecd2a432f730285fc7c86bf9c311113883254ec7732e9d3fa",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "jump": {
+      "path": "res://assets/audio/paladin/jump.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Jump.wav",
+      "sha256": "5b2178b9362306ab0febfd4884abb2b084651cc1c32b4af47fbb3a62578414cd",
+      "godot_sha256": "5b2178b9362306ab0febfd4884abb2b084651cc1c32b4af47fbb3a62578414cd",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "land": {
+      "path": "res://assets/audio/paladin/land.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Fall Impact.wav",
+      "sha256": "b4d262eb5c048167cceca9f5d790f6ad9310c14588ce87f5466c0a978228a4ca",
+      "godot_sha256": "b4d262eb5c048167cceca9f5d790f6ad9310c14588ce87f5466c0a978228a4ca",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "dash": {
+      "path": "res://assets/audio/paladin/dash.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Dash.wav",
+      "sha256": "9fa2b44236c14e6b7a5c8ba2643b4a161f9db45e410289583a2b108dc9c7d87f",
+      "godot_sha256": "5441aeaeae4a74cabfa18cb1166cf8a8f80761df137fec25bb41a5612a7e002f",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "down": {
+      "path": "res://assets/audio/paladin/down.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Down\\Paladin.wav",
+      "sha256": "2e111b0b578893c6568a9d3c41939e16ffe16f9018666d05a4adb87b68409cc7",
+      "godot_sha256": "2e111b0b578893c6568a9d3c41939e16ffe16f9018666d05a4adb87b68409cc7",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "revive": {
+      "path": "res://assets/audio/paladin/revive.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Revive\\Paladin.wav",
+      "sha256": "fdda5a783aa8d03aa37716bb6d595538e249e99a0126a78a75fd47ef4873a50b",
+      "godot_sha256": "fdda5a783aa8d03aa37716bb6d595538e249e99a0126a78a75fd47ef4873a50b",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "mace_swing": {
+      "path": "res://assets/audio/paladin/mace_swing.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Weapon Basic Melee Attack\\Mace Smack.wav",
+      "sha256": "2fe019f2546aa08f762efcb09820118b84ed866d0e07cf3dd5916d723e599b67",
+      "godot_sha256": "2fe019f2546aa08f762efcb09820118b84ed866d0e07cf3dd5916d723e599b67",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "mace_hit": {
+      "path": "res://assets/audio/paladin/mace_hit.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Weapon Basic Melee Impact\\Mace Hit.wav",
+      "sha256": "0714c8810a93b2f2f8dfb04e3e0f20acfe52d5f80049c6702aa72eab68214972",
+      "godot_sha256": "f7a16c4794deb81f7c0c154e6a92f25d2cdda7b8fccecc3b882d5bde6891573a",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged. Added RIFF padding.",
+      "selection": "provisional; listening review pending"
+    },
+    "purge": {
+      "path": "res://assets/audio/paladin/purge.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Impact\\Purge Heal.wav",
+      "sha256": "c22eec9d07f15668837f22c2245d621ce034400c93fbf3f7ad209e61d3a75350",
+      "godot_sha256": "c22eec9d07f15668837f22c2245d621ce034400c93fbf3f7ad209e61d3a75350",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "guard": {
+      "path": "res://assets/audio/paladin/guard.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Skill Effects\\Guard.wav",
+      "sha256": "e0127bc0dae8a35e233ba510760ab087e953d54c52fd7cdd777941659884cf6a",
+      "godot_sha256": "6cd4162c9852c41606cbb696a7bb7956a7f2212d6a6244f3825ac3d41ef6099f",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged. Added RIFF padding.",
+      "selection": "provisional; listening review pending"
+    },
+    "oath_cast": {
+      "path": "res://assets/audio/paladin/oath_cast.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Skill Effects\\Divine Oath Cast.wav",
+      "sha256": "9463b69f0a90dbce0f35828c9009a72461f05a00648a51cddfe3176ffa44cc63",
+      "godot_sha256": "9463b69f0a90dbce0f35828c9009a72461f05a00648a51cddfe3176ffa44cc63",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "oath_impact": {
+      "path": "res://assets/audio/paladin/oath_impact.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Skill Effects\\Skill Impact\\Divine Oath Impact.wav",
+      "sha256": "b27a2c44c4eb82b8bc2634381a13508e97dbdf96ac960ffe6d866cc20125d02f",
+      "godot_sha256": "6d382b2b7e5b740ddd4325c392dcbff30daf58de6dc2216a99c47ec42075ac0e",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "banner_entrance": {
+      "path": "res://assets/audio/paladin/banner_entrance.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Skill Effects\\Battle Banner Entrance.wav",
+      "sha256": "09c378c27e44520c4c855fe3a07d6ade91c3f28b784fb4611a0390dc6985fafd",
+      "godot_sha256": "09c378c27e44520c4c855fe3a07d6ade91c3f28b784fb4611a0390dc6985fafd",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "banner_theme": {
+      "path": "res://assets/audio/paladin/banner_theme.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Skill Effects\\Battle Banner Theme.wav",
+      "sha256": "2aa113616f82218de33889ad18b1222ac6239c98a698a4000311a2ea8b547e6d",
+      "godot_sha256": "14734e08455d76dee28ef1b3eef7463cea0e9361e896199e163fd3a50f4a97b4",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    }
+  }
+}

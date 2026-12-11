@@ -1,0 +1,221 @@
+{
+  "scope": "Isolated Rogue phase 2 QA; all selected artwork remains review-required; preview FPS is not gameplay timing.",
+  "assets": {
+    "swipe": {
+      "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_SWIPE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Swipe\\RENDERED_ROGUE_DUALDAGGERS_SWIPE.png",
+      "sha256": "1939d5faecca834e5bc8222bbfffcb007dd1753ba7839eb2f40d49958c870bd4",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "swipe_fx": {
+      "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_SWIPE_EFFECT_V1.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Swipe\\Effect\\RENDERED_ROGUE_DUALDAGGERS_SWIPE_EFFECT_V1.png",
+      "sha256": "403dcb5d7f985cb9f06f5cd46fb3a521fb054a781a8826385f41a7167a86ef59",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "dagger_flight": {
+      "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_BASICDAGGER_FLIGHT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Basic Dagger\\Flight\\RENDERED_ROGUE_DUALDAGGERS_BASICDAGGER_FLIGHT.png",
+      "sha256": "64037752d0d9cf16f02da30cb293e8a2e70f09c5d7d9a199994e8984db1deed2",
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "status": "approved_source_exported_review_required"
+    },
+    "dagger_release": {
+      "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_ATTACK_RELEASE_EFFECT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Basic Dagger\\Release\\RENDERED_ROGUE_DUALDAGGERS_ATTACK_RELEASE_EFFECT.png",
+      "sha256": "f00dd8a4bdbe026280a99d33ab7071a79d8af24a820ac496b086fd7ca68e1a38",
+      "frames": 4,
+      "fps": 20,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "dagger_impact": {
+      "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_ATTACK_HIT_EFFECT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Basic Dagger\\Impact\\RENDERED_ROGUE_DUALDAGGERS_ATTACK_HIT_EFFECT.png",
+      "sha256": "ceb5564eb82a3255325ac9a666c73ad8afc42939a5975f81229e7140d9a96e32",
+      "frames": 4,
+      "fps": 20,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "dagger_embed": {
+      "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_BASICDAGGER_EMBEDDED_FADE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Basic Dagger\\Embedded Fade\\RENDERED_ROGUE_DUALDAGGERS_BASICDAGGER_EMBEDDED_FADE.png",
+      "sha256": "475f28452abccc341e904894123cc7358a5cb61abc4d12c9207baa65344686e8",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "powder_throw": {
+      "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_SHOCKPOWDER_THROW.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Shock Powder\\Throw\\RENDERED_ROGUE_DUALDAGGERS_SHOCKPOWDER_THROW.png",
+      "sha256": "65bbcbae1f5029bbcb70aaf4c1e32e0b27fed5133aa2dd82b223af4633fc6344",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "sack_flight": {
+      "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_SHOCKPOWDER_SACK_FLIGHT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Shock Powder\\Sack Flight\\RENDERED_ROGUE_DUALDAGGERS_SHOCKPOWDER_SACK_FLIGHT.png",
+      "sha256": "509b0ebe2a590c35fb071402fa6438798a7508e6b10b954ea84c17f6e459a519",
+      "frames": 8,
+      "fps": 8,
+      "loop": true,
+      "status": "approved_source_exported_review_required"
+    },
+    "powder_burst": {
+      "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_SHOCKPOWDER_POWDER_BURST.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Shock Powder\\Powder Burst\\RENDERED_ROGUE_DUALDAGGERS_SHOCKPOWDER_POWDER_BURST.png",
+      "sha256": "414c668133624a80498100cba5e049a03d8097f0e36c1c156fdbbf579eed8ab4",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "shadow_departure": {
+      "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_SHADOWSTEP_DEPARTURE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Shadowstep\\Departure\\RENDERED_ROGUE_DUALDAGGERS_SHADOWSTEP_DEPARTURE.png",
+      "sha256": "07e82221cfce1850d19b34793d86f80b46919b272b20accc965bab0d33615685",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "shadow_arrival": {
+      "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_SHADOWSTEP_ARRIVAL.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Shadowstep\\Arrival\\RENDERED_ROGUE_DUALDAGGERS_SHADOWSTEP_ARRIVAL.png",
+      "sha256": "1c47932f33e326af9862645d732c61c67291b7458d226f801db8c3f91f934287",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "root_appearance": {
+      "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_SHADOWSTEP_ROOT_APPEARANCE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Shadowstep\\Root Appearance\\RENDERED_ROGUE_DUALDAGGERS_SHADOWSTEP_ROOT_APPEARANCE.png",
+      "sha256": "b35401a70cdd18456eb6554684a94a55745048094f014d96d70ea59dab6afa4c",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "root_hold": {
+      "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_SHADOWSTEP_ROOT_HOLD.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Shadowstep\\Root Hold\\RENDERED_ROGUE_DUALDAGGERS_SHADOWSTEP_ROOT_HOLD.png",
+      "sha256": "9c170a74b4be9a052213f99061ad4b4797d6f1ed391920694f32ee424ee9cefc",
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "status": "approved_source_exported_review_required"
+    },
+    "root_disappearance": {
+      "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_SHADOWSTEP_ROOT_DISAPPEARANCE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Shadowstep\\Root Disappearance\\RENDERED_ROGUE_DUALDAGGERS_SHADOWSTEP_ROOT_DISAPPEARANCE.png",
+      "sha256": "3f46498d9839a65a7a3077c87bbc068f7bf9114e10458ac60c5b494ae9e2fc13",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "mutilate_dash": {
+      "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_MUTILATE_DASH.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Mutilate\\Dash\\RENDERED_ROGUE_DUALDAGGERS_MUTILATE_DASH.png",
+      "sha256": "da0962bd2c94d6cef011eb6b7dc4487265bbf910da5d34526984f0bafc1545a3",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "mutilate_strike": {
+      "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_MUTILATE_STRIKE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Mutilate\\Strike\\RENDERED_ROGUE_DUALDAGGERS_MUTILATE_STRIKE.png",
+      "sha256": "9851e08e87df28d05886a1374b1f5256e68b234b7c7ecc4892a97d92710a00aa",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "mutilate_streaks": {
+      "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_MUTILATE_DASH_STREAKS.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Mutilate\\Dash Streaks\\RENDERED_ROGUE_DUALDAGGERS_MUTILATE_DASH_STREAKS.png",
+      "sha256": "226cc2ed68d97f3108a5d94aa6c68a6da6ac9fb2c6d32598fb2b27d2d422543f",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "mutilate_x": {
+      "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_MUTILATE_SILVER_X.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Mutilate\\Silver X\\RENDERED_ROGUE_DUALDAGGERS_MUTILATE_SILVER_X.png",
+      "sha256": "1c1ff8ecd5ad4ab8837fdb4164bef2b7fefdcb3c6778928a030a45e7a83fb037",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "heal": {
+      "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_MUTILATE_HEAL_PARTICLE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Mutilate\\Heal Particle\\RENDERED_ROGUE_DUALDAGGERS_MUTILATE_HEAL_PARTICLE.png",
+      "sha256": "48cfdfe1776ecd964b834cf1c3b69dca6d78a8c6c81ab6f8ca17affb15d4164c",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "poison": {
+      "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_COATEDBLADES_POISON_SKULL.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Coated Blades\\Poison Skull\\RENDERED_ROGUE_DUALDAGGERS_COATEDBLADES_POISON_SKULL.png",
+      "sha256": "585cee4b6642531f746ceac2ae89c4bb00b03183f0614261984d6fb4359a2d9c",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "stun": {
+      "path": "res://assets/characters/rogue/skills/RENDERED_PALADIN_MACESHIELD_STUN_LOOP_WHITE_V1.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Paladin\\Skills\\Stun\\RENDERED_PALADIN_MACESHIELD_STUN_LOOP_WHITE_V1.png",
+      "sha256": "38018caac2887dac79f2ae5f4ab83c9b5a7252d5f3e02618eda23db6df038ec2",
+      "frames": 10,
+      "fps": 10,
+      "loop": true,
+      "status": "approved_source_exported_review_required"
+    }
+  },
+  "icons": {
+    "Swipe": {
+      "path": "res://assets/ui/phase2/Rogue/Swipe.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Rogue\\Swipe.png",
+      "sha256": "7b522450a6e387c3bcb8cc6f61373214c1cc38a4371c00538288db57bbde8808"
+    },
+    "Shock Powder": {
+      "path": "res://assets/ui/phase2/Rogue/Shock Powder.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Rogue\\Shock Powder.png",
+      "sha256": "79195e1dfbcb28e0311f23ee545cd4b973895535218956d8364b8b6d36f3ccab"
+    },
+    "Shadowstep": {
+      "path": "res://assets/ui/phase2/Rogue/Shadowstep.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Rogue\\Shadowstep.png",
+      "sha256": "2c5e0ca5372088386eb96a254a3c62fbbdc05523467d663501278e76fd428481"
+    },
+    "Mutilate": {
+      "path": "res://assets/ui/phase2/Rogue/Mutilate.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Rogue\\Mutilate.png",
+      "sha256": "a7c29d75ed8848c2e8b48ea66fe3371aeab269562cdbfcf203ef808f79e0bd3d"
+    },
+    "Coated Blades": {
+      "path": "res://assets/ui/phase2/Rogue/Coated Blades.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Rogue\\Coated Blades.png",
+      "sha256": "1d41e5622a354ceb2dfd327d94f6c322cbec05aa8cc80a7ad952024632afe1fe"
+    }
+  }
+}

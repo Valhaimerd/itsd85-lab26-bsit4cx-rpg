@@ -1,0 +1,490 @@
+[gd_scene load_steps=83 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_IDLE.png" id="tex_0"]
+
+[ext_resource type="Texture2D" path="res://assets/characters/rogue/RENDERED_ROGUE_DUALDAGGERS_IDLE.png" id="tex_1"]
+
+[ext_resource type="Texture2D" path="res://assets/characters/archer/RENDERED_ARCHER_BOW_IDLE_V10.png" id="tex_2"]
+
+[ext_resource type="Texture2D" path="res://assets/characters/paladin/RENDERED_PALADIN_MACESHIELD_IDLE.png" id="tex_3"]
+
+[ext_resource type="Texture2D" path="res://assets/characters/priest/RENDERED_PRIEST_STAFF_IDLE_V3.png" id="tex_4"]
+
+[ext_resource type="Texture2D" path="res://assets/characters/fire_mage/RENDERED_FIREMAGE_STAFF_IDLE_COLOR_V2.png" id="tex_5"]
+
+[ext_resource type="Texture2D" path="res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_IDLE.png" id="tex_6"]
+
+[ext_resource type="Texture2D" path="res://assets/characters/arcane_mage/RENDERED_ARCANEMAGE_STAFF_IDLE_V18.png" id="tex_7"]
+
+[sub_resource type="RectangleShape2D" id="FloorShape"]
+size = Vector2(1280, 160)
+
+[sub_resource type="RectangleShape2D" id="BoundaryShape"]
+size = Vector2(32, 720)
+
+[sub_resource type="AtlasTexture" id="frame_0_0"]
+atlas = ExtResource("tex_0")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_0_1"]
+atlas = ExtResource("tex_0")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_0_2"]
+atlas = ExtResource("tex_0")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_0_3"]
+atlas = ExtResource("tex_0")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_0_4"]
+atlas = ExtResource("tex_0")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_0_5"]
+atlas = ExtResource("tex_0")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_0_6"]
+atlas = ExtResource("tex_0")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_0_7"]
+atlas = ExtResource("tex_0")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="idle_0"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("frame_0_0")}, {"duration": 1.0, "texture": SubResource("frame_0_1")}, {"duration": 1.0, "texture": SubResource("frame_0_2")}, {"duration": 1.0, "texture": SubResource("frame_0_3")}, {"duration": 1.0, "texture": SubResource("frame_0_4")}, {"duration": 1.0, "texture": SubResource("frame_0_5")}, {"duration": 1.0, "texture": SubResource("frame_0_6")}, {"duration": 1.0, "texture": SubResource("frame_0_7")}], "loop": true, "name": &"idle", "speed": 6.0}]
+
+[sub_resource type="AtlasTexture" id="frame_1_0"]
+atlas = ExtResource("tex_1")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_1_1"]
+atlas = ExtResource("tex_1")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_1_2"]
+atlas = ExtResource("tex_1")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_1_3"]
+atlas = ExtResource("tex_1")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_1_4"]
+atlas = ExtResource("tex_1")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_1_5"]
+atlas = ExtResource("tex_1")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_1_6"]
+atlas = ExtResource("tex_1")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_1_7"]
+atlas = ExtResource("tex_1")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="idle_1"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("frame_1_0")}, {"duration": 1.0, "texture": SubResource("frame_1_1")}, {"duration": 1.0, "texture": SubResource("frame_1_2")}, {"duration": 1.0, "texture": SubResource("frame_1_3")}, {"duration": 1.0, "texture": SubResource("frame_1_4")}, {"duration": 1.0, "texture": SubResource("frame_1_5")}, {"duration": 1.0, "texture": SubResource("frame_1_6")}, {"duration": 1.0, "texture": SubResource("frame_1_7")}], "loop": true, "name": &"idle", "speed": 6.0}]
+
+[sub_resource type="AtlasTexture" id="frame_2_0"]
+atlas = ExtResource("tex_2")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_2_1"]
+atlas = ExtResource("tex_2")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_2_2"]
+atlas = ExtResource("tex_2")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_2_3"]
+atlas = ExtResource("tex_2")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_2_4"]
+atlas = ExtResource("tex_2")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_2_5"]
+atlas = ExtResource("tex_2")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_2_6"]
+atlas = ExtResource("tex_2")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_2_7"]
+atlas = ExtResource("tex_2")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="idle_2"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("frame_2_0")}, {"duration": 1.0, "texture": SubResource("frame_2_1")}, {"duration": 1.0, "texture": SubResource("frame_2_2")}, {"duration": 1.0, "texture": SubResource("frame_2_3")}, {"duration": 1.0, "texture": SubResource("frame_2_4")}, {"duration": 1.0, "texture": SubResource("frame_2_5")}, {"duration": 1.0, "texture": SubResource("frame_2_6")}, {"duration": 1.0, "texture": SubResource("frame_2_7")}], "loop": true, "name": &"idle", "speed": 6.0}]
+
+[sub_resource type="AtlasTexture" id="frame_3_0"]
+atlas = ExtResource("tex_3")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_3_1"]
+atlas = ExtResource("tex_3")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_3_2"]
+atlas = ExtResource("tex_3")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_3_3"]
+atlas = ExtResource("tex_3")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_3_4"]
+atlas = ExtResource("tex_3")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_3_5"]
+atlas = ExtResource("tex_3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_3_6"]
+atlas = ExtResource("tex_3")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_3_7"]
+atlas = ExtResource("tex_3")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="idle_3"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("frame_3_0")}, {"duration": 1.0, "texture": SubResource("frame_3_1")}, {"duration": 1.0, "texture": SubResource("frame_3_2")}, {"duration": 1.0, "texture": SubResource("frame_3_3")}, {"duration": 1.0, "texture": SubResource("frame_3_4")}, {"duration": 1.0, "texture": SubResource("frame_3_5")}, {"duration": 1.0, "texture": SubResource("frame_3_6")}, {"duration": 1.0, "texture": SubResource("frame_3_7")}], "loop": true, "name": &"idle", "speed": 6.0}]
+
+[sub_resource type="AtlasTexture" id="frame_4_0"]
+atlas = ExtResource("tex_4")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_4_1"]
+atlas = ExtResource("tex_4")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_4_2"]
+atlas = ExtResource("tex_4")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_4_3"]
+atlas = ExtResource("tex_4")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_4_4"]
+atlas = ExtResource("tex_4")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_4_5"]
+atlas = ExtResource("tex_4")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_4_6"]
+atlas = ExtResource("tex_4")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_4_7"]
+atlas = ExtResource("tex_4")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="idle_4"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("frame_4_0")}, {"duration": 1.0, "texture": SubResource("frame_4_1")}, {"duration": 1.0, "texture": SubResource("frame_4_2")}, {"duration": 1.0, "texture": SubResource("frame_4_3")}, {"duration": 1.0, "texture": SubResource("frame_4_4")}, {"duration": 1.0, "texture": SubResource("frame_4_5")}, {"duration": 1.0, "texture": SubResource("frame_4_6")}, {"duration": 1.0, "texture": SubResource("frame_4_7")}], "loop": true, "name": &"idle", "speed": 6.0}]
+
+[sub_resource type="AtlasTexture" id="frame_5_0"]
+atlas = ExtResource("tex_5")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_5_1"]
+atlas = ExtResource("tex_5")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_5_2"]
+atlas = ExtResource("tex_5")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_5_3"]
+atlas = ExtResource("tex_5")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_5_4"]
+atlas = ExtResource("tex_5")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_5_5"]
+atlas = ExtResource("tex_5")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_5_6"]
+atlas = ExtResource("tex_5")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_5_7"]
+atlas = ExtResource("tex_5")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="idle_5"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("frame_5_0")}, {"duration": 1.0, "texture": SubResource("frame_5_1")}, {"duration": 1.0, "texture": SubResource("frame_5_2")}, {"duration": 1.0, "texture": SubResource("frame_5_3")}, {"duration": 1.0, "texture": SubResource("frame_5_4")}, {"duration": 1.0, "texture": SubResource("frame_5_5")}, {"duration": 1.0, "texture": SubResource("frame_5_6")}, {"duration": 1.0, "texture": SubResource("frame_5_7")}], "loop": true, "name": &"idle", "speed": 6.0}]
+
+[sub_resource type="AtlasTexture" id="frame_6_0"]
+atlas = ExtResource("tex_6")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_6_1"]
+atlas = ExtResource("tex_6")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_6_2"]
+atlas = ExtResource("tex_6")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_6_3"]
+atlas = ExtResource("tex_6")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_6_4"]
+atlas = ExtResource("tex_6")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_6_5"]
+atlas = ExtResource("tex_6")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_6_6"]
+atlas = ExtResource("tex_6")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_6_7"]
+atlas = ExtResource("tex_6")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="idle_6"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("frame_6_0")}, {"duration": 1.0, "texture": SubResource("frame_6_1")}, {"duration": 1.0, "texture": SubResource("frame_6_2")}, {"duration": 1.0, "texture": SubResource("frame_6_3")}, {"duration": 1.0, "texture": SubResource("frame_6_4")}, {"duration": 1.0, "texture": SubResource("frame_6_5")}, {"duration": 1.0, "texture": SubResource("frame_6_6")}, {"duration": 1.0, "texture": SubResource("frame_6_7")}], "loop": true, "name": &"idle", "speed": 6.0}]
+
+[sub_resource type="AtlasTexture" id="frame_7_0"]
+atlas = ExtResource("tex_7")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_7_1"]
+atlas = ExtResource("tex_7")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_7_2"]
+atlas = ExtResource("tex_7")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_7_3"]
+atlas = ExtResource("tex_7")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_7_4"]
+atlas = ExtResource("tex_7")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_7_5"]
+atlas = ExtResource("tex_7")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_7_6"]
+atlas = ExtResource("tex_7")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="frame_7_7"]
+atlas = ExtResource("tex_7")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="idle_7"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("frame_7_0")}, {"duration": 1.0, "texture": SubResource("frame_7_1")}, {"duration": 1.0, "texture": SubResource("frame_7_2")}, {"duration": 1.0, "texture": SubResource("frame_7_3")}, {"duration": 1.0, "texture": SubResource("frame_7_4")}, {"duration": 1.0, "texture": SubResource("frame_7_5")}, {"duration": 1.0, "texture": SubResource("frame_7_6")}, {"duration": 1.0, "texture": SubResource("frame_7_7")}], "loop": true, "name": &"idle", "speed": 6.0}]
+
+[node name="CharacterIdleLineup" type="Node2D"]
+
+[node name="Heading" type="Label" parent="."]
+offset_left = 48.0
+offset_top = 24.0
+offset_right = 1232.0
+offset_bottom = 56.0
+theme_override_font_sizes/font_size = 22
+text = "CHARACTER IDLE LINEUP — QA PREVIEW"
+
+[node name="ReviewNote" type="Label" parent="."]
+offset_left = 48.0
+offset_top = 60.0
+offset_right = 1232.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 16
+text = "* Native sprite review required. All animation and alignment remain under review."
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(640, 640)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("FloorShape")
+
+[node name="Surface" type="Polygon2D" parent="Floor"]
+color = Color(0.14901961, 0.19215687, 0.2509804, 1)
+polygon = PackedVector2Array(-640, -80, 640, -80, 640, 80, -640, 80)
+
+[node name="LeftBoundary" type="StaticBody2D" parent="."]
+position = Vector2(76, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftBoundary"]
+shape = SubResource("BoundaryShape")
+
+[node name="RightBoundary" type="StaticBody2D" parent="."]
+position = Vector2(1204, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightBoundary"]
+shape = SubResource("BoundaryShape")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+
+[node name="Warrior" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(150, 508)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("idle_0")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="WarriorLabel" type="Label" parent="."]
+offset_left = 80.0
+offset_top = 575.0
+offset_right = 220.0
+offset_bottom = 605.0
+theme_override_font_sizes/font_size = 17
+text = "Warrior"
+horizontal_alignment = 1
+
+
+[node name="Rogue" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(290, 508)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("idle_1")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="RogueLabel" type="Label" parent="."]
+offset_left = 220.0
+offset_top = 575.0
+offset_right = 360.0
+offset_bottom = 605.0
+theme_override_font_sizes/font_size = 17
+text = "Rogue *"
+horizontal_alignment = 1
+
+
+[node name="Archer" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(430, 508)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("idle_2")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="ArcherLabel" type="Label" parent="."]
+offset_left = 360.0
+offset_top = 575.0
+offset_right = 500.0
+offset_bottom = 605.0
+theme_override_font_sizes/font_size = 17
+text = "Archer *"
+horizontal_alignment = 1
+
+
+[node name="Paladin" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(570, 508)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("idle_3")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="PaladinLabel" type="Label" parent="."]
+offset_left = 500.0
+offset_top = 575.0
+offset_right = 640.0
+offset_bottom = 605.0
+theme_override_font_sizes/font_size = 17
+text = "Paladin *"
+horizontal_alignment = 1
+
+
+[node name="Priest" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(710, 508)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("idle_4")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="PriestLabel" type="Label" parent="."]
+offset_left = 640.0
+offset_top = 575.0
+offset_right = 780.0
+offset_bottom = 605.0
+theme_override_font_sizes/font_size = 17
+text = "Priest"
+horizontal_alignment = 1
+
+
+[node name="FireMage" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(850, 508)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("idle_5")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="FireMageLabel" type="Label" parent="."]
+offset_left = 780.0
+offset_top = 575.0
+offset_right = 920.0
+offset_bottom = 605.0
+theme_override_font_sizes/font_size = 17
+text = "Fire Mage"
+horizontal_alignment = 1
+
+
+[node name="FrostMage" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(990, 508)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("idle_6")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="FrostMageLabel" type="Label" parent="."]
+offset_left = 920.0
+offset_top = 575.0
+offset_right = 1060.0
+offset_bottom = 605.0
+theme_override_font_sizes/font_size = 17
+text = "Frost Mage"
+horizontal_alignment = 1
+
+
+[node name="ArcaneMage" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1130, 508)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("idle_7")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="ArcaneMageLabel" type="Label" parent="."]
+offset_left = 1060.0
+offset_top = 575.0
+offset_right = 1200.0
+offset_bottom = 605.0
+theme_override_font_sizes/font_size = 17
+text = "Arcane Mage"
+horizontal_alignment = 1

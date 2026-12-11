@@ -1,0 +1,124 @@
+{
+  "cues": {
+    "0_idle": {
+      "path": "res://assets/audio/forest_monsters/wolf_idle.wav"
+    },
+    "0_attack": {
+      "path": "res://assets/audio/forest_monsters/wolf_attack.wav"
+    },
+    "0_impact": {
+      "path": "res://assets/audio/forest_monsters/wolf_impact.wav"
+    },
+    "0_death": {
+      "path": "res://assets/audio/forest_monsters/wolf_death.wav"
+    },
+    "1_idle": {
+      "path": "res://assets/audio/forest_monsters/boar_idle.wav"
+    },
+    "1_attack": {
+      "path": "res://assets/audio/forest_monsters/boar_attack.wav"
+    },
+    "1_impact": {
+      "path": "res://assets/audio/forest_monsters/boar_impact.wav"
+    },
+    "1_death": {
+      "path": "res://assets/audio/forest_monsters/boar_death.wav"
+    },
+    "2_idle": {
+      "path": "res://assets/audio/forest_monsters/treant_idle.wav"
+    },
+    "2_attack": {
+      "path": "res://assets/audio/forest_monsters/treant_attack.wav"
+    },
+    "2_impact": {
+      "path": "res://assets/audio/forest_monsters/treant_impact.wav"
+    },
+    "2_death": {
+      "path": "res://assets/audio/forest_monsters/treant_death.wav"
+    },
+    "3_idle": {
+      "path": "res://assets/audio/forest_monsters/giant_spider_idle.wav"
+    },
+    "3_attack": {
+      "path": "res://assets/audio/forest_monsters/giant_spider_attack.wav"
+    },
+    "3_impact": {
+      "path": "res://assets/audio/forest_monsters/giant_spider_impact.wav"
+    },
+    "3_death": {
+      "path": "res://assets/audio/forest_monsters/giant_spider_death.wav"
+    },
+    "4_idle": {
+      "path": "res://assets/audio/forest_monsters/wisp_idle.wav"
+    },
+    "4_attack": {
+      "path": "res://assets/audio/forest_monsters/wisp_attack.wav"
+    },
+    "4_impact": {
+      "path": "res://assets/audio/forest_monsters/wisp_impact.wav"
+    },
+    "4_death": {
+      "path": "res://assets/audio/forest_monsters/wisp_death.wav"
+    },
+    "5_idle": {
+      "path": "res://assets/audio/forest_monsters/mushroom_folk_idle.wav"
+    },
+    "5_attack": {
+      "path": "res://assets/audio/forest_monsters/mushroom_folk_attack.wav"
+    },
+    "5_impact": {
+      "path": "res://assets/audio/forest_monsters/mushroom_folk_impact.wav"
+    },
+    "5_death": {
+      "path": "res://assets/audio/forest_monsters/mushroom_folk_death.wav"
+    },
+    "6_idle": {
+      "path": "res://assets/audio/forest_monsters/golem_idle.wav"
+    },
+    "6_attack": {
+      "path": "res://assets/audio/forest_monsters/golem_attack.wav"
+    },
+    "6_impact": {
+      "path": "res://assets/audio/forest_monsters/golem_impact.wav"
+    },
+    "6_death": {
+      "path": "res://assets/audio/forest_monsters/golem_death.wav"
+    },
+    "7_idle": {
+      "path": "res://assets/audio/forest_monsters/troll_idle.wav"
+    },
+    "7_attack": {
+      "path": "res://assets/audio/forest_monsters/troll_attack.wav"
+    },
+    "7_impact": {
+      "path": "res://assets/audio/forest_monsters/troll_impact.wav"
+    },
+    "7_death": {
+      "path": "res://assets/audio/forest_monsters/troll_death.wav"
+    },
+    "8_idle": {
+      "path": "res://assets/audio/forest_monsters/moss_monster_idle.wav"
+    },
+    "8_attack": {
+      "path": "res://assets/audio/forest_monsters/moss_monster_attack.wav"
+    },
+    "8_impact": {
+      "path": "res://assets/audio/forest_monsters/moss_monster_impact.wav"
+    },
+    "8_death": {
+      "path": "res://assets/audio/forest_monsters/moss_monster_death.wav"
+    },
+    "9_idle": {
+      "path": "res://assets/audio/forest_monsters/goblin_idle.wav"
+    },
+    "9_attack": {
+      "path": "res://assets/audio/forest_monsters/goblin_attack.wav"
+    },
+    "9_impact": {
+      "path": "res://assets/audio/forest_monsters/goblin_impact.wav"
+    },
+    "9_death": {
+      "path": "res://assets/audio/forest_monsters/goblin_death.wav"
+    }
+  }
+}

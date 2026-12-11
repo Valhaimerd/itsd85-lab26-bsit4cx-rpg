@@ -1,0 +1,125 @@
+{
+  "status": "local QA; candidates not auditioned",
+  "cues": {
+    "footstep": {
+      "path": "res://assets/audio/frost_mage/footstep.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Footsteps\\frost.wav",
+      "sha256": "9424d04b8e9f5f9ee128e437bfb912661c4145fc2566380f8f1e34440127cabf",
+      "godot_sha256": "35753511140ec80581271028b063281bff001eef4f6eea73eaddcd5342d09233",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "jump": {
+      "path": "res://assets/audio/frost_mage/jump.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Jump.wav",
+      "sha256": "5b2178b9362306ab0febfd4884abb2b084651cc1c32b4af47fbb3a62578414cd",
+      "godot_sha256": "5b2178b9362306ab0febfd4884abb2b084651cc1c32b4af47fbb3a62578414cd",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "land": {
+      "path": "res://assets/audio/frost_mage/land.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Fall Impact.wav",
+      "sha256": "b4d262eb5c048167cceca9f5d790f6ad9310c14588ce87f5466c0a978228a4ca",
+      "godot_sha256": "b4d262eb5c048167cceca9f5d790f6ad9310c14588ce87f5466c0a978228a4ca",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "dash": {
+      "path": "res://assets/audio/frost_mage/dash.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Dash.wav",
+      "sha256": "9fa2b44236c14e6b7a5c8ba2643b4a161f9db45e410289583a2b108dc9c7d87f",
+      "godot_sha256": "5441aeaeae4a74cabfa18cb1166cf8a8f80761df137fec25bb41a5612a7e002f",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "down": {
+      "path": "res://assets/audio/frost_mage/down.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Down\\Frost Mage.wav",
+      "sha256": "9aa23dad82b480c577204107cda152c0dde84e33cb93036caab4ee6111c27e54",
+      "godot_sha256": "9aa23dad82b480c577204107cda152c0dde84e33cb93036caab4ee6111c27e54",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "revive": {
+      "path": "res://assets/audio/frost_mage/revive.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Revive\\Frost Mage.wav",
+      "sha256": "256a7d59855d02d351698cc936629d31a07766de14343118db6f6196c6876124",
+      "godot_sha256": "256a7d59855d02d351698cc936629d31a07766de14343118db6f6196c6876124",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "staff_swing": {
+      "path": "res://assets/audio/frost_mage/staff_swing.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Weapon Basic Melee Attack\\Staff Smack.wav",
+      "sha256": "05cd51e030a8744963c5316cb844f006154aa371637b001b200239881453c1c2",
+      "godot_sha256": "85310187dfb964d18318d658aba1273449fa98e7ce01c7c0a74be29716621acd",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "staff_hit": {
+      "path": "res://assets/audio/frost_mage/staff_hit.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Weapon Basic Melee Impact\\Staff Hit.wav",
+      "sha256": "34ef950cf6415c564a0bb8dab83e9acaaff631e6fffcc737d3678c42ece538c8",
+      "godot_sha256": "8d2285cfa1538aa2bb71ce3720a5f6aae72753f8e358ea93fd746c23e85d3d0c",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "formation": {
+      "path": "res://assets/audio/frost_mage/formation.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Formation\\Frost Mage.wav",
+      "sha256": "1895df04d1a67b7781ee02e36642e4b3812b262d245d70cfb49032736a2e2253",
+      "godot_sha256": "1895df04d1a67b7781ee02e36642e4b3812b262d245d70cfb49032736a2e2253",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "release": {
+      "path": "res://assets/audio/frost_mage/release.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Release\\Frost Mage.wav",
+      "sha256": "2d93547c3ac7c09ee010f9dbc986e57b016d6cee749cabd888e1dd29dc6ba3d6",
+      "godot_sha256": "2d93547c3ac7c09ee010f9dbc986e57b016d6cee749cabd888e1dd29dc6ba3d6",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "icicle": {
+      "path": "res://assets/audio/frost_mage/icicle.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Impact\\Icicle.wav",
+      "sha256": "3c5d5b97bbeb3df1077d3dc28f73e1832fa338cfe21ce1d305ed30d74193c650",
+      "godot_sha256": "3c5d5b97bbeb3df1077d3dc28f73e1832fa338cfe21ce1d305ed30d74193c650",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "nova": {
+      "path": "res://assets/audio/frost_mage/nova.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Impact\\Frost Nova.wav",
+      "sha256": "01145fa8c776814046fdf73a0745858d91e7c1ad7021fdb0b02fc9dbb9ce446d",
+      "godot_sha256": "01145fa8c776814046fdf73a0745858d91e7c1ad7021fdb0b02fc9dbb9ce446d",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "lance": {
+      "path": "res://assets/audio/frost_mage/lance.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Impact\\Ice Lance.wav",
+      "sha256": "735223f61fbc20b45f4b2ef9090d45d95c81550258372613e87b3900817e9aa8",
+      "godot_sha256": "735223f61fbc20b45f4b2ef9090d45d95c81550258372613e87b3900817e9aa8",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "blizzard": {
+      "path": "res://assets/audio/frost_mage/blizzard.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Impact\\Blizzard Cloud.wav",
+      "sha256": "d062199b89a08e64ea600167aee5bb1f6f05b3f948f7a1e13612e661f98f73d5",
+      "godot_sha256": "d062199b89a08e64ea600167aee5bb1f6f05b3f948f7a1e13612e661f98f73d5",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "falling_ice": {
+      "path": "res://assets/audio/frost_mage/falling_ice.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Impact\\Falling Ice.wav",
+      "sha256": "341506587c015b1bcad14ebf26fdbe7943f9bfa503c8571b0f19751af21e8256",
+      "godot_sha256": "341506587c015b1bcad14ebf26fdbe7943f9bfa503c8571b0f19751af21e8256",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    }
+  }
+}

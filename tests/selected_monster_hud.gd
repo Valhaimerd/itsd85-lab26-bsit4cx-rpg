@@ -1,0 +1,45 @@
+extends SceneTree
+
+func _initialize() -> void:
+    run.call_deferred()
+
+func run() -> void:
+    var host := Node2D.new()
+    root.add_child(host)
+    var hud = load("res://scripts/ui/warrior_encounter_qa.gd").new()
+    host.add_child(hud)
+    await process_frame
+    var boss_red := Color("a8333b")
+    hud._start_boss()
+    assert(hud.hp.get_theme_stylebox("fill").bg_color == boss_red)
+    hud.boss.receive_test_hit(100.0)
+    hud._process(0.016)
+    assert(hud.hp.max_value == hud.boss.MAX_HEALTH and hud.hp.value == hud.boss.health)
+    assert(hud.hp_text.text == "999900 / 1000000")
+    var actor = load("res://scripts/monsters/bosses/leshen/leshen_controlled.gd").new()
+    hud.show_selected_monster(actor, true)
+    hud._process(0.016)
+    assert(hud.boss_mode and hud.title.text == "LESHEN")
+    assert(hud.hp.get_theme_stylebox("fill").bg_color == boss_red)
+    assert(hud.hp.max_value == 800.0 and hud.hp.value == 800.0 and hud.hp_text.text == "800 / 800")
+    actor.health = 357
+    hud._process(0.016)
+    assert(hud.hp.value == 357.0 and hud.hp_text.text == "357 / 800")
+    hud.show_selected_monster(actor, false)
+    hud._process(0.016)
+    assert(not hud.boss_mode and hud.wave_remaining == 1)
+    actor.alive = false
+    hud._process(0.016)
+    assert(hud.wave_remaining == 0)
+    hud.show_selected_monster(null, false)
+    assert(hud.wave_remaining == 0)
+    hud.show_stage_wave("WAVE 1", "2 enemies remaining", 2, 2)
+    assert(hud.hp.get_theme_stylebox("fill").bg_color == Color("ac6e37"))
+    hud.show_stage_boss(actor, 2)
+    assert(hud.hp.get_theme_stylebox("fill").bg_color == boss_red and hud.hp.value == 357.0)
+    hud.show_stage_wave("WAVE 2", "3 enemies remaining", 3, 3)
+    assert(hud.hp.get_theme_stylebox("fill").bg_color == Color("ac6e37"))
+    actor.free()
+    host.free()
+    print("Selected monster HUD passed")
+    quit()

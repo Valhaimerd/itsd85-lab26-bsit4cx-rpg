@@ -1,0 +1,365 @@
+{
+  "assets": {
+    "basic_motion": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_ATTACK_MOTION_EFFECT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Basic Staff Attack\\Motion\\RENDERED_FROSTMAGE_STAFF_ATTACK_MOTION_EFFECT.png",
+      "sha256": "68eafdd06f0d1c19c33815f2c6ca27c98d7121b22955b4705f6fb8c9f3be7a25",
+      "frames": 4,
+      "cell": 64,
+      "fps": 20.0,
+      "loop": false,
+      "review": "approved_source_exported_review_required"
+    },
+    "basic_impact": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_ATTACK_HIT_EFFECT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Basic Staff Attack\\Impact\\RENDERED_FROSTMAGE_STAFF_ATTACK_HIT_EFFECT.png",
+      "sha256": "e7fcf7e266b94b12e2ebe795614dc7891622efbb64fce0b92aae02e7472f2c6d",
+      "frames": 4,
+      "cell": 64,
+      "fps": 20.0,
+      "loop": false,
+      "review": "approved_source_exported_review_required"
+    },
+    "icicle_formation": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_ICICLE_FORMATION.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Icicle\\Formation\\RENDERED_FROSTMAGE_STAFF_ICICLE_FORMATION.png",
+      "sha256": "01cf20fe7248ad0e6c7f25b97b89bd28013b9b8ba89c745069de277ee93d496e",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "icicle_hold": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_ICICLE_HOLD.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Icicle\\Hold\\RENDERED_FROSTMAGE_STAFF_ICICLE_HOLD.png",
+      "sha256": "637d9dbdaeb23d8866fe7ab5c4e69fd76c55e456877ea6d02bdffbf8bcde70cf",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "icicle_flight": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_ICICLE_FLIGHT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Icicle\\Flight\\RENDERED_FROSTMAGE_STAFF_ICICLE_FLIGHT.png",
+      "sha256": "81d5205d8f2bc76b1069a14c0c1dcd787d0a8d3f37001e30b313c3f4a1ca1d81",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "icicle_impact": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_ICICLE_IMPACT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Icicle\\Impact\\RENDERED_FROSTMAGE_STAFF_ICICLE_IMPACT.png",
+      "sha256": "52375ec2bf59faab7c4d058901ad7425992c18bc94fdc49a00a7b3d5e6bf9fc3",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "nova_mini_formation": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_FROSTNOVA_MINI_FORMATION.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Frost Nova\\Mini Formation\\RENDERED_FROSTMAGE_STAFF_FROSTNOVA_MINI_FORMATION.png",
+      "sha256": "7aef8552d69969f6010d9e2d2c50c3a4c99c2118f02968059d1b749c24b1fc62",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "nova_mini_hold": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_FROSTNOVA_MINI_HOLD.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Frost Nova\\Mini Hold\\RENDERED_FROSTMAGE_STAFF_FROSTNOVA_MINI_HOLD.png",
+      "sha256": "1bfa273044377b160c834e526085ff3050db08dbbf3a2e3645169625bd21b585",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "nova_burst_and_fade": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_FROSTNOVA_BURST_AND_FADE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Frost Nova\\Burst and Fade\\RENDERED_FROSTMAGE_STAFF_FROSTNOVA_BURST_AND_FADE.png",
+      "sha256": "ea16b219166dc5dfdd6095f0458c9087e43e8cbc8df8e40f22bdf5335e1fcc6f",
+      "frames": 12,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "lance_mini_formation": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_ICELANCE_MINI_FORMATION.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Ice Lance\\Mini Formation\\RENDERED_FROSTMAGE_STAFF_ICELANCE_MINI_FORMATION.png",
+      "sha256": "af95d1c97d44eb0e0fb484f1fa13f471c39f6f60c313ea131d57e543ef736a35",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "lance_charge_hold": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_ICELANCE_CHARGE_HOLD.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Ice Lance\\Charge Hold\\RENDERED_FROSTMAGE_STAFF_ICELANCE_CHARGE_HOLD.png",
+      "sha256": "5b5a445dca95b95e140911525627f5278b57a7d46cd2885e72aedf1d15dbb58c",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "lance_flight": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_ICELANCE_FLIGHT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Ice Lance\\Flight\\RENDERED_FROSTMAGE_STAFF_ICELANCE_FLIGHT.png",
+      "sha256": "bd183b498743a57fcbc8c13cf34ce6b93b030e978804451c5ea3effb5de32217",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "lance_impact": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_ICELANCE_IMPACT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Ice Lance\\Impact\\RENDERED_FROSTMAGE_STAFF_ICELANCE_IMPACT.png",
+      "sha256": "e53227f92979ffb5ca9c3fb167ecb1edcd51c225e9901c9bccd19f280fa63e33",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "blizzard_mini_formation": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_BLIZZARD_MINI_FORMATION.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Blizzard\\Mini Formation\\RENDERED_FROSTMAGE_STAFF_BLIZZARD_MINI_FORMATION.png",
+      "sha256": "49e0ed376207adb40ff9b9d0d79596143b4709a45d8e9e6e250d3b95c7429e1b",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "blizzard_mini_hold": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_BLIZZARD_MINI_HOLD.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Blizzard\\Mini Hold\\RENDERED_FROSTMAGE_STAFF_BLIZZARD_MINI_HOLD.png",
+      "sha256": "e1e402715192a8535ca057f52f7d3c93d58f9cdd7844c66201efd346c78b3000",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "blizzard_cloud_creation": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_BLIZZARD_CLOUD_CREATION.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Blizzard\\Cloud Creation\\RENDERED_FROSTMAGE_STAFF_BLIZZARD_CLOUD_CREATION.png",
+      "sha256": "f49808e9ef876153ff0e88f12117f5d5c8943bcd16df5d1a1b3d169bfdf35182",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "blizzard_cloud_loop": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_BLIZZARD_CLOUD_LOOP.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Blizzard\\Cloud Loop\\RENDERED_FROSTMAGE_STAFF_BLIZZARD_CLOUD_LOOP.png",
+      "sha256": "a1bde9f35c41d875d775ba0a17b7e24bf1acdb6f820ed3fd09f01240a68ce59c",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "blizzard_cloud_disappearance": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_BLIZZARD_CLOUD_DISAPPEARANCE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Blizzard\\Cloud Disappearance\\RENDERED_FROSTMAGE_STAFF_BLIZZARD_CLOUD_DISAPPEARANCE.png",
+      "sha256": "11926468be45ef693574c63773629d47ec6cf2dee1e1414b2f7e045185e0f25a",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "blizzard_shard_1": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_BLIZZARD_FALLING_ICE_VARIANT_1.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Blizzard\\Falling Ice\\RENDERED_FROSTMAGE_STAFF_BLIZZARD_FALLING_ICE_VARIANT_1.png",
+      "sha256": "08c0b4531333b049a87c8b893e0ea7774a2648a7a05c3329196732ee51041f7c",
+      "frames": 4,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "blizzard_shard_2": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_BLIZZARD_FALLING_ICE_VARIANT_2.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Blizzard\\Falling Ice\\RENDERED_FROSTMAGE_STAFF_BLIZZARD_FALLING_ICE_VARIANT_2.png",
+      "sha256": "2043a39417fbd10f8dcdcfd4e1d0ff32aea12d5fa92bb31ee5ea620b66f10b38",
+      "frames": 4,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "blizzard_shard_3": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_BLIZZARD_FALLING_ICE_VARIANT_3.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Blizzard\\Falling Ice\\RENDERED_FROSTMAGE_STAFF_BLIZZARD_FALLING_ICE_VARIANT_3.png",
+      "sha256": "dfb25c19420361f8fbf0861ecb32bd30fc82ffde5c687207646478020e91b90b",
+      "frames": 4,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "blizzard_shard_4": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_BLIZZARD_FALLING_ICE_VARIANT_4.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Blizzard\\Falling Ice\\RENDERED_FROSTMAGE_STAFF_BLIZZARD_FALLING_ICE_VARIANT_4.png",
+      "sha256": "a064af1b4eb3ffc7ad838cd5417db79aa33d7b8c6eda4b4923c9c1056839fc8c",
+      "frames": 4,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "blizzard_impact_1": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_BLIZZARD_ICE_IMPACT_VARIANT_1.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Blizzard\\Ice Impact\\RENDERED_FROSTMAGE_STAFF_BLIZZARD_ICE_IMPACT_VARIANT_1.png",
+      "sha256": "f8128e93a8c59a9df47957ad21366616ba2a2864e2dce8a2c24f8d6bf92edc0d",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "blizzard_impact_2": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_BLIZZARD_ICE_IMPACT_VARIANT_2.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Blizzard\\Ice Impact\\RENDERED_FROSTMAGE_STAFF_BLIZZARD_ICE_IMPACT_VARIANT_2.png",
+      "sha256": "5b0f8fa4f7b1944299a173a3d7fc898f01164adff29613ba27709fad33bfaec2",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "blizzard_impact_3": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_BLIZZARD_ICE_IMPACT_VARIANT_3.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Blizzard\\Ice Impact\\RENDERED_FROSTMAGE_STAFF_BLIZZARD_ICE_IMPACT_VARIANT_3.png",
+      "sha256": "30c00ecbbdbc489c8eb91f3160a144b4018e55a1b383311091f0185bb172afc0",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "blizzard_impact_4": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_BLIZZARD_ICE_IMPACT_VARIANT_4.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Blizzard\\Ice Impact\\RENDERED_FROSTMAGE_STAFF_BLIZZARD_ICE_IMPACT_VARIANT_4.png",
+      "sha256": "3af93a29bd31c954142d5a4d445e9eb901190368e3381755560979be3c7abd3b",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "frozen_appearance": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_FROZEN_APPEARANCE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Frozen\\Appearance\\RENDERED_FROSTMAGE_STAFF_FROZEN_APPEARANCE.png",
+      "sha256": "532bf06c684269563bfd45e4992d376cb7d0e04e5b2f777ae85e972455f6ea9e",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "frozen_crumble": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_FROZEN_CRUMBLE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Frozen\\Crumble\\RENDERED_FROSTMAGE_STAFF_FROZEN_CRUMBLE.png",
+      "sha256": "87e5481e952ae00bbbd610b26f9665782e09f01bc9941999e556a47a4fc7885b",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "chilling": {
+      "path": "res://assets/characters/frost_mage/skills/RENDERED_FROSTMAGE_STAFF_CHILLING_LOOP.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Skills\\Chilling\\RENDERED_FROSTMAGE_STAFF_CHILLING_LOOP.png",
+      "sha256": "cd80d69d95120731e54ba896815de2f41a372d265d15c79378c66467b6de0659",
+      "frames": 10,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "cast_enter": {
+      "path": "res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_CHANNELING.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Channeling\\RENDERED_FROSTMAGE_STAFF_CHANNELING.png",
+      "sha256": "dee3a2ec9db9891cd827a7ebfafb33fb71b15deade3072a1de4ee96002742dfa",
+      "indices": [
+        0,
+        1
+      ],
+      "frames": 2,
+      "cell": 64,
+      "fps": 8,
+      "loop": false
+    },
+    "cast_hold": {
+      "path": "res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_CHANNELING.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Channeling\\RENDERED_FROSTMAGE_STAFF_CHANNELING.png",
+      "sha256": "dee3a2ec9db9891cd827a7ebfafb33fb71b15deade3072a1de4ee96002742dfa",
+      "indices": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frames": 6,
+      "cell": 64,
+      "fps": 6,
+      "loop": true
+    },
+    "cast_release": {
+      "path": "res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_CAST_RELEASE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Cast Release\\RENDERED_FROSTMAGE_STAFF_CAST_RELEASE.png",
+      "sha256": "435c1c0d18f4bdfe3face5aae40ffc8372ebdc11a9a330dab31cb5d5a5b8afee",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frames": 8,
+      "cell": 64,
+      "fps": 10,
+      "loop": false
+    }
+  },
+  "icons": {
+    "Icicle": {
+      "path": "res://assets/ui/phase2/Frost Mage/Icicle.png",
+      "sha256": "e40c9f7c387dc5f844ad46f1a29be00c5cce7d76ed81119edbd2d779c6c88c69"
+    },
+    "Frost Nova": {
+      "path": "res://assets/ui/phase2/Frost Mage/Frost Nova.png",
+      "sha256": "cdb7e20bdc50a7f806aff970d6b8ce909e99415e659b33feed3d209acbe3a670"
+    },
+    "Ice Lance": {
+      "path": "res://assets/ui/phase2/Frost Mage/Ice Lance.png",
+      "sha256": "9516bbebad0180ae9b26e0a2e2f97710114ddaec4c1410bd94f054138882e31e"
+    },
+    "Blizzard": {
+      "path": "res://assets/ui/phase2/Frost Mage/Blizzard.png",
+      "sha256": "d81a3487e30e535355f21b95d862a2a11aef158270b8d9438ce13186b8e61586"
+    },
+    "Winter's Chill": {
+      "path": "res://assets/ui/phase2/Frost Mage/Winter's Chill.png",
+      "sha256": "f36d0ba751bc2561ba79c24390409b48a79ac55e6eff8af3dae54124b1297f04"
+    }
+  }
+}

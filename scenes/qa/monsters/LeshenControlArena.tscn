@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bwdchggphb2id"]
+
+[ext_resource type="Script" uid="uid://b3sg26o7rf0u" path="res://scripts/qa/monsters/leshen_control_arena.gd" id="1"]
+
+[node name="LeshenControlArena" type="Node2D" unique_id=79996097]
+script = ExtResource("1")

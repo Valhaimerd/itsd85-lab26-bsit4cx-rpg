@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ddveguwd7amm"
+path="res://.godot/imported/Forest Music.mp3-304c7a5fd068bcdaa7afeb02a65dc5b9.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/stage1/Forest Music.mp3"
+dest_files=["res://.godot/imported/Forest Music.mp3-304c7a5fd068bcdaa7afeb02a65dc5b9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

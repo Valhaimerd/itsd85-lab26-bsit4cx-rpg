@@ -1,0 +1,332 @@
+[
+  {
+    "id": "wolf",
+    "name": "Wolf",
+    "controller": "res://scripts/monster_wolf_ai.gd",
+    "airborne_art": false,
+    "clips": {
+      "idle": {
+        "path": "res://assets/monsters/forest_qa/wolf_idle_aligned_v2.png",
+        "count": 6,
+        "ms": 150
+      },
+      "move": {
+        "path": "res://assets/monsters/forest_qa/wolf_move_idlematch_v2.png",
+        "count": 8,
+        "ms": 100
+      },
+      "attack": {
+        "path": "res://assets/monsters/forest_qa/wolf_attack_idlematch_v2.png",
+        "count": 8,
+        "ms": 100
+      },
+      "death": {
+        "path": "res://assets/monsters/forest_qa/wolf_death_idlematch_v2.png",
+        "count": 8,
+        "ms": 100
+      },
+      "jump": {
+        "path": "res://assets/monsters/forest_qa/wolf_jump_idlematch_v2.png",
+        "count": 8,
+        "ms": 100
+      }
+    }
+  },
+  {
+    "id": "boar",
+    "name": "Boar",
+    "controller": "res://scripts/monster_boar_ai.gd",
+    "airborne_art": false,
+    "clips": {
+      "idle": {
+        "path": "res://assets/monsters/forest_qa/boar_idle.png",
+        "count": 6,
+        "ms": 150
+      },
+      "move": {
+        "path": "res://assets/monsters/forest_qa/boar_move_idlematch_v2.png",
+        "count": 8,
+        "ms": 100
+      },
+      "attack": {
+        "path": "res://assets/monsters/forest_qa/boar_attack_idlematch_v2.png",
+        "count": 12,
+        "ms": 100
+      },
+      "death": {
+        "path": "res://assets/monsters/forest_qa/boar_death_idlematch_v2.png",
+        "count": 8,
+        "ms": 100
+      },
+      "jump": {
+        "path": "res://assets/monsters/forest_qa/boar_jump.png",
+        "count": 8,
+        "ms": 100
+      }
+    }
+  },
+  {
+    "id": "treant",
+    "name": "Treant",
+    "controller": "res://scripts/monster_treant_ai.gd",
+    "airborne_art": true,
+    "clips": {
+      "idle": {
+        "path": "res://assets/monsters/forest_qa/treant_idle.png",
+        "count": 8,
+        "ms": 150
+      },
+      "move": {
+        "path": "res://assets/monsters/forest_qa/treant_move_idlematch_v2.png",
+        "count": 8,
+        "ms": 100
+      },
+      "attack": {
+        "path": "res://assets/monsters/forest_qa/treant_attack_idlematch_v3.png",
+        "count": 12,
+        "ms": 100
+      },
+      "death": {
+        "path": "res://assets/monsters/forest_qa/treant_death_idlematch_v3.png",
+        "count": 10,
+        "ms": 100
+      },
+      "jump": {
+        "path": "res://assets/monsters/forest_qa/treant_jump_idlematch_v2.png",
+        "count": 8,
+        "ms": 100
+      }
+    }
+  },
+  {
+    "id": "giant_spider",
+    "name": "Giant Spider",
+    "controller": "res://scripts/monster_spider_ai.gd",
+    "airborne_art": true,
+    "clips": {
+      "idle": {
+        "path": "res://assets/monsters/forest_qa/giant_spider_idle.png",
+        "count": 8,
+        "ms": 150
+      },
+      "move": {
+        "path": "res://assets/monsters/forest_qa/giant_spider_move_idlematch_v2.png",
+        "count": 8,
+        "ms": 100
+      },
+      "attack": {
+        "path": "res://assets/monsters/forest_qa/giant_spider_attack_idlematch_v2.png",
+        "count": 10,
+        "ms": 100
+      },
+      "death": {
+        "path": "res://assets/monsters/forest_qa/giant_spider_death_idlematch_v2.png",
+        "count": 9,
+        "ms": 100
+      },
+      "jump": {
+        "path": "res://assets/monsters/forest_qa/giant_spider_jump_idlematch_v2.png",
+        "count": 8,
+        "ms": 100
+      }
+    }
+  },
+  {
+    "id": "wisp",
+    "name": "Wisp",
+    "controller": "res://scripts/monster_wisp_ai.gd",
+    "airborne_art": true,
+    "clips": {
+      "idle": {
+        "path": "res://assets/monsters/forest_qa/wisp_idle_aligned_v2.png",
+        "count": 6,
+        "ms": 150
+      },
+      "move": {
+        "path": "res://assets/monsters/forest_qa/wisp_move_idlematch_v2.png",
+        "count": 8,
+        "ms": 100
+      },
+      "attack": {
+        "path": "res://assets/monsters/forest_qa/wisp_attack_idlematch_v2.png",
+        "count": 10,
+        "ms": 100
+      },
+      "death": {
+        "path": "res://assets/monsters/forest_qa/wisp_death_idlematch_v2.png",
+        "count": 8,
+        "ms": 100
+      },
+      "jump": {
+        "path": "res://assets/monsters/forest_qa/wisp_jump_idlematch_v2.png",
+        "count": 8,
+        "ms": 100
+      }
+    }
+  },
+  {
+    "id": "mushroom_folk",
+    "name": "Mushroom Folk",
+    "controller": "res://scripts/monsters/regular/mushroom_folk/monster_mushroom_ai.gd",
+    "airborne_art": true,
+    "clips": {
+      "idle": {
+        "path": "res://assets/monsters/forest_qa/mushroom_folk_idle.png",
+        "count": 6,
+        "ms": 150
+      },
+      "move": {
+        "path": "res://assets/monsters/forest_qa/mushroom_folk_move.png",
+        "count": 8,
+        "ms": 100
+      },
+      "attack": {
+        "path": "res://assets/monsters/forest_qa/mushroom_folk_attack.png",
+        "count": 12,
+        "ms": 100
+      },
+      "death": {
+        "path": "res://assets/monsters/forest_qa/mushroom_folk_death.png",
+        "count": 8,
+        "ms": 100
+      },
+      "jump": {
+        "path": "res://assets/monsters/forest_qa/mushroom_folk_jump_idlematch_v2.png",
+        "count": 8,
+        "ms": 100
+      }
+    }
+  },
+  {
+    "id": "golem",
+    "name": "Golem",
+    "controller": "res://scripts/monster_golem_ai.gd",
+    "airborne_art": true,
+    "clips": {
+      "idle": {
+        "path": "res://assets/monsters/forest_qa/golem_idle.png",
+        "count": 8,
+        "ms": 150
+      },
+      "move": {
+        "path": "res://assets/monsters/forest_qa/golem_move.png",
+        "count": 8,
+        "ms": 100
+      },
+      "attack": {
+        "path": "res://assets/monsters/forest_qa/golem_attack.png",
+        "count": 14,
+        "ms": 100
+      },
+      "death": {
+        "path": "res://assets/monsters/forest_qa/golem_death.png",
+        "count": 10,
+        "ms": 100
+      },
+      "jump": {
+        "path": "res://assets/monsters/forest_qa/golem_jump.png",
+        "count": 8,
+        "ms": 100
+      }
+    }
+  },
+  {
+    "id": "troll",
+    "name": "Troll",
+    "controller": "res://scripts/monster_troll_ai.gd",
+    "airborne_art": true,
+    "clips": {
+      "idle": {
+        "path": "res://assets/monsters/forest_qa/troll_idle.png",
+        "count": 8,
+        "ms": 150
+      },
+      "move": {
+        "path": "res://assets/monsters/forest_qa/troll_move.png",
+        "count": 8,
+        "ms": 100
+      },
+      "attack": {
+        "path": "res://assets/monsters/forest_qa/troll_attack.png",
+        "count": 12,
+        "ms": 100
+      },
+      "death": {
+        "path": "res://assets/monsters/forest_qa/troll_death.png",
+        "count": 10,
+        "ms": 100
+      },
+      "jump": {
+        "path": "res://assets/monsters/forest_qa/troll_jump_idlematch_v2.png",
+        "count": 8,
+        "ms": 100
+      }
+    }
+  },
+  {
+    "id": "moss_monster",
+    "name": "Moss Monster",
+    "controller": "res://scripts/monster_moss_ai.gd",
+    "airborne_art": true,
+    "clips": {
+      "idle": {
+        "path": "res://assets/monsters/forest_qa/moss_monster_idle.png",
+        "count": 8,
+        "ms": 150
+      },
+      "move": {
+        "path": "res://assets/monsters/forest_qa/moss_monster_move.png",
+        "count": 8,
+        "ms": 100
+      },
+      "attack": {
+        "path": "res://assets/monsters/forest_qa/moss_monster_attack_idlematch_v2.png",
+        "count": 12,
+        "ms": 100
+      },
+      "death": {
+        "path": "res://assets/monsters/forest_qa/moss_monster_death_idlematch_v2.png",
+        "count": 9,
+        "ms": 100
+      },
+      "jump": {
+        "path": "res://assets/monsters/forest_qa/moss_monster_jump.png",
+        "count": 8,
+        "ms": 100
+      }
+    }
+  },
+  {
+    "id": "goblin",
+    "name": "Goblin",
+    "controller": "res://scripts/monster_goblin_ai.gd",
+    "airborne_art": true,
+    "clips": {
+      "idle": {
+        "path": "res://assets/monsters/forest_qa/goblin_idle.png",
+        "count": 8,
+        "ms": 150
+      },
+      "move": {
+        "path": "res://assets/monsters/forest_qa/goblin_move.png",
+        "count": 8,
+        "ms": 100
+      },
+      "attack": {
+        "path": "res://assets/monsters/forest_qa/goblin_attack.png",
+        "count": 8,
+        "ms": 100
+      },
+      "death": {
+        "path": "res://assets/monsters/forest_qa/goblin_death.png",
+        "count": 8,
+        "ms": 100
+      },
+      "jump": {
+        "path": "res://assets/monsters/forest_qa/goblin_jump_idlematch_v2.png",
+        "count": 8,
+        "ms": 100
+      }
+    }
+  }
+]

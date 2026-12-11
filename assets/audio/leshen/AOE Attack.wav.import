@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cdhthkcnhugqp"
+path="res://.godot/imported/AOE Attack.wav-6dd2257696e59e8324e5de278537f841.sample"
+
+[deps]
+
+source_file="res://assets/audio/leshen/AOE Attack.wav"
+dest_files=["res://.godot/imported/AOE Attack.wav-6dd2257696e59e8324e5de278537f841.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

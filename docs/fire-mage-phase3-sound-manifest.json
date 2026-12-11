@@ -1,0 +1,117 @@
+{
+  "status": "local QA; candidates not auditioned",
+  "cues": {
+    "footstep": {
+      "path": "res://assets/audio/fire_mage/footstep.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Footsteps\\fire.wav",
+      "sha256": "c37cb85477ef97004829b355bd5746babf754893b439d1837be3676fffb286b4",
+      "godot_sha256": "7bfc46123d334bf98bdb10cb129ef7260d2fddcdd6176b0a437e5985cf6c6df8",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "jump": {
+      "path": "res://assets/audio/fire_mage/jump.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Jump.wav",
+      "sha256": "5b2178b9362306ab0febfd4884abb2b084651cc1c32b4af47fbb3a62578414cd",
+      "godot_sha256": "5b2178b9362306ab0febfd4884abb2b084651cc1c32b4af47fbb3a62578414cd",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "land": {
+      "path": "res://assets/audio/fire_mage/land.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Fall Impact.wav",
+      "sha256": "b4d262eb5c048167cceca9f5d790f6ad9310c14588ce87f5466c0a978228a4ca",
+      "godot_sha256": "b4d262eb5c048167cceca9f5d790f6ad9310c14588ce87f5466c0a978228a4ca",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "dash": {
+      "path": "res://assets/audio/fire_mage/dash.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Dash.wav",
+      "sha256": "9fa2b44236c14e6b7a5c8ba2643b4a161f9db45e410289583a2b108dc9c7d87f",
+      "godot_sha256": "5441aeaeae4a74cabfa18cb1166cf8a8f80761df137fec25bb41a5612a7e002f",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "down": {
+      "path": "res://assets/audio/fire_mage/down.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Down\\Fire Mage.wav",
+      "sha256": "6df460eed9d9a7844c09fe78f1f769bdaa533b6f0a28e1a729726de58a26a710",
+      "godot_sha256": "6df460eed9d9a7844c09fe78f1f769bdaa533b6f0a28e1a729726de58a26a710",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "revive": {
+      "path": "res://assets/audio/fire_mage/revive.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Revive\\Fire Mage.wav",
+      "sha256": "3052961d18674595a321f3d33b12d9bc6514635b5826a0ee95c45c5782250193",
+      "godot_sha256": "3052961d18674595a321f3d33b12d9bc6514635b5826a0ee95c45c5782250193",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "staff_swing": {
+      "path": "res://assets/audio/fire_mage/staff_swing.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Weapon Basic Melee Attack\\Staff Smack.wav",
+      "sha256": "05cd51e030a8744963c5316cb844f006154aa371637b001b200239881453c1c2",
+      "godot_sha256": "85310187dfb964d18318d658aba1273449fa98e7ce01c7c0a74be29716621acd",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "staff_hit": {
+      "path": "res://assets/audio/fire_mage/staff_hit.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Weapon Basic Melee Impact\\Staff Hit.wav",
+      "sha256": "34ef950cf6415c564a0bb8dab83e9acaaff631e6fffcc737d3678c42ece538c8",
+      "godot_sha256": "8d2285cfa1538aa2bb71ce3720a5f6aae72753f8e358ea93fd746c23e85d3d0c",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "formation": {
+      "path": "res://assets/audio/fire_mage/formation.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Formation\\Fire Mage.wav",
+      "sha256": "5d54547593efd13eeda5ca237118774117591769ebc3421f0f06f9755b7b514d",
+      "godot_sha256": "5d54547593efd13eeda5ca237118774117591769ebc3421f0f06f9755b7b514d",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "release": {
+      "path": "res://assets/audio/fire_mage/release.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Release\\Fire Mage.wav",
+      "sha256": "3ccc4743cdcfc8b7c1bd500472ebb1567e40b9bedb37ac99df25924fed45046d",
+      "godot_sha256": "3ccc4743cdcfc8b7c1bd500472ebb1567e40b9bedb37ac99df25924fed45046d",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "fireball": {
+      "path": "res://assets/audio/fire_mage/fireball.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Impact\\Fireball.wav",
+      "sha256": "0ed8aa723a1189da00f115d7402508a291906bd249a80036e71a59f1020e67eb",
+      "godot_sha256": "0ed8aa723a1189da00f115d7402508a291906bd249a80036e71a59f1020e67eb",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "fire_breath": {
+      "path": "res://assets/audio/fire_mage/fire_breath.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Impact\\Firebreath.wav",
+      "sha256": "2598d4ae3de285b1d425f6ed11d123f20eee866da6f002f5a76817c9f84c2a74",
+      "godot_sha256": "2598d4ae3de285b1d425f6ed11d123f20eee866da6f002f5a76817c9f84c2a74",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "meteor": {
+      "path": "res://assets/audio/fire_mage/meteor.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Impact\\Meteor.wav",
+      "sha256": "c32b8738d138a3ea5327535ada362e31647511613321cce779cbeb73fc293138",
+      "godot_sha256": "c32b8738d138a3ea5327535ada362e31647511613321cce779cbeb73fc293138",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "wall": {
+      "path": "res://assets/audio/fire_mage/wall.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Impact\\Wall of Flames.wav",
+      "sha256": "76c83a8a62b5250169a46a88288ceaf98879e50fceb5a2475b328ffd79de9c11",
+      "godot_sha256": "76c83a8a62b5250169a46a88288ceaf98879e50fceb5a2475b328ffd79de9c11",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    }
+  }
+}

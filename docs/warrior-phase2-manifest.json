@@ -1,0 +1,311 @@
+{
+  "scope": "Isolated Warrior phase 2 QA; approved-source exports remain review-required; preview FPS is not combat timing.",
+  "assets": {
+    "whirlwind": {
+      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_WHIRLWIND.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Whirlwind\\RENDERED_WARRIOR_DOUBLEAXE_WHIRLWIND_V2.png",
+      "sha256": "bad2646f1d1252cea160d1129a65dafb3a12546f3505f4188c97423293b1efc0",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 12,
+      "fps": 15,
+      "loop": true,
+      "status": "approved_source_exported_review_required"
+    },
+    "whirlwind_fx": {
+      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_WHIRLWIND_EFFECT_V1.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Whirlwind\\Effect\\RENDERED_WARRIOR_DOUBLEAXE_WHIRLWIND_EFFECT_V1.png",
+      "sha256": "c609ff7c161570cf79d93627e9ef1c1daf24527aa967deed988b9ef294bd7dd7",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "status": "approved_source_exported_review_required"
+    },
+    "basic_motion": {
+      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_ATTACK_MOTION_EFFECT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Basic Axe Attack\\Motion\\RENDERED_WARRIOR_DOUBLEAXE_ATTACK_MOTION_EFFECT.png",
+      "sha256": "aecfa794eea8253fa1f173d29119837b526583954d7a95c03becd95d57f2d918",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "fps": 20,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "basic_impact": {
+      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_ATTACK_HIT_EFFECT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Basic Axe Attack\\Impact\\RENDERED_WARRIOR_DOUBLEAXE_ATTACK_HIT_EFFECT.png",
+      "sha256": "e1e0cda13d81d0e6120e56b6722b656f28b88d7623f03597f2d83e598c2b5729",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "fps": 20,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "throw_ground": {
+      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_THROWWEAPON_GROUND_THROW.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Throw Weapon\\Ground Throw\\RENDERED_WARRIOR_DOUBLEAXE_THROWWEAPON_GROUND_THROW.png",
+      "sha256": "5585d955173f29f329efcd9964b62ac23290fbe00dc3c9afecd9119a3e71c4d1",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "throw_air": {
+      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_THROWWEAPON_AIRBORNE_THROW.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Throw Weapon\\Airborne Throw\\RENDERED_WARRIOR_DOUBLEAXE_THROWWEAPON_AIRBORNE_THROW_COLOR_V1.png",
+      "sha256": "6f5251215547d555c6e814f2159647ea556a99c60a26e93aab3967f1d7a84cf7",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "throw_flight": {
+      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_THROWWEAPON_FLIGHT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Throw Weapon\\Flight\\RENDERED_WARRIOR_DOUBLEAXE_THROWWEAPON_FLIGHT.png",
+      "sha256": "a90a047c251c9d2cb1cd7a78debe7b41f3aa839545ea77876e78d77aaff2e819",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "status": "approved_source_exported_review_required"
+    },
+    "throw_embed": {
+      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_THROWWEP_EMBEDDED_FADE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Throw Weapon\\Embedded Fade\\RENDERED_WARRIOR_DOUBLEAXE_THROWWEP_EMBEDDED_FADE.png",
+      "sha256": "3710a74eb6b127e8ef6b31f252f1714d1aa3001de7acc5f0453992a91ffa0522",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "wild_activate": {
+      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_WILDCHARGE_ACTIVATION_COLOR_V1.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Wild Charge\\Activation\\RENDERED_WARRIOR_DOUBLEAXE_WILDCHARGE_ACTIVATION_COLOR_V1.png",
+      "sha256": "0b850ab17f5aa37d0b73639b72070c97c1d102f9d9a3fcfdba61e645560e3cc3",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "wild_run": {
+      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_WILDCHARGE_RUN_V2_COLOR_V1.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Wild Charge\\Run\\RENDERED_WARRIOR_DOUBLEAXE_WILDCHARGE_RUN_V2_COLOR_V1.png",
+      "sha256": "921e0a0c3f65ab04a7b650fffa22e363121239deb234571f07b8da63996724e4",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "status": "approved_source_exported_review_required"
+    },
+    "wind_appear": {
+      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_WILDCHARGE_WIND_APPEARANCE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Wild Charge\\Wind Appearance\\RENDERED_WARRIOR_DOUBLEAXE_WILDCHARGE_WIND_APPEARANCE.png",
+      "sha256": "079818b63389f89a7dbe66c1c283634179cd3a762fbad6776ac188e446a92558",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "wind_loop": {
+      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_WILDCHARGE_WIND_LOOP.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Wild Charge\\Wind Loop\\RENDERED_WARRIOR_DOUBLEAXE_WILDCHARGE_WIND_LOOP.png",
+      "sha256": "1f8bef7ce325308e6acc32d86bd1b3b06565d6a59d3f4a9ebc065a950930b5a9",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "status": "approved_source_exported_review_required"
+    },
+    "wind_end": {
+      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_WILDCHARGE_WIND_DISAPPEARANCE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Wild Charge\\Wind Disappearance\\RENDERED_WARRIOR_DOUBLEAXE_WILDCHARGE_WIND_DISAPPEARANCE.png",
+      "sha256": "78a52545aa1e8bf821dc45743aac0eedd9852fd9fd514b6abd05c56ad4dcbf5a",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "berserk_start": {
+      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_CHANNEL_START.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Berserker\\Channel Start\\RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_CHANNEL_START.png",
+      "sha256": "ca4fee3b08a4da041f4fb3be0f4b0979250a11f4ca71a26a709d0cc274a2b15e",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "berserk_loop": {
+      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_CHANNEL_LOOP.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Berserker\\Channel Loop\\RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_CHANNEL_LOOP.png",
+      "sha256": "5cb958e30236dc7fa8cdc8daefec2919b776728d0e77804eb783ff6547679bae",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "status": "approved_source_exported_review_required"
+    },
+    "berserk_pulse": {
+      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_COMPLETION_PULSE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Berserker\\Completion Pulse\\RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_COMPLETION_PULSE.png",
+      "sha256": "5195392c71650896fb58c8d34e8d4159c7a7104d00d200ee8b1533ecdf08b063",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "berserk_aura": {
+      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_AURA_LOOP.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Berserker\\Aura Loop\\RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_AURA_LOOP.png",
+      "sha256": "3b828c6e29c7ed59e6daf79d9932aa4b583b3ef4295217fd038d3f688effd37b",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "status": "approved_source_exported_review_required"
+    },
+    "berserk_end": {
+      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_AURA_EXPIRY.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Berserker\\Aura Expiry\\RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_AURA_EXPIRY.png",
+      "sha256": "bf76d78c4e1412835afde79530bedf29ee49f7d8104630db92696a33079f0407",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    }
+  },
+  "icons": {
+    "whirlwind": {
+      "path": "res://assets/ui/phase2/Warrior/Whirlwind.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Warrior\\Whirlwind.png",
+      "sha256": "54b7704ce57efcc213fc0a3147c9dfedfecf16f86eb5e533bb9dc81aa957d132",
+      "size": [
+        16,
+        16
+      ],
+      "status": "existing_candidate_semantic_review_required"
+    },
+    "throw": {
+      "path": "res://assets/ui/phase2/Warrior/Throw Weapon.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Warrior\\Throw Weapon.png",
+      "sha256": "3d7bedda29afd4cd42911df91f5e50c8014ddfb25d6ba289da985c0d946f7be8",
+      "size": [
+        16,
+        16
+      ],
+      "status": "existing_candidate_semantic_review_required"
+    },
+    "wild": {
+      "path": "res://assets/ui/phase2/Warrior/Wild Charge.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Warrior\\Wild Charge.png",
+      "sha256": "7e1ac1a00894fcf478abb7e59c3aed82f64b241af94bc3019e7259d2961df3f9",
+      "size": [
+        16,
+        16
+      ],
+      "status": "existing_candidate_semantic_review_required"
+    },
+    "berserk": {
+      "path": "res://assets/ui/phase2/Warrior/Berserker.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Warrior\\Berserker.png",
+      "sha256": "2081a0b8b72cc61c1202f4cdf59175631fc1c97f43b6d7588006578f02cb7707",
+      "size": [
+        16,
+        16
+      ],
+      "status": "existing_candidate_semantic_review_required"
+    },
+    "passive": {
+      "path": "res://assets/ui/phase2/Warrior/Killing Spree.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Warrior\\Killing Spree.png",
+      "sha256": "6d54ffe67b89384fdc22c0b42e0e057f74472b5514038179ef6d0a5fba01089c",
+      "size": [
+        16,
+        16
+      ],
+      "status": "existing_candidate_semantic_review_required"
+    },
+    "dash": {
+      "path": "res://assets/ui/phase2/Dash and Revival Icons/Dash.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Dash and Revival Icons\\Dash.png",
+      "sha256": "36ecc658d7e4b98e578b34106e76f1c3e5d65feb96586c0026c1a3d961f86142",
+      "size": [
+        13,
+        13
+      ],
+      "status": "existing_candidate_semantic_review_required"
+    },
+    "revive": {
+      "path": "res://assets/ui/phase2/Dash and Revival Icons/Revival.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Dash and Revival Icons\\Revival.png",
+      "sha256": "48087cc384c232367827149ce504a5190fc161164143b07b5e804efb1e85c2cf",
+      "size": [
+        16,
+        16
+      ],
+      "status": "existing_candidate_semantic_review_required"
+    }
+  }
+}

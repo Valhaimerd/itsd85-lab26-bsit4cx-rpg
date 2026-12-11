@@ -1,0 +1,117 @@
+{
+  "status": "local QA; candidates not auditioned",
+  "cues": {
+    "jump": {
+      "path": "res://assets/audio/rogue/jump.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Jump.wav",
+      "sha256": "5b2178b9362306ab0febfd4884abb2b084651cc1c32b4af47fbb3a62578414cd",
+      "godot_sha256": "5b2178b9362306ab0febfd4884abb2b084651cc1c32b4af47fbb3a62578414cd",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "land": {
+      "path": "res://assets/audio/rogue/land.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Fall Impact.wav",
+      "sha256": "b4d262eb5c048167cceca9f5d790f6ad9310c14588ce87f5466c0a978228a4ca",
+      "godot_sha256": "b4d262eb5c048167cceca9f5d790f6ad9310c14588ce87f5466c0a978228a4ca",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "dash": {
+      "path": "res://assets/audio/rogue/dash.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Dash.wav",
+      "sha256": "9fa2b44236c14e6b7a5c8ba2643b4a161f9db45e410289583a2b108dc9c7d87f",
+      "godot_sha256": "5441aeaeae4a74cabfa18cb1166cf8a8f80761df137fec25bb41a5612a7e002f",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "footstep": {
+      "path": "res://assets/audio/rogue/footstep.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Footsteps\\rogue.wav",
+      "sha256": "6d539fb05b1053fe418f5f1444653be465ffa2fd5631eb82606b1a05d9c40a57",
+      "godot_sha256": "845c67e81efc349c5982d3a18d6c17181d7e251d85db0187e3cab11dd35adef0",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "down": {
+      "path": "res://assets/audio/rogue/down.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Down\\Rogue.wav",
+      "sha256": "7c3ba706ce4b914726891a7a6cd9a69af7431ca677f4ae042afbee8357c0f328",
+      "godot_sha256": "7c3ba706ce4b914726891a7a6cd9a69af7431ca677f4ae042afbee8357c0f328",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "revive": {
+      "path": "res://assets/audio/rogue/revive.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Revive\\Rogue.wav",
+      "sha256": "c45cefb0abe2a0f71854ec7944f1dcb9070a3288218afa62e31aeff93c300511",
+      "godot_sha256": "c45cefb0abe2a0f71854ec7944f1dcb9070a3288218afa62e31aeff93c300511",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "dagger_release": {
+      "path": "res://assets/audio/rogue/dagger_release.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Projectile Release\\Dagger Release.wav",
+      "sha256": "06ed3f3a2e91985ac7b20fd9d68e87886d311bb547bac053920ac5768f468d35",
+      "godot_sha256": "06ed3f3a2e91985ac7b20fd9d68e87886d311bb547bac053920ac5768f468d35",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "dagger_impact": {
+      "path": "res://assets/audio/rogue/dagger_impact.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Projectile Impact\\Dagger Impact.wav",
+      "sha256": "e64d9ab09c9fbcfe6d00f566a97115e50ef31f0d5cd461fa4b01a83440b60445",
+      "godot_sha256": "e64d9ab09c9fbcfe6d00f566a97115e50ef31f0d5cd461fa4b01a83440b60445",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "swipe": {
+      "path": "res://assets/audio/rogue/swipe.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Skill Effects\\Swipe Dash.wav",
+      "sha256": "26c8696d4cc04cfdd088c4cc13a627d348547e4ee42efd6e820c6e7ca80d09f8",
+      "godot_sha256": "26c8696d4cc04cfdd088c4cc13a627d348547e4ee42efd6e820c6e7ca80d09f8",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "swipe_hit": {
+      "path": "res://assets/audio/rogue/swipe_hit.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Skill Effects\\Skill Impact\\Swipe Hit.wav",
+      "sha256": "9b77f0fa56e81183e0b6aefaf5448bcb1035157eea7814b778e89748b5ca0874",
+      "godot_sha256": "9b77f0fa56e81183e0b6aefaf5448bcb1035157eea7814b778e89748b5ca0874",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "shadowstep": {
+      "path": "res://assets/audio/rogue/shadowstep.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Skill Effects\\Shadowstep.wav",
+      "sha256": "16e8eebf36ad5c65ab1568e451f35198400f4531037dc5fb8d17c91a20ffb56d",
+      "godot_sha256": "16e8eebf36ad5c65ab1568e451f35198400f4531037dc5fb8d17c91a20ffb56d",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "mutilate": {
+      "path": "res://assets/audio/rogue/mutilate.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Skill Effects\\Mutilate.wav",
+      "sha256": "18eeba687f08472d12701549a8613c3bf83126e3036d29f8a2e4bafd6562332c",
+      "godot_sha256": "2830bb1192d761e819f3fd1b732e2d681524c3e5c979f2a7a696a7ad86f8827d",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "mutilate_hit": {
+      "path": "res://assets/audio/rogue/mutilate_hit.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Skill Effects\\Skill Impact\\Mutilate Impact.wav",
+      "sha256": "7b2cfab4aeceaf7d5c7684f577b0af607238386f23faa1f27607960a1287502c",
+      "godot_sha256": "d344c00742ad213f1f9e0176cd309d871c2207f21fdf166a499968024c89dda2",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged. Added RIFF padding.",
+      "selection": "provisional; listening review pending"
+    },
+    "powder_explosion": {
+      "path": "res://assets/audio/rogue/powder_explosion.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Skill Effects\\Skill Impact\\Shock Powder Explosion.wav",
+      "sha256": "1688f6acf07f74cb45058f38ea95392ef2af7368a1df4800ae4eed60bf2960e8",
+      "godot_sha256": "1688f6acf07f74cb45058f38ea95392ef2af7368a1df4800ae4eed60bf2960e8",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "user requested; listening review pending"
+    }
+  }
+}

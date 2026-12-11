@@ -1,0 +1,245 @@
+{
+  "assets": {
+    "basic_motion": {
+      "path": "res://assets/characters/arcane_mage/skills/RENDERED_ARCANEMAGE_STAFF_ATTACK_MOTION_EFFECT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Skills\\Basic Staff Attack\\Motion\\RENDERED_ARCANEMAGE_STAFF_ATTACK_MOTION_EFFECT.png",
+      "sha256": "3f4be13a0ba7faa228e2d10eef950156bf530dd886765f4ce58072eef36ddc6c",
+      "frames": 4,
+      "cell": 64,
+      "fps": 20.0,
+      "loop": false,
+      "review": "approved_source_exported_review_required"
+    },
+    "basic_impact": {
+      "path": "res://assets/characters/arcane_mage/skills/RENDERED_ARCANEMAGE_STAFF_ATTACK_HIT_EFFECT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Skills\\Basic Staff Attack\\Impact\\RENDERED_ARCANEMAGE_STAFF_ATTACK_HIT_EFFECT.png",
+      "sha256": "2f05a03e5c5cfd75cc6da99f054c0949112da29fc9f40b348c3f6c529167405f",
+      "frames": 4,
+      "cell": 64,
+      "fps": 20.0,
+      "loop": false,
+      "review": "approved_source_exported_review_required"
+    },
+    "blast_mini_formation": {
+      "path": "res://assets/characters/arcane_mage/skills/RENDERED_ARCANEMAGE_STAFF_ARCANEBLAST_MINI_FORMATION.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Skills\\Arcane Blast\\Mini Formation\\RENDERED_ARCANEMAGE_STAFF_ARCANEBLAST_MINI_FORMATION.png",
+      "sha256": "4119d2698bfe2a1df222884136ec428cca89cc30aff8bcfa0addbb13816a5831",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "blast_mini_hold": {
+      "path": "res://assets/characters/arcane_mage/skills/RENDERED_ARCANEMAGE_STAFF_ARCANEBLAST_MINI_HOLD.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Skills\\Arcane Blast\\Mini Hold\\RENDERED_ARCANEMAGE_STAFF_ARCANEBLAST_MINI_HOLD.png",
+      "sha256": "d30cc8815d214dd992d0723494a49a2503f973d84642bdcc3c81592632b3893b",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "blast_target_pop": {
+      "path": "res://assets/characters/arcane_mage/skills/RENDERED_ARCANEMAGE_STAFF_ARCANEBLAST_TARGET_POP.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Skills\\Arcane Blast\\Target Pop\\RENDERED_ARCANEMAGE_STAFF_ARCANEBLAST_TARGET_POP.png",
+      "sha256": "db449b88fa87fba6878c97df5acf65bb055198794d974b463bbaa4d5ac70c232",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "missiles_mini_formation": {
+      "path": "res://assets/characters/arcane_mage/skills/RENDERED_ARCANEMAGE_STAFF_ARCANEMISSILES_MINI_FORMATION.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Skills\\Arcane Missiles\\Mini Formation\\RENDERED_ARCANEMAGE_STAFF_ARCANEMISSILES_MINI_FORMATION.png",
+      "sha256": "51b3b721917be2e2150d96b42cf843d913ef7ec90f1554f804988c797af86383",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "missiles_mini_hold": {
+      "path": "res://assets/characters/arcane_mage/skills/RENDERED_ARCANEMAGE_STAFF_ARCANEMISSILES_MINI_HOLD.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Skills\\Arcane Missiles\\Mini Hold\\RENDERED_ARCANEMAGE_STAFF_ARCANEMISSILES_MINI_HOLD.png",
+      "sha256": "23d24ef722bdc388c63deaef1dfba0de67a214e8d6516b3e1f4b1f1d42d6be43",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "missiles_missile_flight": {
+      "path": "res://assets/characters/arcane_mage/skills/RENDERED_ARCANEMAGE_STAFF_ARCANEMISSILES_MISSILE_FLIGHT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Skills\\Arcane Missiles\\Missile Flight\\RENDERED_ARCANEMAGE_STAFF_ARCANEMISSILES_MISSILE_FLIGHT.png",
+      "sha256": "46adc911a296774e1a7a587b02adbc15ae851555d7c01b3535331b12f0fd01f8",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "missiles_missile_impact": {
+      "path": "res://assets/characters/arcane_mage/skills/RENDERED_ARCANEMAGE_STAFF_ARCANEMISSILES_MISSILE_IMPACT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Skills\\Arcane Missiles\\Missile Impact\\RENDERED_ARCANEMAGE_STAFF_ARCANEMISSILES_MISSILE_IMPACT.png",
+      "sha256": "bc374a54038e1095fe0f7055c36a2214f48c57c4a04af2dddcd741e1274cc4b0",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "beam_mini_formation": {
+      "path": "res://assets/characters/arcane_mage/skills/RENDERED_ARCANEMAGE_STAFF_ARCANEBEAM_MINI_FORMATION.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Skills\\Arcane Beam\\Mini Formation\\RENDERED_ARCANEMAGE_STAFF_ARCANEBEAM_MINI_FORMATION.png",
+      "sha256": "7017316411930e0e43ccacbf368dd2342142413c22f2540d529b7f787035681a",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "beam_mini_hold": {
+      "path": "res://assets/characters/arcane_mage/skills/RENDERED_ARCANEMAGE_STAFF_ARCANEBEAM_MINI_HOLD.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Skills\\Arcane Beam\\Mini Hold\\RENDERED_ARCANEMAGE_STAFF_ARCANEBEAM_MINI_HOLD.png",
+      "sha256": "ee9052ecbc927c928cd9314cfd087911552054e11590d8d5dadecec77dc670fa",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "beam_beam_body": {
+      "path": "res://assets/characters/arcane_mage/skills/RENDERED_ARCANEMAGE_STAFF_ARCANEBEAM_BEAM_BODY.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Skills\\Arcane Beam\\Beam Body\\RENDERED_ARCANEMAGE_STAFF_ARCANEBEAM_BEAM_BODY.png",
+      "sha256": "0b86f3d188a47c07a3aa7457fdf8767ecc45d4f9df2e5de1c944b86f94acc207",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "beam_beam_start": {
+      "path": "res://assets/characters/arcane_mage/skills/RENDERED_ARCANEMAGE_STAFF_ARCANEBEAM_BEAM_START.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Skills\\Arcane Beam\\Beam Start\\RENDERED_ARCANEMAGE_STAFF_ARCANEBEAM_BEAM_START.png",
+      "sha256": "cb79a43ae1337ac04bef55f5c1bd541d40755763a51c000338b5b77cfae795c3",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    },
+    "blink_departure": {
+      "path": "res://assets/characters/arcane_mage/skills/RENDERED_ARCANEMAGE_STAFF_BURSTBLINK_DEPARTURE.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Skills\\Burst Blink\\Departure\\RENDERED_ARCANEMAGE_STAFF_BURSTBLINK_DEPARTURE.png",
+      "sha256": "f519e40dd1887f048a7f0a542394a9973dcd22a7b3f1e97653b7cbe55774fbc3",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "blink_arrival": {
+      "path": "res://assets/characters/arcane_mage/skills/RENDERED_ARCANEMAGE_STAFF_BURSTBLINK_ARRIVAL.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Skills\\Burst Blink\\Arrival\\RENDERED_ARCANEMAGE_STAFF_BURSTBLINK_ARRIVAL.png",
+      "sha256": "4ef693245d383581848843372ff988ee63bb36cffa9eb05db87f32c5ccda900d",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "fissile_secondary_explosion": {
+      "path": "res://assets/characters/arcane_mage/skills/RENDERED_ARCANEMAGE_STAFF_FISSILEMAGIC_SECONDARY_EXPLOSION.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Skills\\Fissile Magic\\Secondary Explosion\\RENDERED_ARCANEMAGE_STAFF_FISSILEMAGIC_SECONDARY_EXPLOSION.png",
+      "sha256": "76f7280ed9c68e9823e325e9dddba5fae9f15aa5db64c42666dfa410767560bc",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": false,
+      "review": "source_approved_exported_review_required"
+    },
+    "cast_enter": {
+      "path": "res://assets/characters/arcane_mage/RENDERED_ARCANEMAGE_STAFF_CHANNELING_V1.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Channeling\\RENDERED_ARCANEMAGE_STAFF_CHANNELING_V1.png",
+      "sha256": "c3042aad8670f0357e23f75ab09c99ed2422ff9c9287aab9344e9eddc789ecd6",
+      "indices": [
+        0,
+        1
+      ],
+      "frames": 2,
+      "cell": 64,
+      "fps": 8,
+      "loop": false
+    },
+    "cast_hold": {
+      "path": "res://assets/characters/arcane_mage/RENDERED_ARCANEMAGE_STAFF_CHANNELING_V1.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Channeling\\RENDERED_ARCANEMAGE_STAFF_CHANNELING_V1.png",
+      "sha256": "c3042aad8670f0357e23f75ab09c99ed2422ff9c9287aab9344e9eddc789ecd6",
+      "indices": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frames": 6,
+      "cell": 64,
+      "fps": 6,
+      "loop": true
+    },
+    "cast_release": {
+      "path": "res://assets/characters/arcane_mage/RENDERED_ARCANEMAGE_STAFF_CAST_RELEASE_V1.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Cast Release\\RENDERED_ARCANEMAGE_STAFF_CAST_RELEASE_V1.png",
+      "sha256": "1467ddf3a037299d75e2f029b8f42ec98e8852f410b3bef4a3f7559e68776581",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frames": 8,
+      "cell": 64,
+      "fps": 10,
+      "loop": false
+    },
+    "beam_impact": {
+      "path": "res://assets/characters/arcane_mage/skills/RENDERED_ARCANEMAGE_STAFF_ARCANEBEAM_IMPACT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Arcane Mage\\Skills\\Arcane Beam\\Impact\\RENDERED_ARCANEMAGE_STAFF_ARCANEBEAM_IMPACT.png",
+      "sha256": "48060c64819beb5b1de2fb5585d52d8dce27602d9fe15f4401fb46528a18b39a",
+      "frames": 8,
+      "cell": 64,
+      "fps": 10.0,
+      "loop": true,
+      "review": "source_approved_exported_review_required"
+    }
+  },
+  "icons": {
+    "Arcane Blast": {
+      "path": "res://assets/ui/phase2/Arcane Mage/Arcane Blast.png",
+      "sha256": "e79b0d0bc52420f62de2d9c7b3507cd6ae3c68e80b6492337e276a84a95c5e50"
+    },
+    "Arcane Missiles": {
+      "path": "res://assets/ui/phase2/Arcane Mage/Arcane Missiles.png",
+      "sha256": "e234db28904c2796f4f9476c59999782a29d234199d153d153d0f8407b163978"
+    },
+    "Arcane Beam": {
+      "path": "res://assets/ui/phase2/Arcane Mage/Arcane Beam.png",
+      "sha256": "7bcae1697b36fbf7cfefda94b63cc965dab868eed3c6fe798f19ef9fa6e288b7"
+    },
+    "Burst Blink": {
+      "path": "res://assets/ui/phase2/Arcane Mage/Burst Blink.png",
+      "sha256": "1b4b80d38f62176e79759c52aed67c1aac01e91e0e838e97f9e894653b92f0e6"
+    },
+    "Fissile Magic": {
+      "path": "res://assets/ui/phase2/Arcane Mage/Fissile Magic.png",
+      "sha256": "5cb30e7f535435a2bf1a4801ebd049865c38820dc5eb043613f3aaddd5f28357"
+    }
+  }
+}

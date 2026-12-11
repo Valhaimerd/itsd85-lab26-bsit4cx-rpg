@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b7vdltjfxvr3b"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/menu/MenuFlow.tscn" id="1_4v48l"]
+
+[node name="OptionsPreview" unique_id=1643260632 instance=ExtResource("1_4v48l")]
+initial_page = "options"

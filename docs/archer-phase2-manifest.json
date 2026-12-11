@@ -1,0 +1,208 @@
+{
+  "scope": "Archer Phase 2 local QA; selected approved sources remain review-required. Preview FPS is not final balance.",
+  "assets": {
+    "arrow_flight": {
+      "path": "res://assets/characters/archer/skills/RENDERED_ARCHER_BOW_ARROW_FLIGHT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Skills\\Basic Bow Arrow\\Flight\\RENDERED_ARCHER_BOW_ARROW_FLIGHT.png",
+      "sha256": "1366a69b0ef1fbeb0dfbe7b93bc8fb8c29cfc83ce836b678ba8d17598e2e3eed",
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "status": "approved_source_exported_review_required"
+    },
+    "arrow_embed": {
+      "path": "res://assets/characters/archer/skills/RENDERED_ARCHER_BOW_ARROW_EMBEDDED_FADE_V2.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Skills\\Basic Bow Arrow\\Embedded Fade\\RENDERED_ARCHER_BOW_ARROW_EMBEDDED_FADE_V2.png",
+      "sha256": "253b96e6f4e2c93b3069b1f9231a1afec7813d93714f7066b587f7c60d322003",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "kick_hit": {
+      "path": "res://assets/characters/archer/skills/RENDERED_ARCHER_BOW_ATTACK_HIT_EFFECT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Skills\\Basic Kick\\Impact\\RENDERED_ARCHER_BOW_ATTACK_HIT_EFFECT.png",
+      "sha256": "9371c267f9549bbfc7b09d184a564145ee28acdd0a9b5f0c5e7823e355693b4f",
+      "frames": 4,
+      "fps": 20,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "kick_motion": {
+      "path": "res://assets/characters/archer/skills/RENDERED_ARCHER_BOW_ATTACK_MOTION_EFFECT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Skills\\Basic Kick\\Motion\\RENDERED_ARCHER_BOW_ATTACK_MOTION_EFFECT.png",
+      "sha256": "fb184159c5a5973b63d7b57580be582309a7f9b0951344d27cc7221ded261084",
+      "frames": 4,
+      "fps": 20,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "power_mark": {
+      "path": "res://assets/characters/archer/skills/RENDERED_ARCHER_BOW_POWER_SHOT_MARKED_TARGET.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Skills\\Power Shot\\Marked Target\\RENDERED_ARCHER_BOW_POWER_SHOT_MARKED_TARGET.png",
+      "sha256": "de1402717f2c7c9c823e2d0c3b7a7f20280a1f9163ceddb69a9045265fbc1798",
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "status": "approved_source_exported_review_required"
+    },
+    "power_flight": {
+      "path": "res://assets/characters/archer/skills/RENDERED_ARCHER_BOW_POWER_SHOT_FLIGHT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Skills\\Power Shot\\Flight\\RENDERED_ARCHER_BOW_POWER_SHOT_FLIGHT.png",
+      "sha256": "f9c7173479c9aed4c80d3be56262f808c0da3e30bbbeab80c33b112ea54b62da",
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "status": "approved_source_exported_review_required"
+    },
+    "barrage_appearance": {
+      "path": "res://assets/characters/archer/skills/RENDERED_ARCHER_BOW_BARRAGE_APPEARANCE_V2.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Skills\\Barrage\\Appearance\\RENDERED_ARCHER_BOW_BARRAGE_APPEARANCE_V2.png",
+      "sha256": "401cfd93cfa7007f78bf249c687755dea7bbf5df2bd074a61cfe94ec9e2dbf7c",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "barrage_loop": {
+      "path": "res://assets/characters/archer/skills/RENDERED_ARCHER_BOW_BARRAGE_LOOP_V2.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Skills\\Barrage\\Loop\\RENDERED_ARCHER_BOW_BARRAGE_LOOP_V2.png",
+      "sha256": "7778e0f7ea8bc8a9d77d5734f7e01722fc8492bb3b42645a06e8cad43928d993",
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "status": "approved_source_exported_review_required"
+    },
+    "barrage_disappearance": {
+      "path": "res://assets/characters/archer/skills/RENDERED_ARCHER_BOW_BARRAGE_DISAPPEARANCE_V2.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Skills\\Barrage\\Disappearance\\RENDERED_ARCHER_BOW_BARRAGE_DISAPPEARANCE_V2.png",
+      "sha256": "6e417020229a707820a16307ce848c04972cb943f5cc5d5eaacf92ef068b12ff",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "rain_hold": {
+      "path": "res://assets/characters/archer/skills/RENDERED_ARCHER_BOW_RAINOFARROWS_AIM_HOLD.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Skills\\Rain of Arrows\\Aim Hold\\RENDERED_ARCHER_BOW_RAINOFARROWS_AIM_HOLD.png",
+      "sha256": "c36e145c7fc463272f18e0fec799aa2cc8f1a7e03dce1f956508042c699672ff",
+      "frames": 8,
+      "fps": 6,
+      "loop": true,
+      "status": "approved_source_exported_review_required"
+    },
+    "rain_draw": {
+      "path": "res://assets/characters/archer/skills/RENDERED_ARCHER_BOW_RAINOFARROWS_BUNDLE_DRAW.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Skills\\Rain of Arrows\\Bundle Draw\\RENDERED_ARCHER_BOW_RAINOFARROWS_BUNDLE_DRAW.png",
+      "sha256": "2540478a50f4c9932ebacfe0b5ff087c91a78fad19395a091d639ec806098499",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "rain_fire": {
+      "path": "res://assets/characters/archer/skills/RENDERED_ARCHER_BOW_RAINOFARROWS_BUNDLE_FIRING.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Skills\\Rain of Arrows\\Bundle Firing\\RENDERED_ARCHER_BOW_RAINOFARROWS_BUNDLE_FIRING.png",
+      "sha256": "1eafea638f10eb3600659d5f6a9d5df0e187703f6415e4b9742ae63800eed9ee",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    },
+    "bundle_flight": {
+      "path": "res://assets/characters/archer/skills/RENDERED_ARCHER_BOW_RAINOFARROWS_BUNDLE_FLIGHT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Skills\\Rain of Arrows\\Bundle Flight\\RENDERED_ARCHER_BOW_RAINOFARROWS_BUNDLE_FLIGHT.png",
+      "sha256": "8bf875044fd937beb45b57a8e09cb4e99be7c8af79e17fc45f053cc480b21231",
+      "frames": 4,
+      "fps": 10,
+      "loop": true,
+      "status": "approved_source_exported_review_required"
+    },
+    "rain_arrow": {
+      "path": "res://assets/characters/archer/skills/RENDERED_ARCHER_BOW_RAINOFARROWS_FALLING_ARROW.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Skills\\Rain of Arrows\\Falling Arrow\\RENDERED_ARCHER_BOW_RAINOFARROWS_FALLING_ARROW.png",
+      "sha256": "336aae836b0de0b4910f770429d905ab2f545cacaebab135375bb32bc82edf44",
+      "frames": 4,
+      "fps": 10,
+      "loop": true,
+      "status": "approved_source_exported_review_required"
+    },
+    "rain_embed": {
+      "path": "res://assets/characters/archer/skills/RENDERED_ARCHER_BOW_RAINOFARROWS_EMBEDDED_IMPACT.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Skills\\Rain of Arrows\\Embedded Impact\\RENDERED_ARCHER_BOW_RAINOFARROWS_EMBEDDED_IMPACT.png",
+      "sha256": "6a7ddd38830b53d710f2345aa365eb9b93a76f6bb4265c56b006cc45242e1156",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "status": "approved_source_exported_review_required"
+    }
+  },
+  "icons": {
+    "Kick": {
+      "path": "res://assets/ui/phase2/Archer/Kick.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Archer\\Kick.png",
+      "sha256": "e422739a632f7900dee9f6ff13820adb48c50965b6fe1462bc8281ec3de8548c",
+      "size": [
+        16,
+        16
+      ],
+      "revision": "V3",
+      "approved_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Archer\\GENERATE_ARCHER_BOW_KICK_ICON_V3.png",
+      "approved_source_sha256": "2f9b5c1ffe42a4aa290c45e47d880f265c6bbb5cfbb65181613f416ce8bcf01e",
+      "export": "Box-sample the full square to 16 x 16 with alpha-aware sampling. Set binary alpha at 100. Use saturation 86%, brightness 90% and up to 24 opaque colors without dithering.",
+      "previous_workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Archer\\RENDERED_ARCHER_BOW_KICK_ICON_V2.png",
+      "previous_sha256": "77ba911a6df41c5a0658bccc25053b87e1b3fe4fda977699b88ccdab104292b7"
+    },
+    "Bow Arrow": {
+      "path": "res://assets/ui/phase2/Archer/Bow Arrow.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Archer\\Bow Arrow.png",
+      "sha256": "e1deeb65944596ddc063800640ae44a9579af06c6d839dcd6d8787fdd3b69165",
+      "size": [
+        16,
+        16
+      ],
+      "revision": "V3",
+      "approved_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Archer\\GENERATE_ARCHER_BOW_ARROW_ICON_V3.png",
+      "approved_source_sha256": "ea24fcfd9fba35699ee738c24428456086fba89fc56975e0436a223b2391e00d",
+      "export": "Box-sample the full square to 16 x 16 with alpha-aware sampling. Set binary alpha at 100. Use saturation 86%, brightness 90% and up to 24 opaque colors without dithering.",
+      "previous_workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Archer\\RENDERED_ARCHER_BOW_ARROW_ICON_V2.png",
+      "previous_sha256": "408b444ee2587a2015f8570281e6d14669ba2ab3e8ac250ba01ed4ebdacce2e3"
+    },
+    "Power Shot": {
+      "path": "res://assets/ui/phase2/Archer/Power Shot.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Archer\\Power Shot.png",
+      "sha256": "9f0329f1de9c787caae37c8c1f82c60afb34200be1f3f9fce86426eee6f07e42",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "Barrage": {
+      "path": "res://assets/ui/phase2/Archer/Barrage.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Archer\\Barrage.png",
+      "sha256": "70a17ea55969f91610ebaaa2cd8d0a8e98115d2639663108ed0a30a31a76bc11",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "Rain of Arrows": {
+      "path": "res://assets/ui/phase2/Archer/Rain of Arrows.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Archer\\Rain of Arrows.png",
+      "sha256": "a21a5e709d61581d1e6dd7fd4eac874077b59aa7e9fd0bf26a7daabc0aa8eb53",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "Rhythm": {
+      "path": "res://assets/ui/phase2/Archer/Rhythm.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Archer\\Rhythm.png",
+      "sha256": "fa601dcc3977cb3801a30dad008505979f15fb84986b17964b6a87535b5a015a",
+      "size": [
+        16,
+        16
+      ]
+    }
+  }
+}

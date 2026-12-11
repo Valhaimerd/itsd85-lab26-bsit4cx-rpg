@@ -1,0 +1,117 @@
+{
+  "status": "local QA; candidates not yet auditioned",
+  "cues": {
+    "footstep": {
+      "path": "res://assets/audio/warrior/footstep.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Footsteps\\warrior.wav",
+      "sha256": "2ad63f5dd947f9366ce479cd19b1bd95b36aa386db28de3b9d502d894c2c1914",
+      "selection": "provisional; listening review pending",
+      "import_conversion": "Extensible PCM header converted to standard PCM; sample bytes, rate, channels and bit depth preserved.",
+      "godot_sha256": "da51356a13b7ce4e51bc92b582b21220613cba7d2a95a707c3e6c843a38ac923"
+    },
+    "jump": {
+      "path": "res://assets/audio/warrior/jump.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Jump.wav",
+      "sha256": "5b2178b9362306ab0febfd4884abb2b084651cc1c32b4af47fbb3a62578414cd",
+      "selection": "provisional; listening review pending",
+      "import_conversion": "Original WAV copied unchanged.",
+      "godot_sha256": "5b2178b9362306ab0febfd4884abb2b084651cc1c32b4af47fbb3a62578414cd"
+    },
+    "land": {
+      "path": "res://assets/audio/warrior/land.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Fall Impact.wav",
+      "sha256": "b4d262eb5c048167cceca9f5d790f6ad9310c14588ce87f5466c0a978228a4ca",
+      "selection": "provisional; listening review pending",
+      "import_conversion": "Original WAV copied unchanged.",
+      "godot_sha256": "b4d262eb5c048167cceca9f5d790f6ad9310c14588ce87f5466c0a978228a4ca"
+    },
+    "dash": {
+      "path": "res://assets/audio/warrior/dash.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Dash.wav",
+      "sha256": "9fa2b44236c14e6b7a5c8ba2643b4a161f9db45e410289583a2b108dc9c7d87f",
+      "selection": "provisional; listening review pending",
+      "import_conversion": "Extensible PCM header converted to standard PCM; sample bytes, rate, channels and bit depth preserved.",
+      "godot_sha256": "5441aeaeae4a74cabfa18cb1166cf8a8f80761df137fec25bb41a5612a7e002f"
+    },
+    "down": {
+      "path": "res://assets/audio/warrior/down.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Down\\Warrior.wav",
+      "sha256": "188e336d7e7590b9b08cae13e9c3ffe143424c714012660e7ba4d1fc61964986",
+      "selection": "provisional; listening review pending",
+      "import_conversion": "Original WAV copied unchanged.",
+      "godot_sha256": "188e336d7e7590b9b08cae13e9c3ffe143424c714012660e7ba4d1fc61964986"
+    },
+    "revive": {
+      "path": "res://assets/audio/warrior/revive.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Revive\\Warrior.wav",
+      "sha256": "bf72de1d0d1e5e7e6fde549601cd30e440c37a3be651eed74349a409df32b2d3",
+      "selection": "provisional; listening review pending",
+      "import_conversion": "Original WAV copied unchanged.",
+      "godot_sha256": "bf72de1d0d1e5e7e6fde549601cd30e440c37a3be651eed74349a409df32b2d3"
+    },
+    "axe_swing": {
+      "path": "res://assets/audio/warrior/axe_swing.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Weapon Basic Melee Attack\\Axe Swing.wav",
+      "sha256": "79a84b3c8510fb2965f0cda3e47750053d0ffbacd30a8139566141b0f6bf335e",
+      "selection": "provisional; listening review pending",
+      "import_conversion": "Extensible PCM header converted to standard PCM; sample bytes, rate, channels and bit depth preserved.",
+      "godot_sha256": "28e45f3d6ac930c3a70b1a789155342a287b5d3096beddf9c46516f148532c71"
+    },
+    "axe_hit": {
+      "path": "res://assets/audio/warrior/axe_hit.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Weapon Basic Melee Impact\\Axe Hit.wav",
+      "sha256": "0ae2a78563db23d5ccb0e08b201f6220616497b7059c76e0c8f7f5fd31712073",
+      "selection": "provisional; listening review pending",
+      "import_conversion": "Extensible PCM header converted to standard PCM; sample bytes, rate, channels and bit depth preserved.",
+      "godot_sha256": "952279aa35792f6ee05aadac3271e44ff29024bfb5ede15ff563b82b134ca081"
+    },
+    "throw_release": {
+      "path": "res://assets/audio/warrior/throw_release.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Skill Effects\\Throw Weapon.wav",
+      "sha256": "cc5ab0610299e3e413cf0cb531092667fbbef2c947a914f5ed2a7ee0ad711a4f",
+      "selection": "provisional; listening review pending",
+      "import_conversion": "Extensible PCM converted to standard PCM; sample bytes, rate, channels and bit depth preserved. RIFF pad byte added after odd-length data.",
+      "godot_sha256": "e0bd257c26b834a2350137b6b3009cb9e22b144075bfb9e2e49105e1312c2b8c"
+    },
+    "throw_impact": {
+      "path": "res://assets/audio/warrior/throw_impact.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Skill Effects\\Skill Impact\\Throw Weapon Impact.wav",
+      "sha256": "43bb3785b4ac93cd5775130918cc750aac0b1b33a75c6fcc2355a40ba8aebd18",
+      "selection": "provisional; listening review pending",
+      "import_conversion": "Extensible PCM header converted to standard PCM; sample bytes, rate, channels and bit depth preserved.",
+      "godot_sha256": "b961d39bf231e07f5ab7d7cf3c9ff63c6727a5e67bdd3339b615a3484f60431a"
+    },
+    "wild_charge": {
+      "path": "res://assets/audio/warrior/wild_charge.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Skill Effects\\Wild Charge Buff.wav",
+      "sha256": "99e1a6dd982c3776963d1bb11a78b1cae04f8f41501c081af6a6ad6e52cf1ded",
+      "selection": "provisional; listening review pending",
+      "import_conversion": "Original WAV copied unchanged.",
+      "godot_sha256": "99e1a6dd982c3776963d1bb11a78b1cae04f8f41501c081af6a6ad6e52cf1ded"
+    },
+    "berserker": {
+      "path": "res://assets/audio/warrior/berserker.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Skill Effects\\Berserker.wav",
+      "sha256": "5473f5e50dfb0401fe4cc2d90cd3bd108afd7731a1e42db02a0d6aaee234c839",
+      "selection": "provisional; listening review pending",
+      "import_conversion": "Original WAV copied unchanged.",
+      "godot_sha256": "5473f5e50dfb0401fe4cc2d90cd3bd108afd7731a1e42db02a0d6aaee234c839"
+    },
+    "whirlwind_loop": {
+      "path": "res://assets/audio/warrior/whirlwind_loop.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Skill Effects\\Whirlwind Loop.wav",
+      "sha256": "f14d92d64961d4a647fe2da4a4c84d50b29dfbe6cc7e329eba4864175e7e21eb",
+      "selection": "provisional; listening review pending",
+      "import_conversion": "Original WAV copied unchanged.",
+      "godot_sha256": "f14d92d64961d4a647fe2da4a4c84d50b29dfbe6cc7e329eba4864175e7e21eb"
+    },
+    "whirlwind_hit": {
+      "path": "res://assets/audio/warrior/whirlwind_hit.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Skill Effects\\Skill Impact\\Whirlwind Hit.wav",
+      "sha256": "b206dd75159e43d83c5c6e4f446f19dad94e2251de998776cf7e6fe08703f936",
+      "selection": "provisional; listening review pending",
+      "import_conversion": "Original WAV copied unchanged.",
+      "godot_sha256": "b206dd75159e43d83c5c6e4f446f19dad94e2251de998776cf7e6fe08703f936"
+    }
+  }
+}

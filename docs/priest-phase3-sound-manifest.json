@@ -1,0 +1,117 @@
+{
+  "status": "local QA; candidates not auditioned",
+  "cues": {
+    "footstep": {
+      "path": "res://assets/audio/priest/footstep.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Footsteps\\priest.wav",
+      "sha256": "6fb13689b41fc39f4f839eea3fe8c700d178af7bb77a481069febd9a5c2b84c6",
+      "godot_sha256": "042183c21f27d26ec21e1593f9c9237325cd9b0b8313848fb2337551095ab9ce",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "jump": {
+      "path": "res://assets/audio/priest/jump.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Jump.wav",
+      "sha256": "5b2178b9362306ab0febfd4884abb2b084651cc1c32b4af47fbb3a62578414cd",
+      "godot_sha256": "5b2178b9362306ab0febfd4884abb2b084651cc1c32b4af47fbb3a62578414cd",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "land": {
+      "path": "res://assets/audio/priest/land.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Fall Impact.wav",
+      "sha256": "b4d262eb5c048167cceca9f5d790f6ad9310c14588ce87f5466c0a978228a4ca",
+      "godot_sha256": "b4d262eb5c048167cceca9f5d790f6ad9310c14588ce87f5466c0a978228a4ca",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "dash": {
+      "path": "res://assets/audio/priest/dash.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Dash.wav",
+      "sha256": "9fa2b44236c14e6b7a5c8ba2643b4a161f9db45e410289583a2b108dc9c7d87f",
+      "godot_sha256": "5441aeaeae4a74cabfa18cb1166cf8a8f80761df137fec25bb41a5612a7e002f",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "down": {
+      "path": "res://assets/audio/priest/down.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Down\\Priest.wav",
+      "sha256": "0a797275e6bd96e316899f45921e904511fad852ca26452a831f48247a735143",
+      "godot_sha256": "0a797275e6bd96e316899f45921e904511fad852ca26452a831f48247a735143",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "revive": {
+      "path": "res://assets/audio/priest/revive.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Actions\\Revive\\Priest.wav",
+      "sha256": "2a6104d4a6a1ab378c73d0168b92339e34f73994606b76c1ffbd726573ed5efd",
+      "godot_sha256": "2a6104d4a6a1ab378c73d0168b92339e34f73994606b76c1ffbd726573ed5efd",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "formation": {
+      "path": "res://assets/audio/priest/formation.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Formation\\Priest.wav",
+      "sha256": "e0b392659de6f4742781a9a5615dc4aa38ea3f5a02ea65717e655880b99e6485",
+      "godot_sha256": "e0b392659de6f4742781a9a5615dc4aa38ea3f5a02ea65717e655880b99e6485",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "release": {
+      "path": "res://assets/audio/priest/release.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Release\\Priest.wav",
+      "sha256": "62c40122708ca0b3ba570a3c40ac693592181bd8367e668e9b4a3683ec7a43cc",
+      "godot_sha256": "62c40122708ca0b3ba570a3c40ac693592181bd8367e668e9b4a3683ec7a43cc",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "staff_swing": {
+      "path": "res://assets/audio/priest/staff_swing.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Weapon Basic Melee Attack\\Staff Smack.wav",
+      "sha256": "05cd51e030a8744963c5316cb844f006154aa371637b001b200239881453c1c2",
+      "godot_sha256": "85310187dfb964d18318d658aba1273449fa98e7ce01c7c0a74be29716621acd",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "staff_hit": {
+      "path": "res://assets/audio/priest/staff_hit.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Weapon Basic Melee Impact\\Staff Hit.wav",
+      "sha256": "34ef950cf6415c564a0bb8dab83e9acaaff631e6fffcc737d3678c42ece538c8",
+      "godot_sha256": "8d2285cfa1538aa2bb71ce3720a5f6aae72753f8e358ea93fd746c23e85d3d0c",
+      "import_conversion": "Extensible PCM converted to standard PCM; audio samples unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "radiant": {
+      "path": "res://assets/audio/priest/radiant.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Impact\\Holy Blast.wav",
+      "sha256": "394900a089aea7ed11bdddc7a3c6c56cc59db0d394105474722e72833e07b4ab",
+      "godot_sha256": "394900a089aea7ed11bdddc7a3c6c56cc59db0d394105474722e72833e07b4ab",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "penance": {
+      "path": "res://assets/audio/priest/penance.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Impact\\Penance.wav",
+      "sha256": "b4742a820e3c96479ccd8e7e32163a4de158615c4423fc394a10ccbe2dd03ee7",
+      "godot_sha256": "b4742a820e3c96479ccd8e7e32163a4de158615c4423fc394a10ccbe2dd03ee7",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "circle": {
+      "path": "res://assets/audio/priest/circle.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Impact\\Circle of Healing.wav",
+      "sha256": "cbc02d149c0b71443139ebef8519d1f60e548ab54e1282bdb4734450e1e51927",
+      "godot_sha256": "cbc02d149c0b71443139ebef8519d1f60e548ab54e1282bdb4734450e1e51927",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    },
+    "barrier": {
+      "path": "res://assets/audio/priest/barrier.wav",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\sounds\\Characters\\Spells\\Impact\\Barrier.wav",
+      "sha256": "e7c59ed17a06be2ac3af293b080eabd2b16e579be38d6adb870a07ac4136738c",
+      "godot_sha256": "e7c59ed17a06be2ac3af293b080eabd2b16e579be38d6adb870a07ac4136738c",
+      "import_conversion": "Original WAV copied unchanged.",
+      "selection": "provisional; listening review pending"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "scope": "Ancient Forest local top-right status icons",
+  "icons": {
+    "Poison": {
+      "path": "res://assets/ui/status/Poison.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Status\\RENDERED_STATUS_POISON_V1.png",
+      "sha256": "4754f2746bbc1c88ab9e836db6fe1a756ceb496d0c0c629d460038a5cac849b3",
+      "approved_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Status\\GENERATE_STATUS_POISON_V1.png",
+      "approved_source_sha256": "7607da36a35891a7ce0254d0679ed9d5220f3205c58f6ac180e042db02f9c792",
+      "size": [
+        16,
+        16
+      ],
+      "opaque_bounds": [
+        1,
+        0,
+        15,
+        16
+      ],
+      "export": "Set source alpha at 128 and trim to visible bounds. Center in a square with 8 source pixels of padding at each end of the longest dimension. Box-sample to 16 x 16 with alpha-aware sampling. Set output alpha at 100. Use saturation 86%, brightness 90% and up to 24 opaque colors without dithering. Expand the cropped silhouette horizontally by 17% with bicubic sampling before fitting the square."
+    },
+    "Root": {
+      "path": "res://assets/ui/status/Root.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Status\\RENDERED_STATUS_ROOT_V1.png",
+      "sha256": "5aabf26ef5c529a5528f24febf6a95a650f7dda124de0f2d1af1b71bc762944b",
+      "approved_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Status\\GENERATE_STATUS_ROOT_V1.png",
+      "approved_source_sha256": "e2f4d49e8c52c46b00c5d762f9f4cc532f8f1fb273e8d36c60d572adf191cdf6",
+      "size": [
+        16,
+        16
+      ],
+      "opaque_bounds": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "export": "Set source alpha at 128 and trim to visible bounds. Center in a square with 8 source pixels of padding at each end of the longest dimension. Box-sample to 16 x 16 with alpha-aware sampling. Set output alpha at 100. Use saturation 86%, brightness 90% and up to 24 opaque colors without dithering."
+    },
+    "Stun": {
+      "path": "res://assets/ui/status/Stun.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Status\\RENDERED_STATUS_STUN_V1.png",
+      "sha256": "8d6fd99ef812162f22e99d74d911a5d4ded21eccff6386f4c471953e48871c99",
+      "approved_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Status\\GENERATE_STATUS_STUN_V1.png",
+      "approved_source_sha256": "c62c9a53038cff355adf2af6442ec23c5239eaef0ac02d78883878fa57d8f31c",
+      "size": [
+        16,
+        16
+      ],
+      "opaque_bounds": [
+        0,
+        1,
+        15,
+        16
+      ],
+      "export": "Set source alpha at 128 and trim to visible bounds. Center in a square with 8 source pixels of padding at each end of the longest dimension. Box-sample to 16 x 16 with alpha-aware sampling. Set output alpha at 100. Use saturation 86%, brightness 90% and up to 24 opaque colors without dithering."
+    },
+    "Web Slow": {
+      "path": "res://assets/ui/status/Web Slow.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Status\\RENDERED_STATUS_WEB_SLOW_V1.png",
+      "sha256": "59f2b6d6959b0922d910084f14ab9f6c2049b28fc63b3f88a436b207db12f31e",
+      "approved_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\icons and layouts\\Skills\\Icons\\Status\\GENERATE_STATUS_WEB_SLOW_V1.png",
+      "approved_source_sha256": "1529d49e1c34c32c3cef565f90048d6aa38c7f7822a21b3d25075ff7013350a9",
+      "size": [
+        16,
+        16
+      ],
+      "opaque_bounds": [
+        1,
+        0,
+        15,
+        16
+      ],
+      "export": "Set source alpha at 128 and trim to visible bounds. Center in a square with 8 source pixels of padding at each end of the longest dimension. Box-sample to 16 x 16 with alpha-aware sampling. Set output alpha at 100. Use saturation 86%, brightness 90% and up to 24 opaque colors without dithering."
+    }
+  }
+}
