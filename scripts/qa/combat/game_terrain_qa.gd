@@ -79,12 +79,7 @@ func switch_class(index: int) -> void:
     var observer := active.get_node("ProjectilePerception")
     set_meta("projectile_perception_observer", weakref(observer))
     if observer != previous_observer:
-        for entry in previous_visuals:
-            var visual = entry[0].get_ref()
-            if is_instance_valid(visual):
-                visual.remove_meta("projectile_visibility_observer")
-                visual.visibility_layer = entry[1]
-                observer._register(visual, entry[2])
+        observer.adopt_visuals(previous_visuals)
     if not active.has_node("GameTerrainLife"):
         var life := preload("res://scripts/game_terrain_life.gd").new()
         life.name = "GameTerrainLife"
@@ -166,9 +161,9 @@ func _refresh_hud() -> void:
         hud.show_selected_monster(monster_manager.monster_owner if is_instance_valid(monster_manager) else null, selected_monster == MONSTER_CATALOG.LESHEN_INDEX)
 
 func _update_status() -> void:
-    var name := "None"
+    var monster_name := "None"
     if selected_monster == MONSTER_CATALOG.LESHEN_INDEX:
-        name = "Leshen"
+        monster_name = "Leshen"
     elif is_instance_valid(monster_manager):
-        name = monster_manager.monster_data[MONSTER_CATALOG.regular_slot(selected_monster)].name
-    status.text = "GAME TERRAIN QA | F3: choose class | 1–9 / 0 / -: monster | F: AI\nSelection: %s | AI: %s" % [name, "ON" if ai_enabled else "OFF"]
+        monster_name = monster_manager.monster_data[MONSTER_CATALOG.regular_slot(selected_monster)].name
+    status.text = "GAME TERRAIN QA | F3: choose class | 1–9 / 0 / -: monster | F: AI\nSelection: %s | AI: %s" % [monster_name, "ON" if ai_enabled else "OFF"]

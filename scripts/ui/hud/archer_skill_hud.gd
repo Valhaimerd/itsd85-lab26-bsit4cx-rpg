@@ -13,7 +13,7 @@ func _ready() -> void:
     var names := ["Kick", "Power Shot", "Barrage", "Rain of Arrows"]
     for i in range(names.size()):
         slots[i].icon.texture = load(ICON_PATH + "Archer/" + names[i] + ".png")
-    ammo_label = _label(right_controls, "", slots[0].frame.position + Vector2(9, SKILL_SIZE.y - 22), Vector2(SKILL_SIZE.x - 18, 20), 14)
+    ammo_label = _label(right_controls, "", slots[0].frame.position + Vector2(9, SKILL_SIZE.y - 24), Vector2(SKILL_SIZE.x - 18, 22), 16)
 
 func _process(delta: float) -> void:
     super._process(delta)
@@ -28,7 +28,7 @@ func refresh_presentation() -> void:
     var icon_name := "Bow Arrow" if aiming else "Kick"
     slots[0].icon.texture = load(ICON_PATH + "Archer/" + icon_name + ".png")
     var recharge_remaining: float = maxf(0.0, qa.AMMO_RECHARGE_SECONDS - qa.ammo_recharge_elapsed)
-    slots[0].timer.text = "%.1fs" % recharge_remaining if qa.arrows < qa.MAX_ARROWS else ""
+    slots[0].timer.text = "%ds" % ceili(recharge_remaining) if qa.arrows < qa.MAX_ARROWS else ""
     ammo_label.text = str(qa.arrows)
 
 func begin_pointer(id: int, point: Vector2) -> void:

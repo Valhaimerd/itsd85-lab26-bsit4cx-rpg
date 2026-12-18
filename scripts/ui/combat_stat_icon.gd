@@ -1,6 +1,6 @@
 extends Control
 
-enum Kind { HEALTH, MOVEMENT, ATTACK, COOLDOWN, MAGIC, RANGE, CAST, SHIELD, STACKS, STUN, ROOT, POISON, FIRE, FREEZE, ATTACK_SPEED, ACTION_SPEED }
+enum Kind { HEALTH, MOVEMENT, ATTACK, COOLDOWN, MAGIC, RANGE, CAST, SHIELD, STACKS, STUN, ROOT, POISON, FIRE, FREEZE, ATTACK_SPEED, ACTION_SPEED, ARMOR, RADIUS }
 
 const SIZE := Vector2(26, 26)
 const INK := Color("eac282")
@@ -64,10 +64,20 @@ func _draw() -> void:
             draw_polyline(PackedVector2Array([Vector2(8, 8), Vector2(3, 13), Vector2(8, 18)]), ink, 2.2, true)
             draw_line(Vector2(3, 13), Vector2(23, 13), ink, 2.2, true)
             draw_polyline(PackedVector2Array([Vector2(18, 8), Vector2(23, 13), Vector2(18, 18)]), ink, 2.2, true)
+        Kind.RADIUS:
+            draw_arc(Vector2(13, 13), 9.5, 0.0, TAU, 28, ink, 2.2, true)
+            draw_circle(Vector2(13, 13), 2.6, ink, true, -1.0, true)
         Kind.CAST:
             draw_polyline(PackedVector2Array([Vector2(6, 4), Vector2(20, 4), Vector2(18, 8), Vector2(8, 18), Vector2(6, 22), Vector2(20, 22), Vector2(18, 18), Vector2(8, 8), Vector2(6, 4)]), ink, 2.0, true)
         Kind.SHIELD:
             draw_colored_polygon(PackedVector2Array([Vector2(13, 3), Vector2(22, 7), Vector2(21, 15), Vector2(18, 20), Vector2(13, 24), Vector2(8, 20), Vector2(5, 15), Vector2(4, 7)]), ink)
+        Kind.ARMOR:
+            draw_colored_polygon(PackedVector2Array([
+                Vector2(7, 4), Vector2(10, 4), Vector2(11, 7), Vector2(15, 7),
+                Vector2(16, 4), Vector2(19, 4), Vector2(24, 9), Vector2(21, 13),
+                Vector2(19, 11), Vector2(18, 17), Vector2(20, 22), Vector2(6, 22),
+                Vector2(8, 17), Vector2(7, 11), Vector2(5, 13), Vector2(2, 9),
+            ]), ink)
         Kind.STACKS:
             for y in [6, 12, 18]:
                 draw_rect(Rect2(5, y, 16, 3), ink)

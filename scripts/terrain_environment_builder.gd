@@ -141,6 +141,7 @@ static func add_character_light(body: CharacterBody2D) -> void:
 	player_light.color = Color(1, 1, 1)
 	player_light.energy = 0.63
 	player_light.shadow_enabled = true
+	player_light.range_item_cull_mask = preload("res://scripts/world_light_layers.gd").ALL
 	player_light.texture_scale = 1.4
 	player_light.position = Vector2(0, -42)
 	body.add_child(player_light)

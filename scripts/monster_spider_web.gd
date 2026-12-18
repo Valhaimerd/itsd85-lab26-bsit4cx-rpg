@@ -11,6 +11,8 @@ var visual_scale := 2.0 * 46.0 / 57.5
 var impact_scale_multiplier := 1.0
 var impact_cue := "3_impact"
 var applies_web_slow := true
+var evaded_ids := {}
+
 func launch(start: Vector2, direction: Vector2, source: Node) -> void:
     global_position = start
     velocity = direction.normalized() * speed
@@ -41,10 +43,10 @@ func _physics_process(delta: float) -> void:
     var query := PhysicsRayQueryParameters2D.create(global_position, next, 1 | 32, excluded)
     var wall := get_world_2d().direct_space_state.intersect_ray(query)
     var wall_distance := global_position.distance_to(wall.position) if not wall.is_empty() else INF
-    var chosen: Node = null
-    var closest := wall_distance
+    var contacts: Array[Dictionary] = []
     var segment := next - global_position
     for actor in get_tree().get_nodes_in_group("wolf_target_actors"):
+        if evaded_ids.has(actor.get_instance_id()): continue
         if actor.mode != "alive" or not is_instance_valid(actor.collision): continue
         var c: CollisionShape2D = actor.collision
         if c.disabled or not c.shape is RectangleShape2D: continue
@@ -55,12 +57,15 @@ func _physics_process(delta: float) -> void:
         for i in range(4):
             var contact = Geometry2D.segment_intersects_segment(global_position, next, corners[i], corners[(i+1)%4])
             if contact != null: distance = minf(distance, global_position.distance_to(contact))
-        if distance < closest:
-            closest = distance
-            chosen = actor
-    if chosen != null:
-        global_position += segment.normalized() * closest
-        preload("res://scripts/stage_damage.gd").apply(chosen, damage, true)
+        if distance < wall_distance:
+            contacts.append({"actor": actor, "distance": distance})
+    contacts.sort_custom(func(a, b): return a.distance < b.distance)
+    for entry in contacts:
+        var chosen: Node = entry.actor
+        if not preload("res://scripts/stage_damage.gd").try_hit(chosen, damage, true):
+            evaded_ids[chosen.get_instance_id()] = true
+            continue
+        global_position += segment.normalized() * entry.distance
         var slow = chosen.get_node_or_null("MonsterQASlow")
         if slow and applies_web_slow: slow.apply_slow("spider_web", 0.35, 2.0)
         _impact(chosen)

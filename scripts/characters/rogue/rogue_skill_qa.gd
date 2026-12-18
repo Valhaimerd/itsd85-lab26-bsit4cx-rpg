@@ -34,6 +34,7 @@ var skill_duration := 0.0
 var skill_event_delivered := false
 var skill_target: Node2D
 var swipe_direction := 1
+var swipe_elapsed := 0.0
 var swipe_hits: Dictionary = {}
 var revive_holding := false
 var aiming_slots := [false, false, false, false]
@@ -234,8 +235,7 @@ func _physics_process(delta: float) -> void:
 	mutilate_immunity_left = maxf(0.0, mutilate_immunity_left - delta)
 	var grounded_before := body.is_on_floor()
 	var transition_before := transition
-	for i in range(skill_cooldowns.size()):
-		skill_cooldowns[i] = maxf(0.0, skill_cooldowns[i] - delta)
+	_advance_skill_cooldowns(delta)
 	if mode == "alive" and not previewing:
 		if _dash_requested():
 			cancel_skill()
@@ -288,10 +288,13 @@ func _update_camera_and_pointer(delta: float) -> void:
 		return
 	var camera_target := Vector2(clampf(body.global_position.x, _camera_min_x(), _camera_max_x()), _camera_base_y())
 	var target_slot := -1
-	for slot in [2, 3]:
-		if aiming_slots[slot] and not suppressed_slots[slot] and (target_slot < 0 or press_order[slot] > press_order[target_slot]):
-			target_slot = slot
+	# A LAN replica displays the aim state received from the authoritative actor.
+	if lan_replica or body.is_on_floor():
+		for slot in [2, 3]:
+			if aiming_slots[slot] and not suppressed_slots[slot] and (target_slot < 0 or press_order[slot] > press_order[target_slot]):
+				target_slot = slot
 	if target_slot >= 0:
+		_style_skill_guides(target_slot, [range_preview, target_cursor])
 		range_preview.show_area(body.global_position + Vector2(0, -40), target_range_for_skill(target_slot))
 		var pointer_position := _input_point(target_slot)
 		if lan_replica and target_selector_moved[target_slot]:
@@ -300,7 +303,7 @@ func _update_camera_and_pointer(delta: float) -> void:
 		var lead := pointer_position - body.global_position - Vector2(0, -40)
 		camera_target.x = clampf(camera_target.x + lead.x * 0.7, _camera_min_x(), _camera_max_x())
 		camera_target.y = clampf(camera_target.y + lead.y * 0.7, (848.0 if stage_character_index >= 0 else 0.0), (1448.0 if stage_character_index >= 0 else 600.0))
-		_update_target_highlight(hovered_targets[target_slot] if target_selector_moved[target_slot] else null)
+		_update_target_highlight(hovered_targets[target_slot] if target_selector_moved[target_slot] else null, target_slot)
 	else:
 		target_cursor.visible = false
 		_update_target_highlight(null)
@@ -308,12 +311,14 @@ func _update_camera_and_pointer(delta: float) -> void:
 	$Camera2D.global_position = $Camera2D.global_position.lerp(camera_target + (get_meta("stage_camera_pan", Vector2.ZERO) if stage_character_index >= 0 else Vector2.ZERO), 1.0 - exp(-6.0 * delta))
 	aim_pointer.visible = aiming_slots[0] and not suppressed_slots[0]
 	if aim_pointer.visible:
+		_style_skill_guides(0, [aim_pointer])
 		var direction := _input_direction(0)
 		if direction == Vector2.ZERO:
 			direction = Vector2(facing, 0)
 		aim_pointer.global_position = body.global_position + Vector2(0, -54)
 		aim_pointer.rotation = 0.0 if direction.x >= 0.0 else PI
 	var powder_aim := _input_direction(1)
+	_style_skill_guides(1, [powder_guide, area_preview])
 	powder_guide.visible = aiming_slots[1] and not suppressed_slots[1] and powder_aim.length() > 0.2
 	if powder_guide.visible:
 		var powder_facing := (1 if powder_aim.x > 0.0 else -1) if absf(powder_aim.x) > 0.1 else facing
@@ -325,7 +330,9 @@ func _update_camera_and_pointer(delta: float) -> void:
 		area_preview.visible = false
 	queue_redraw()
 
-func _update_target_highlight(target: CanvasItem) -> void:
+func _update_target_highlight(target: CanvasItem, slot := -1) -> void:
+	if is_instance_valid(target):
+		highlight_material.set_shader_parameter("cancel_hovered", _skill_cancel_hovered(slot))
 	if highlighted_target == target and is_instance_valid(target):
 		return
 	for item in highlighted_materials:
@@ -379,7 +386,7 @@ func _play_effect_at(action: String, at: Vector2) -> AnimatedSprite2D:
 
 func dagger_hit(target: Node, at: Vector2, travel_x: float = 0.0) -> void:
 	if target.is_in_group("rogue_test_enemies") and _combat_hit(target, BASE_STATS.ROGUE_DAGGER_DAMAGE):
-		preload("res://scripts/class_hit_knockback.gd").push(target, signf(travel_x) if travel_x != 0.0 else facing, 2)
+		preload("res://scripts/class_hit_knockback.gd").push(target, signf(travel_x) if travel_x != 0.0 else float(facing), 2)
 		_play_effect_at("dagger_impact", at)
 		_try_poison(target)
 
@@ -470,16 +477,13 @@ func can_revive_ally() -> bool:
 	return mode == "alive" and ally != null and ally.downed and body.global_position.distance_to(ally.global_position) <= 150.0
 
 func get_qa_status() -> String:
-	return "ROGUE QA | WASD move • J attack • Shift dash • Z/X/C/V skills • Q cancel • E ally revive\nH damage • R reset • T down • Y revive • U ghost • I dummy movement • [ / ] clips • P preview\n" + skill_note + " | HP %.0f" % test_health
+	return "ROGUE QA | WASD move • J attack • Shift dash • Z/X/C/V skills • Q cancel • E ally revive\nH damage • R reset • T down • Y revive • U ghost • I dummy movement%s\n%s | HP %.0f" % [_qa_clip_hint(), skill_note, test_health]
 
 func _skill_ready(slot: int) -> bool:
 	return mode == "alive" and not previewing and not crouched and not _control_pressed("qa_crouch") and skill_cooldowns[slot] <= 0.0
 
 func _eligible(slot: int) -> bool:
 	return body.is_on_floor() and _skill_ready(slot)
-
-func _rogue_skill_eligible(slot: int) -> bool:
-	return _skill_ready(slot) and (slot in [2, 3] or body.is_on_floor())
 
 func target_range_for_skill(slot: int) -> float:
 	return target_ranges[slot] if slot in [2, 3] else TARGET_RANGE
@@ -557,7 +561,7 @@ func _start_mutilate_strike() -> void:
 	current.play("mutilate_strike", MUTILATE_ANIMATION_RATE)
 
 func _commit_skill(slot: int, direction: Vector2, point: Vector2, locked_target: Node2D = null) -> bool:
-	if not _rogue_skill_eligible(slot) or transition != "" or active_slot >= 0:
+	if not _eligible(slot) or transition != "" or active_slot >= 0:
 		return false
 	var target: Node2D
 	var destination := Vector2.INF
@@ -591,6 +595,7 @@ func _commit_skill(slot: int, direction: Vector2, point: Vector2, locked_target:
 			facing = swipe_direction
 			current.flip_h = facing < 0
 			swipe_hits.clear()
+			swipe_elapsed = 0.0
 			skill_duration = SWIPE_DURATION
 			transition = "rogue_swipe"
 			current.play("swipe", 3.2)
@@ -602,7 +607,7 @@ func _commit_skill(slot: int, direction: Vector2, point: Vector2, locked_target:
 			effect.speed_scale = 3.2
 			effect.animation_finished.connect(effect.queue_free)
 			effect.play("swipe_fx")
-			skill_note = "Swipe: short QA invulnerability window"
+			skill_note = "Swipe: dodging incoming attacks"
 		1:
 			powder_direction = direction.normalized() if direction.length() >= 0.2 else Vector2.ZERO
 			if absf(powder_direction.x) > 0.1:
@@ -649,6 +654,8 @@ func _step_skill(delta: float) -> void:
 	if not body.is_on_floor():
 		body.velocity.y += GRAVITY * delta
 	if transition == "rogue_swipe":
+		# Battle Banner speeds up the motion, while the dodge uses elapsed physics time.
+		swipe_elapsed += delta
 		var old_pos := body.global_position
 		body.velocity.x = swipe_direction * SWIPE_SPEED * minf(action_delta, maxf(0.0, skill_duration - (skill_time - action_delta))) / delta
 		body.move_and_slide()
@@ -742,13 +749,17 @@ func _try_poison(target: Node) -> void:
 		if target.has_method("apply_poison") and randf() < qa_poison_chance:
 			target.apply_poison(3.0)
 
-func take_test_damage(amount: float) -> void:
-	if mutilate_immunity_left > 0.0 or (transition == "rogue_swipe" and skill_time <= 0.17):
+func is_dodging() -> bool:
+	if transition == "rogue_swipe":
+		return mode == "alive" and swipe_elapsed < BASE_STATS.SWIPE_DODGE_SECONDS
+	return super.is_dodging()
+
+func _personal_damage_multiplier(_source_direction: int) -> float:
+	if mutilate_immunity_left > 0.0:
 		skill_note = "Rogue avoided incoming damage"
-	else:
-		if amount > 0.0 and test_health > 0.0: _flash_personal_damage()
-		test_health = maxf(0.0, test_health - amount)
-		skill_note = "Test damage applied"
+		return 0.0
+	skill_note = "Hit received"
+	return 1.0
 
 func _input_point(slot: int) -> Vector2:
 	if skill_aim[slot].length() > 12.0:
@@ -771,7 +782,7 @@ func _input_direction(slot: int) -> Vector2:
 	return keyboard.normalized() if keyboard.length() > 0.2 else Vector2.ZERO
 
 func _candidate_valid(slot: int, point: Vector2) -> bool:
-	if not _rogue_skill_eligible(slot):
+	if not _eligible(slot):
 		return false
 	if slot in [2, 3]:
 		return point != Vector2.ZERO and is_instance_valid(_target_at(point, slot))
@@ -788,11 +799,19 @@ func _remaining_current() -> float:
 
 func _handle_skill_input(delta: float) -> void:
 	var window_open := _remaining_current() <= 0.2
+	var grounded := body.is_on_floor()
 	for slot in range(SKILL_ACTIONS.size()):
+		var targeted := slot in [2, 3]
 		var action: String = SKILL_ACTIONS[slot]
 		var held := _control_pressed(action)
 		var pressed := _control_just_pressed(action)
 		var released := _control_just_released(action)
+		if targeted and not grounded:
+			_clear_skill_aim(slot)
+			suppressed_slots[slot] = held
+			if not pending_skill.is_empty() and pending_skill.slot == slot:
+				pending_skill.clear()
+			continue
 		if pressed:
 			press_serial += 1
 			press_order[slot] = press_serial
@@ -811,7 +830,7 @@ func _handle_skill_input(delta: float) -> void:
 				keyboard_cursor_active[slot] = true
 			else:
 				keyboard_cursor[slot] = origin + (keyboard_cursor[slot] + keyboard_axis.normalized() * 450.0 * delta - origin).limit_length(target_range_for_skill(slot))
-		if slot in [2, 3] and (skill_aim[slot].length() > 12.0 or keyboard_cursor_active[slot]):
+		if targeted and (skill_aim[slot].length() > 12.0 or keyboard_cursor_active[slot]):
 			target_selector_moved[slot] = true
 		var direction := _input_direction(slot)
 		var point := _input_point(slot)
@@ -822,25 +841,23 @@ func _handle_skill_input(delta: float) -> void:
 		elif held:
 			last_aim_direction[slot] = direction
 			last_aim_point[slot] = point
-		var selected_target := _select_target(slot, point) if slot in [2, 3] and target_selector_moved[slot] and (held or released) else null
+		var selected_target := _select_target(slot, point) if targeted and target_selector_moved[slot] and (held or released) else null
 		if not pending_skill.is_empty() and pending_skill.slot == slot and not pending_skill.released:
 			pending_skill.direction = direction
 			pending_skill.point = point
 			pending_skill.target = selected_target
 			if released:
 				pending_skill.released = true
-		if window_open and not suppressed_slots[slot] and (held or pressed) and (slot not in [2, 3] or target_selector_moved[slot]) and _candidate_valid(slot, point):
+		var has_target_aim: bool = not targeted or (aiming_slots[slot] and target_selector_moved[slot])
+		if window_open and not suppressed_slots[slot] and (held or pressed) and has_target_aim and _candidate_valid(slot, point):
 			if press_order[slot] > int(pending_skill.get("order", -1)):
 				pending_skill = {"slot": slot, "order": press_order[slot], "direction": direction, "point": point, "target": selected_target, "released": false}
 		if released:
-			aiming_slots[slot] = false
-			if not suppressed_slots[slot] and pending_skill.is_empty() and transition == "" and (slot not in [2, 3] or target_selector_moved[slot]):
+			if not suppressed_slots[slot] and pending_skill.is_empty() and transition == "" and has_target_aim:
 				_commit_skill(slot, direction, point, selected_target)
-			skill_aim[slot] = Vector2.ZERO
-			skill_world[slot] = Vector2.ZERO
-			hovered_targets[slot] = null
-			keyboard_cursor_active[slot] = false
-			target_selector_moved[slot] = false
+			_clear_skill_aim(slot)
+			if targeted and not held:
+				suppressed_slots[slot] = false
 	if transition == "" and active_slot < 0 and not pending_skill.is_empty() and pending_skill.released:
 		var request := pending_skill.duplicate()
 		pending_skill.clear()
@@ -848,6 +865,14 @@ func _handle_skill_input(delta: float) -> void:
 			skill_note = "Queued target no longer available"
 		else:
 			_commit_skill(request.slot, request.direction, request.point, request.target)
+
+func _clear_skill_aim(slot: int) -> void:
+	aiming_slots[slot] = false
+	skill_aim[slot] = Vector2.ZERO
+	skill_world[slot] = Vector2.ZERO
+	hovered_targets[slot] = null
+	keyboard_cursor_active[slot] = false
+	target_selector_moved[slot] = false
 
 func _animation_finished(sprite: AnimatedSprite2D) -> void:
 	if sprite == current and transition == "attack" and not pending_skill.is_empty():

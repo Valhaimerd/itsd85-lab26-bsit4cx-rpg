@@ -21,7 +21,9 @@ func run() -> void:
     qa._apply_chill(enemy, 1.0)
     check(enemy.self_modulate != initial, "Chill must tint the affected enemy")
     qa._apply_freeze(enemy, 2.0)
-    check(qa.frost_states[enemy.get_instance_id()].freeze_fx.position.y == -12.0, "Frozen effect must be slightly lower")
+    var freeze := qa.frost_states[enemy.get_instance_id()].freeze_fx as AnimatedSprite2D
+    check(is_equal_approx(freeze.to_global(Vector2(0, 8) + freeze.offset).y, enemy.global_position.y),
+        "The bottom of the Frozen artwork must follow the recipient's feet")
     qa._advance_frost_status(1.1)
     check(enemy.self_modulate != initial, "Tint must remain while freeze outlasts chill")
     qa._advance_frost_status(1.0)

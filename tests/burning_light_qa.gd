@@ -12,14 +12,14 @@ func run() -> void:
         arena.switch_class(5)
         var qa = arena.active
         var enemy = qa.get_node("TestEnemy")
-        qa._fire_hit(enemy, 1.0, true)
+        qa._fire_skill_hit(enemy, 1.0)
         await create_timer(0.25).timeout
         var lights = get_nodes_in_group("burning_status_lights")
         assert(lights.size() == 1)
         var light = lights[0]
         var emitter = qa.fire_status[enemy.get_instance_id()].fx
         assert(light.source.get_ref() == emitter and light.energy > 0.0)
-        qa._fire_hit(enemy, 1.0, true)
+        qa._fire_skill_hit(enemy, 1.0)
         await create_timer(0.2).timeout
         assert(get_nodes_in_group("burning_status_lights").size() == 1)
         enemy.global_position.x += 60.0

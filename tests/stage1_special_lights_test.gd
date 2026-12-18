@@ -4,7 +4,7 @@ func _initialize() -> void:
     run.call_deferred()
 
 func run() -> void:
-    var stage = load("res://scenes/stages/ancient_forest/Stage1QA.tscn").instantiate()
+    var stage = load("res://scenes/stages/Stage1/Stage1QA.tscn").instantiate()
     root.add_child(stage)
     await process_frame
     assert(stage.activate_character(5))
@@ -36,7 +36,7 @@ func run() -> void:
     await create_timer(0.5).timeout
     assert(get_nodes_in_group("terrain_area_lights").is_empty())
     stage.free()
-    var second = load("res://scenes/stages/ancient_forest/Stage1QA.tscn").instantiate()
+    var second = load("res://scenes/stages/Stage1/Stage1QA.tscn").instantiate()
     root.add_child(second)
     await process_frame
     assert(second.activate_character(7))

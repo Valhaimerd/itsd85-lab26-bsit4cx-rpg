@@ -98,7 +98,7 @@ func _advance_attack(delta: float) -> void:
             var size: Vector2 = c.shape.size*c.global_scale.abs()
             if not area.intersects(Rect2(c.global_position-size*0.5,size),true) or not _sweep_clear(c.global_position): continue
             sweep_hits[actor.get_instance_id()] = true
-            preload("res://scripts/stage_damage.gd").apply(actor, 18.0, true)
+            if not preload("res://scripts/stage_damage.gd").try_hit(actor, 18.0, true): continue
             var knockback := actor.get_node_or_null("TrollKnockback")
             if knockback: knockback.apply_push(facing)
             audio.play_cue("7_impact",actor.body)

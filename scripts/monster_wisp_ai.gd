@@ -4,6 +4,7 @@ const WISP_BASE_SCALE := 2.0 * 23.0 / 55.5
 const WISP_SCALE := WISP_BASE_SCALE * 1.3
 const FLOAT_RISE := 92.0
 const FLOAT_SPEED := FLOAT_RISE / 0.75
+const SPARK_SPEED := 691.2
 var floating := false
 var float_base_y := 0.0
 
@@ -100,7 +101,7 @@ func _advance_attack(delta: float) -> void:
             var direction: Vector2 = target.collision.global_position - origin
             if direction.length_squared() > 0.0:
                 var spark = preload("res://scripts/monster_spider_web.gd").new()
-                spark.speed = 768.0
+                spark.speed = SPARK_SPEED
                 spark.remaining = 6.0
                 spark.damage = 8.0
                 spark.flight_asset = "wisp_spark_flight"

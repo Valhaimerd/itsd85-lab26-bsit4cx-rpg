@@ -83,7 +83,7 @@ static func idle_preview(index: int, body: Dictionary) -> SpriteFrames:
         return null
     return FRAME_LOADER.build_library({"idle": actions.idle})
 
-static func default_portrait(index: int, body: Dictionary, idle: SpriteFrames) -> Texture2D:
+static func default_portrait(index: int, body: Dictionary, idle: SpriteFrames = null) -> Texture2D:
     var class_art: Dictionary = body.get("classes", {}).get(NODE_NAMES[index], {})
     var spec: Dictionary = class_art.get("default_portrait", {})
     var path: String = spec.get("path", "")
@@ -100,6 +100,10 @@ static func default_portrait(index: int, body: Dictionary, idle: SpriteFrames) -
                     crop.filter_clip = true
                     return crop
             return portrait
+    if idle == null:
+        idle = idle_preview(index, body)
+    if idle == null:
+        return null
     var frame := idle.get_frame_texture(&"idle", 0) as AtlasTexture
     crop.atlas = frame.atlas
     crop.region = Rect2(frame.region.position + PORTRAIT_CROP_ORIGINS[index], Vector2(32, 32))

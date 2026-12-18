@@ -11,16 +11,16 @@ func _ready() -> void:
     var frames := SpriteFrames.new()
     frames.remove_animation("default")
     for entry in [["downed", DOWN_PATH, true], ["revived", REVIVE_PATH, false], ["idle", IDLE_PATH, true]]:
-        var name: String = entry[0]
+        var animation_name: String = entry[0]
         var texture := load(entry[1]) as Texture2D
-        frames.add_animation(name)
-        frames.set_animation_speed(name, 10.0 if name == "revived" else 6.0)
-        frames.set_animation_loop(name, entry[2])
+        frames.add_animation(animation_name)
+        frames.set_animation_speed(animation_name, 10.0 if animation_name == "revived" else 6.0)
+        frames.set_animation_loop(animation_name, entry[2])
         for index in range(8):
             var atlas := AtlasTexture.new()
             atlas.atlas = texture
             atlas.region = Rect2(index * 64, 0, 64, 64)
-            frames.add_frame(name, atlas)
+            frames.add_frame(animation_name, atlas)
     sprite.sprite_frames = frames
     sprite.position = Vector2(0, -52)
     sprite.scale = Vector2(2, 2)

@@ -68,6 +68,7 @@
       "cell": 64,
       "fps": 10.0,
       "loop": false,
+      "aim_origins_native": [[32, 31.5], [32, 31], [32, 31], [31.5, 31], [33, 31], [33, 31], [33, 31], [33, 31]],
       "review": "source_approved_exported_review_required"
     },
     "penance_mini_hold": {
@@ -78,6 +79,7 @@
       "cell": 64,
       "fps": 10.0,
       "loop": true,
+      "aim_origins_native": [[31.5, 31.5], [31.5, 31.5], [31.5, 31.5], [31.5, 31.5], [31.5, 31.5], [31.5, 31.5], [31.5, 31.5], [31.5, 31.5]],
       "review": "source_approved_exported_review_required"
     },
     "penance_bolt_flight": {

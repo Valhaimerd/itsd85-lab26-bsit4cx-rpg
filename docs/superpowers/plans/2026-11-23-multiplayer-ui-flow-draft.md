@@ -6,7 +6,7 @@
 
 **Tech stack:** Godot 4.7, GDScript, existing UI scenes and SFX system.
 
-**Source:** `C:/Users/Valhaimerd/Desktop/resources/arena-platformer-foundation/GAME-FOUNDATION.md`, selection-flow section.
+**Source:** [game foundation](<C:/Users/Valhaimerd/Desktop/resources/docs/GAME-FOUNDATION.md>), selection-flow section.
 
 **Decisions still needed:** Whether this milestone uses a clearly labelled local host preview or includes real networking, and how map access is handled before solo progress exists. The recommended first milestone is a local host preview with an explicitly labelled test access override that never saves solo progress. Actual lobby discovery, joining and synchronized player state require separate design and implementation. Do not present mock players or simulated lobby state as connected multiplayer.
 

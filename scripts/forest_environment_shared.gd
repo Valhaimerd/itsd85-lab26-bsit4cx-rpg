@@ -93,6 +93,7 @@ static func add_firefly(host: Node, wildlife: Node2D, frames: SpriteFrames, ligh
 	firefly_light.texture_scale = 1.6
 	firefly_light.energy = 0.33
 	firefly_light.shadow_enabled = true
+	firefly_light.range_item_cull_mask = preload("res://scripts/world_light_layers.gd").ALL
 	wildlife.add_child(firefly_light)
 	firefly_light.global_position = fly.global_position
 	fly.set_meta("independent_light", firefly_light)

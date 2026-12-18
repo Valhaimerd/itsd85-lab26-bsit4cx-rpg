@@ -1,6 +1,6 @@
 extends SceneTree
 
-const STAGE := preload("res://scenes/stages/ancient_forest/Stage1QA.tscn")
+const STAGE := preload("res://scenes/stages/Stage1/Stage1QA.tscn")
 const MONSTER := preload("res://scripts/game_terrain_monsters.gd")
 const SCENARIOS := preload("res://scripts/stages/ancient_forest/stage1_scenarios.gd")
 const PROJECTILE := preload("res://scripts/rogue_test_projectile.gd")
@@ -79,7 +79,7 @@ func check_blast(player: Node, boss: Node2D, horn: Vector2, index: int) -> void:
     var effect := "Meteor" if meteor else "Frost Nova"
     var before: float = boss.health
     blast.call(horn + Vector2(100.0, 0))
-    check(is_equal_approx(boss.health, before - (16.0 if meteor else 15.0)), effect + " must damage overlapping horn once")
+    check(is_equal_approx(boss.health, before - (16.0 if meteor else 18.0)), effect + " must damage overlapping horn once")
     var after: float = boss.health
     # At this height only the narrow body is nearby. The merged bounding box reaches the horn's x.
     blast.call(boss.global_position + Vector2(radius + 64.0, -8.0))

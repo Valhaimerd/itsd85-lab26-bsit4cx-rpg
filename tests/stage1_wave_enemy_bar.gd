@@ -17,7 +17,7 @@ func capture(name: String) -> void:
     frame.get_region(Rect2i((frame.get_width() - width) / 2, 0, width, mini(175, frame.get_height()))).save_png(OS.get_environment("TEMP").path_join("stage1_wave_bar_%s.png" % name))
 
 func run() -> void:
-    var entry = load("res://scenes/stages/ancient_forest/Stage1Entry.tscn").instantiate()
+    var entry = load("res://scenes/stages/Stage1/Stage1Entry.tscn").instantiate()
     root.add_child(entry)
     await process_frame
     if not check(await preload("res://tests/fixtures/stage1_loading.gd").prepare(entry), "Stage did not finish loading"): return
@@ -31,7 +31,7 @@ func run() -> void:
     await physics_frame
     await physics_frame
     if not check(panel.hp.max_value == 3 and panel.hp.value == 3 and encounter.pending.size() == 2, "Wave bar must start full while spawns are pending"): return
-    if not check(panel.title.text == "WAVE 1 / 8 • 04:00", "Regular waves must start at 04:00"): return
+    if not check(panel.title.text == "WAVE 1 / 8 • 02:30", "Regular waves must start at 02:30"): return
     await create_timer(0.38).timeout
     await capture("full")
     encounter.active_wave_time_left = 0.0
@@ -66,7 +66,7 @@ func run() -> void:
     await physics_frame
     await physics_frame
     if not check(panel.hp.max_value == 4 and panel.hp.value == 4, "Next wave must refill against its own roster size"): return
-    if not check(panel.title.text.ends_with("04:00"), "The next wave must reset its clock"): return
+    if not check(panel.title.text.ends_with("02:30"), "The next wave must reset its clock"): return
     if "capture" in OS.get_cmdline_user_args():
         encounter.set_physics_process(false)
         panel.show_stage_boss(encounter.boss.monster_owner, 10, 22, false, 960)

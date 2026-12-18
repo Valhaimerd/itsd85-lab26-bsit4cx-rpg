@@ -8,6 +8,7 @@ const TERRAIN_RUNTIME = preload("res://scripts/terrain_runtime.gd")
 const MOVE_SPEED := BASE_STATS.MOVE_SPEED
 const BASE_HEALTH := BASE_STATS.HEALTH
 const BASIC_ATTACK_RATE := 1.2
+const BODY_DRAW_SCALE := 2.0
 const TERRAIN_TILE_SIZE := 128.0
 # 70 native pixels = 140 scene pixels at this QA scene's 2x sprite scale.
 # Tuned at the project's 60 Hz physics step; verify if that step or scale changes.
@@ -18,8 +19,12 @@ const DASH_MOVE_SECONDS := 0.25
 const DASH_ANIMATION_SPEED := 3.2
 const DASH_COOLDOWN_SECONDS := 2.0
 const CROUCH_ANIMATION_SPEED := 2.25
+const SKILL_CANCEL_TINT := Color(1.0, 0.30, 0.35)
+
+enum DamageSource { PRACTICE, STAGE, POISON }
 
 var catalog: Dictionary
+var _prepared_practice_frames: SpriteFrames
 var sprites: Array[AnimatedSprite2D] = []
 var body: CharacterBody2D
 var collision: CollisionShape2D
@@ -33,6 +38,7 @@ var max_health: float:
         return BASE_HEALTH[selected] if selected >= 0 else 100.0
 var test_health := 100.0
 var skill_cooldowns: Array[float] = [0.0, 0.0, 0.0, 0.0]
+var skill_cancel_hover_mask := 0
 var recovery_cooldown_slot := -1
 var recovery_cooldown_seconds := 0.0
 var animation_rate := 1.0
@@ -57,6 +63,7 @@ var stage_character_index := -1
 var qa_camera_x_limits := Vector2(640.0, 2560.0)
 var qa_actor_skill_lights := false
 var qa_class_selection_managed := false
+var qa_use_skill_arena_shortcuts := false
 var camera_max_y := 510.0
 var lan_match: Node
 var lan_controls: Dictionary = {}
@@ -95,11 +102,45 @@ func _control_release(action: String) -> void:
     lan_controls.erase(action)
     lan_released[action] = true
 
-func receive_stage_damage(amount: float, _regular_monster := false) -> void:
-    if is_instance_valid(lan_match):
-        amount = lan_match.protect_player(self, amount)
+func receive_stage_damage(amount: float, _regular_monster := false) -> bool:
+    return mode == "alive" and _apply_incoming_damage(amount, facing, DamageSource.STAGE)
+
+func take_test_damage(amount: float) -> void:
+    _apply_incoming_damage(amount, facing)
+
+func take_poison_damage(amount: float) -> void:
+    _apply_incoming_damage(amount, facing, DamageSource.POISON)
+
+func _apply_incoming_damage(amount: float, source_direction: int, source := DamageSource.PRACTICE) -> bool:
+    if amount < 0.0 or test_health <= 0.0 or lan_replica:
+        return false
+    if source != DamageSource.POISON and is_dodging():
+        return false
+    var use_party_protection := source == DamageSource.STAGE and is_instance_valid(lan_match)
+    amount *= _personal_damage_multiplier(source_direction)
+    if oath_remaining(use_party_protection) > 0.0:
+        amount *= 0.8
+    if source != DamageSource.POISON:
+        amount -= BASE_STATS.armor(selected) + _bonus_armor()
+    if amount <= 0.0:
+        return true
+
+    if use_party_protection:
+        amount = lan_match.absorb_party_damage(self, amount)
+    amount = _absorb_personal_damage(amount)
     if amount > 0.0:
-        call("take_test_damage", amount)
+        _flash_personal_damage()
+        test_health = maxf(0.0, test_health - amount)
+    return true
+
+func _personal_damage_multiplier(_source_direction: int) -> float:
+    return 1.0
+
+func _bonus_armor() -> int:
+    return 0
+
+func _absorb_personal_damage(amount: float) -> float:
+    return amount
 
 func _uses_local_presentation() -> bool:
     return not is_instance_valid(lan_match) or lan_match.player == self
@@ -107,6 +148,17 @@ func _uses_local_presentation() -> bool:
 func _uses_local_aim() -> bool:
     return _uses_local_presentation() and (not is_instance_valid(lan_match) or (
         lan_match.active and not lan_match.gameplay_input_blocked()))
+
+func _skill_cancel_hovered(slot: int) -> bool:
+    return slot >= 0 and (skill_cancel_hover_mask & (1 << slot)) != 0
+
+func _skill_indicator_color(slot: int, color: Color) -> Color:
+    return color * SKILL_CANCEL_TINT if _skill_cancel_hovered(slot) else color
+
+func _style_skill_guides(slot: int, guides: Array[CanvasItem]) -> void:
+    var tint := _skill_indicator_color(slot, Color.WHITE)
+    for guide in guides:
+        guide.self_modulate = tint
 
 func _clear_local_aim() -> void:
     for guide in ["aim_pointer", "powder_guide", "target_cursor", "area_preview", "range_preview"]:
@@ -132,8 +184,8 @@ func stage_support_recipients(fixture: Array) -> Array:
 func _combat_target_distance(target: Node2D, point: Vector2, anchor_offset := Vector2(0, -40)) -> float:
     return preload("res://scripts/combat_hurtbox.gd").distance_to(target, point, Rect2(target.global_position + anchor_offset, Vector2.ZERO))
 
-func oath_remaining() -> float:
-    return body.oath_left if is_instance_valid(body) and "oath_left" in body else 0.0
+func oath_remaining(include_party := true) -> float:
+    return body.oath_left if include_party and is_instance_valid(body) and "oath_left" in body else 0.0
 
 func _oath_damage(amount: float) -> float:
     return amount * BASE_STATS.OATH_DAMAGE_MULTIPLIER if oath_remaining() > 0.0 else amount
@@ -147,23 +199,42 @@ func _combat_hit(enemy: Node, amount: float) -> bool:
 func _body_class_index() -> int:
     return stage_character_index if stage_character_index >= 0 else fixture_character_index
 
+func _read_body_catalog() -> Dictionary:
+    var parsed = CLASS_CATALOG.MANIFEST.read(CLASS_CATALOG.BODY_MANIFEST)
+    if not parsed is Dictionary or not parsed.get("classes") is Dictionary:
+        push_error("Phase 1 manifest is missing or invalid")
+        return {}
+    return parsed.classes
+
+func prepare_practice_body(index: int) -> bool:
+    var body_catalog := _read_body_catalog()
+    var actions: Dictionary = body_catalog.get(NAMES[index], {}).get("actions", {})
+    if actions.is_empty():
+        return false
+    var frames := CLASS_CATALOG.FRAME_LOADER.build_library(actions)
+    if frames == null:
+        return false
+    fixture_character_index = index
+    catalog = body_catalog
+    _prepared_practice_frames = frames
+    return true
+
 func _ready() -> void:
     dash_cooldown_timer = Timer.new()
     dash_cooldown_timer.one_shot = true
     dash_cooldown_timer.process_callback = Timer.TIMER_PROCESS_PHYSICS
     add_child(dash_cooldown_timer)
     _register_inputs()
-    var parsed = CLASS_CATALOG.MANIFEST.read(CLASS_CATALOG.BODY_MANIFEST)
-    if not parsed is Dictionary or not parsed.has("classes"):
-        push_error("Phase 1 manifest is missing or invalid")
+    if catalog.is_empty():
+        catalog = _read_body_catalog()
+    if catalog.is_empty():
         return
-    catalog = parsed.classes
     var only_class := _body_class_index()
     for index in range(NAMES.size()):
-        var name: String = NAMES[index]
-        var sprite := get_node_or_null(name) as AnimatedSprite2D
+        var character_name: String = NAMES[index]
+        var sprite := get_node_or_null(character_name) as AnimatedSprite2D
         if only_class >= 0:
-            var label := get_node_or_null(name + "Label")
+            var label := get_node_or_null(character_name + "Label")
             if label != null:
                 label.free()
             if index != only_class:
@@ -173,15 +244,15 @@ func _ready() -> void:
                 continue
             if sprite == null:
                 sprite = AnimatedSprite2D.new()
-                sprite.name = name
+                sprite.name = character_name
                 add_child(sprite)
-        if sprite == null or not _configure_frames(sprite, catalog[name].actions):
-            push_error("Unable to configure phase 1 animations for " + name)
+        if sprite == null or not _configure_frames(sprite, catalog[character_name].actions):
+            push_error("Unable to configure phase 1 animations for " + character_name)
             return
         sprite.animation_finished.connect(_animation_finished.bind(sprite))
         sprite.animation_looped.connect(_animation_looped.bind(sprite))
-        sprite.animation_changed.connect(_sync_qa_grounding.bind(sprite))
-        sprite.frame_changed.connect(_sync_qa_grounding.bind(sprite))
+        sprite.animation_changed.connect(_sync_body_presentation.bind(sprite))
+        sprite.frame_changed.connect(_sync_body_presentation.bind(sprite))
         sprite.play("idle")
         sprites.append(sprite)
     body = preload("res://scripts/multiplayer/lan_support_body.gd").new() if is_instance_valid(lan_match) else CharacterBody2D.new()
@@ -235,23 +306,28 @@ func _register_inputs() -> void:
                 InputMap.action_add_event(action, event)
 
 func _configure_frames(sprite: AnimatedSprite2D, actions: Dictionary) -> bool:
-    if not preload("res://scripts/characters/shared/character_frame_loader.gd").configure(sprite, actions):
+    if not CLASS_CATALOG.FRAME_LOADER.configure(sprite, actions, _prepared_practice_frames):
         return false
+    _prepared_practice_frames = null
     for action in sprite.sprite_frames.get_animation_names():
         if action.begins_with("attack"):
             var fps := sprite.sprite_frames.get_animation_speed(action)
             sprite.sprite_frames.set_animation_speed(action, fps * BASIC_ATTACK_RATE)
     return true
 
-func _sync_qa_grounding(sprite: AnimatedSprite2D) -> void:
-    # The recorded placement is a QA-only transform, not a sprite-sheet edit.
-    # It uses the action frame's measured visible bottom as a contact proxy.
+func _sync_body_presentation(sprite: AnimatedSprite2D) -> void:
     var entry: Dictionary = catalog.get(String(sprite.name), {})
     var actions: Dictionary = entry.get("actions", {})
     var action: Dictionary = actions.get(String(sprite.animation), {})
+    if action.is_empty() and "skill_assets" in self:
+        action = get("skill_assets").get(String(sprite.animation), {})
+    sprite.scale = Vector2.ONE * BODY_DRAW_SCALE * float(action.get("draw_scale", 1.0))
     var grounding: Dictionary = action.get("qa_grounding", {})
     var offsets: Array = grounding.get("offset_y_native", [])
-    sprite.offset = Vector2(0, float(offsets[sprite.frame])) if sprite.frame >= 0 and sprite.frame < offsets.size() else Vector2.ZERO
+    var offset_y := float(action.get("draw_offset_y_native", 0.0))
+    if sprite.frame >= 0 and sprite.frame < offsets.size():
+        offset_y = float(offsets[sprite.frame])
+    sprite.offset = Vector2(0, offset_y)
 
 func select_character(index: int) -> bool:
     if index < 0 or index >= sprites.size() or body == null:
@@ -270,7 +346,7 @@ func select_character(index: int) -> bool:
         _set_animation_rate(1.0)
         current.reparent(self)
         current.position = Vector2(150 + 140 * selected, 508)
-        current.scale = Vector2(2, 2)
+        current.scale = Vector2.ONE * BODY_DRAW_SCALE
         current.flip_h = false
         current.play("idle")
         if _body_class_index() < 0:
@@ -281,7 +357,7 @@ func select_character(index: int) -> bool:
     current = sprites[index]
     current.reparent(body)
     current.position = Vector2(0, -52)
-    current.scale = Vector2(2, 2)
+    current.scale = Vector2.ONE * BODY_DRAW_SCALE
     current.flip_h = false
     body.position = Vector2(150 + 140 * index, 560)
     body.velocity = Vector2.ZERO
@@ -308,8 +384,8 @@ func get_controlled_body() -> CharacterBody2D:
 
 func get_total_action_count() -> int:
     var count := 0
-    for name in NAMES:
-        count += catalog[name].actions.size()
+    for character_name in NAMES:
+        count += catalog[character_name].actions.size()
     return count
 
 func _get_move_speed() -> float:
@@ -317,6 +393,9 @@ func _get_move_speed() -> float:
 
 func is_targetable() -> bool:
     return mode == "alive" and untargetable_left <= 0.0
+
+func is_dodging() -> bool:
+    return mode == "alive" and transition == "dash" and dash_left > DASH_MOVE_SECONDS - BASE_STATS.DASH_DODGE_SECONDS
 
 func in_battle_banner() -> bool:
     if mode != "alive" or not is_inside_tree() or not is_instance_valid(body):
@@ -343,6 +422,10 @@ func _set_animation_rate(rate: float) -> void:
 func _queue_action_cooldown(slot: int, seconds: float) -> void:
     recovery_cooldown_slot = slot
     recovery_cooldown_seconds = seconds
+
+func _advance_skill_cooldowns(delta: float) -> void:
+    for i in range(skill_cooldowns.size()):
+        skill_cooldowns[i] = maxf(0.0, skill_cooldowns[i] - delta)
 
 func _finish_action_cooldown() -> void:
     if recovery_cooldown_slot < 0:
@@ -475,6 +558,12 @@ func _input(event: InputEvent) -> void:
         if code >= KEY_1 and code <= KEY_8:
             select_character(code - KEY_1)
 
+func _can_preview_qa_clips() -> bool:
+    return stage_character_index < 0 and not qa_class_selection_managed and not qa_use_skill_arena_shortcuts
+
+func _qa_clip_hint() -> String:
+    return " • [ / ] clips • P preview" if _can_preview_qa_clips() else ""
+
 func _physics_process(delta: float) -> void:
     if current == null:
         return
@@ -485,20 +574,21 @@ func _physics_process(delta: float) -> void:
             body.remove_collision_exception_with(drop_platform)
         dropping = false
         drop_platform = null
-    if stage_character_index < 0 and (_control_just_pressed("qa_previous") or _control_just_pressed("qa_next")):
-        var names := current.sprite_frames.get_animation_names()
-        var offset := -1 if _control_just_pressed("qa_previous") else 1
-        preview_index = posmod(preview_index + offset, names.size())
-        notice = "Selected clip: " + str(names[preview_index]) + " (P previews)"
-        if previewing:
-            preview_action(names[preview_index])
-        _update_status()
-    if stage_character_index < 0 and _control_just_pressed("qa_preview"):
-        if previewing:
-            stop_preview()
-        else:
+    if _can_preview_qa_clips():
+        if _control_just_pressed("qa_previous") or _control_just_pressed("qa_next"):
             var names := current.sprite_frames.get_animation_names()
-            preview_action(names[preview_index])
+            var offset := -1 if _control_just_pressed("qa_previous") else 1
+            preview_index = posmod(preview_index + offset, names.size())
+            notice = "Selected clip: " + str(names[preview_index]) + " (P previews)"
+            if previewing:
+                preview_action(names[preview_index])
+            _update_status()
+        if _control_just_pressed("qa_preview"):
+            if previewing:
+                stop_preview()
+            else:
+                var names := current.sprite_frames.get_animation_names()
+                preview_action(names[preview_index])
     if previewing:
         return
     if stage_character_index < 0 and _control_just_pressed("qa_down"):
@@ -511,10 +601,10 @@ func _physics_process(delta: float) -> void:
         current.play("ghost_float")
         notice = "QA ghost movement; gravity and terrain collision active"
     if mode == "ghost":
-        var direction := _control_axis("qa_left", "qa_right")
-        body.velocity.x = direction * _get_move_speed()
-        if direction != 0.0:
-            facing = 1 if direction > 0.0 else -1
+        var ghost_direction := _control_axis("qa_left", "qa_right")
+        body.velocity.x = ghost_direction * _get_move_speed()
+        if ghost_direction != 0.0:
+            facing = 1 if ghost_direction > 0.0 else -1
             current.flip_h = facing < 0
         if _control_just_pressed("qa_crouch"):
             var now := Time.get_ticks_msec()
@@ -605,7 +695,7 @@ func _physics_process(delta: float) -> void:
         _begin_dash()
 
     if transition == "dash":
-        body.velocity.x = facing * DASH_SPEED * minf(delta, dash_left) / delta if dash_left > 0 and delta > 0 else 0
+        body.velocity.x = facing * DASH_SPEED * minf(delta, dash_left) / delta if dash_left > 0 and delta > 0 else 0.0
         dash_left = maxf(0, dash_left - delta)
     elif transition in ["bow_draw", "bow_hold", "bow_release", "kick", "sneak", "sneak_reverse", "crouched", "stand_up", "stand_reverse"]:
         body.velocity.x = 0

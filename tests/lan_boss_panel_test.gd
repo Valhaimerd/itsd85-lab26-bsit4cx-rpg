@@ -1,6 +1,6 @@
 extends SceneTree
 
-const STAGE := preload("res://scenes/stages/ancient_forest/Stage1QA.tscn")
+const STAGE := preload("res://scenes/stages/Stage1/Stage1QA.tscn")
 const MATCH := preload("res://scripts/multiplayer/lan_match.gd")
 const CINEMATIC := preload("res://scripts/stages/ancient_forest/stage1_cinematic.gd")
 

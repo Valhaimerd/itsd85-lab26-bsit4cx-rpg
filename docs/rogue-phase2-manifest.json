@@ -3,8 +3,8 @@
   "assets": {
     "swipe": {
       "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_SWIPE.png",
-      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Swipe\\RENDERED_ROGUE_DUALDAGGERS_SWIPE.png",
-      "sha256": "1939d5faecca834e5bc8222bbfffcb007dd1753ba7839eb2f40d49958c870bd4",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Swipe\\RENDERED_ROGUE_DUALDAGGERS_SWIPE_IDLE_MATCH_V1.png",
+      "sha256": "07aa9c21b76df80eaab20449a67053dd60f297662ccfd2518e9185e54db7c5b6",
       "frames": 8,
       "fps": 10,
       "loop": false,
@@ -57,8 +57,8 @@
     },
     "powder_throw": {
       "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_SHOCKPOWDER_THROW.png",
-      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Shock Powder\\Throw\\RENDERED_ROGUE_DUALDAGGERS_SHOCKPOWDER_THROW.png",
-      "sha256": "65bbcbae1f5029bbcb70aaf4c1e32e0b27fed5133aa2dd82b223af4633fc6344",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Shock Powder\\Throw\\RENDERED_ROGUE_DUALDAGGERS_SHOCKPOWDER_THROW_IDLE_MATCH_V1.png",
+      "sha256": "d4d6852a30889c09d861cf361af507faa9b767aa6d1dbcd593aa157f310d3e84",
       "frames": 8,
       "fps": 10,
       "loop": false,
@@ -129,8 +129,8 @@
     },
     "mutilate_dash": {
       "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_MUTILATE_DASH.png",
-      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Mutilate\\Dash\\RENDERED_ROGUE_DUALDAGGERS_MUTILATE_DASH.png",
-      "sha256": "da0962bd2c94d6cef011eb6b7dc4487265bbf910da5d34526984f0bafc1545a3",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Mutilate\\Dash\\RENDERED_ROGUE_DUALDAGGERS_MUTILATE_DASH_IDLE_MATCH_V1.png",
+      "sha256": "1ba1e4c348482ebdc6e69932f230343850cdeaba8b3861cebeb43676bcc657c9",
       "frames": 8,
       "fps": 10,
       "loop": false,
@@ -138,8 +138,8 @@
     },
     "mutilate_strike": {
       "path": "res://assets/characters/rogue/skills/RENDERED_ROGUE_DUALDAGGERS_MUTILATE_STRIKE.png",
-      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Mutilate\\Strike\\RENDERED_ROGUE_DUALDAGGERS_MUTILATE_STRIKE.png",
-      "sha256": "9851e08e87df28d05886a1374b1f5256e68b234b7c7ecc4892a97d92710a00aa",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Rogue\\Skills\\Mutilate\\Strike\\RENDERED_ROGUE_DUALDAGGERS_MUTILATE_STRIKE_IDLE_MATCH_V1.png",
+      "sha256": "023672111b643b98c44fa556873f5c83c3ea5027f488e6e4f6d6c689e0ef5815",
       "frames": 8,
       "fps": 10,
       "loop": false,

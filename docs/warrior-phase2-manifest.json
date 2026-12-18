@@ -129,7 +129,8 @@
       "frames": 8,
       "fps": 10,
       "loop": true,
-      "status": "approved_source_exported_review_required"
+      "status": "approved_source_exported_review_required",
+      "draw_offset_y_native": -1.0
     },
     "wind_appear": {
       "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_WILDCHARGE_WIND_APPEARANCE.png",
@@ -170,31 +171,44 @@
       "loop": false,
       "status": "approved_source_exported_review_required"
     },
-    "berserk_start": {
-      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_CHANNEL_START.png",
-      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Berserker\\Channel Start\\RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_CHANNEL_START.png",
-      "sha256": "ca4fee3b08a4da041f4fb3be0f4b0979250a11f4ca71a26a709d0cc274a2b15e",
+    "berserk_stomp": {
+      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_STOMP_V4.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Berserker\\Stomp\\RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_STOMP_V4.png",
+      "sha256": "b049701c7f57758ea14f7c301d45cb46e8bce9f5c30e91948f094c8e91cfa4fd",
       "cell": [
         64,
         64
       ],
-      "frames": 8,
-      "fps": 10,
+      "frames": 7,
+      "fps": 14,
       "loop": false,
-      "status": "approved_source_exported_review_required"
+      "status": "approved"
     },
-    "berserk_loop": {
-      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_CHANNEL_LOOP.png",
-      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Berserker\\Channel Loop\\RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_CHANNEL_LOOP.png",
-      "sha256": "5cb958e30236dc7fa8cdc8daefec2919b776728d0e77804eb783ff6547679bae",
+    "berserk_breathe": {
+      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_BREATHE_V4.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Berserker\\Breathe\\RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_BREATHE_V4.png",
+      "sha256": "36a107ab321e58faf56b0097c5411f59af83b9a4f79d671d83a7d09192f15bca",
       "cell": [
         64,
         64
       ],
       "frames": 8,
-      "fps": 10,
-      "loop": true,
-      "status": "approved_source_exported_review_required"
+      "fps": 8,
+      "loop": false,
+      "status": "approved"
+    },
+    "berserk_rise": {
+      "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_RISE_V4.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Skills\\Berserker\\Rise\\RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_RISE_V4.png",
+      "sha256": "4cc20a9a178fc8b531620d4de55169fb1da1f06ea3d13fcfdd83c2b6fe7d1e93",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 16,
+      "loop": false,
+      "status": "approved"
     },
     "berserk_pulse": {
       "path": "res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_COMPLETION_PULSE.png",

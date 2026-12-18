@@ -22,6 +22,7 @@ func run() -> void:
         check(scene.transition == "rogue_mace_raise", "Mace raise must respect the selected skill's cast duration")
         scene._step_skill(0.021)
         check(scene.transition == "rogue_mace_hold", "Mace hold should start at the selected skill's cast duration")
+        await check_mace_formation(scene, cast[0])
         scene._cancel_active()
     var hud = scene.get_node("SkillHUD")
     var start: Vector2 = hud.right_controls.position + hud.buttons.skill1.frame.get_rect().get_center()
@@ -61,11 +62,14 @@ func run() -> void:
     Input.action_release("qa_skill_2")
     await delay(0.8)
     check(ally.oath_left > 0.0 and scene.self_oath_remaining == 0.0, "Divine Oath must empower the selected ally")
+    check(scene.oath_cast_active and is_zero_approx(scene.skill_cooldowns[2]) and not scene._eligible(2), "Divine Oath stays active while the ally has its buff")
     ally.receive_test_damage(10.0)
     check(ally.health == 42.0 and is_equal_approx(ally.outgoing_test_damage(10.0), 11.0), "Empowered ally must receive QA damage reduction and increased damage")
     await delay(0.4)
+    ally.oath_left = 0.01
+    await delay(0.04)
+    check(not scene.oath_cast_active and scene.skill_cooldowns[2] > 11.9, "Divine Oath starts its cooldown when the ally's buff expires")
     scene.skill_cooldowns[2] = 0.0
-    ally.oath_left = 0.0
     Input.action_press("qa_skill_2")
     await delay(0.9)
     scene.target_selector_moved[2] = true
@@ -92,6 +96,7 @@ func run() -> void:
     scene.banner_remaining = 0.02
     await delay(0.1)
     check(scene.banner_remaining == 0.0, "Banner expires")
+    check(scene.skill_cooldowns[3] > 15.8, "Banner starts the full cooldown at expiration")
     var reset := InputEventKey.new()
     reset.pressed = true
     reset.physical_keycode = KEY_R
@@ -99,3 +104,32 @@ func run() -> void:
     check(scene.skill_cooldowns[1] == 0.0 and scene.living_allies[0].health == 50.0, "R must reset cooldowns and living allies")
     print("PALADIN_PHASE2_SKILLS failures: ", failures)
     quit(1 if failures else 0)
+
+func check_mace_formation(scene: Node2D, slot: int) -> void:
+    var formation: AnimatedSprite2D = scene.mace_fx
+    check(is_instance_valid(formation), "The held cast must create a mace formation")
+    if not is_instance_valid(formation):
+        return
+    var expected_action := &"purge_glow" if slot == 1 else &"oath_pulse"
+    check(formation.animation == expected_action and formation.scale.x <= 1.0,
+        "The held formation must use the selected skill and fit the mace head")
+    var expected_anchors: Array[Vector2] = [
+        Vector2(35, -85), Vector2(35, -85), Vector2(35, -84), Vector2(35, -84),
+        Vector2(36, -84), Vector2(36, -85), Vector2(35, -85), Vector2(35, -85),
+    ]
+    for direction in [1, -1]:
+        scene.target_selector_moved[slot] = true
+        scene.skill_aim[slot] = Vector2(40 * direction, 0)
+        scene.skill_world[slot] = scene.body.global_position + Vector2(100 * direction, -40)
+        await physics_frame
+        await physics_frame
+        check(scene.facing == direction and formation.flip_h == (direction < 0), "The held formation must mirror with the cast aim")
+        for frame in expected_anchors.size():
+            scene.current.frame = frame
+            var expected := expected_anchors[frame] * Vector2(direction, 1)
+            check(formation.position.is_equal_approx(expected), "The formation must track the mace head on frame %d" % frame)
+    scene.target_selector_moved[slot] = false
+    scene.skill_aim[slot] = Vector2.ZERO
+    scene.skill_world[slot] = Vector2.ZERO
+    scene.facing = 1
+    scene.current.flip_h = false

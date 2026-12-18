@@ -21,7 +21,7 @@ func run() -> void:
     main.map.find_child("Select", true, false).pressed.emit()
     await transition.finished
     var entry = main.solo_stage
-    if not check(entry.scene_file_path == "res://scenes/stages/ancient_forest/Stage1Entry.tscn", "Solo map did not open Stage1"): return
+    if not check(entry.scene_file_path == "res://scenes/stages/Stage1/Stage1Entry.tscn", "Solo map did not open Stage1"): return
     if not check(await preload("res://tests/fixtures/stage1_loading.gd").prepare(entry), "Stage did not finish loading"): return
     var encounter = entry.encounter
     for frame in range(600):

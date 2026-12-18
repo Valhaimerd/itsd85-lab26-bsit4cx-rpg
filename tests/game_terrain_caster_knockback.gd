@@ -31,9 +31,9 @@ func run() -> void:
                 actor._meteor_impact(enemy.global_position + Vector2(10, 0))
                 check_push(enemy, 12.0, -1.0, "Meteor")
             6:
-                actor._frost_projectile_hit("icicle", enemy.global_position, enemy, 0.0, Vector2.LEFT)
+                actor._frost_projectile_hit(0, "icicle", enemy.global_position, enemy, 0.0, Vector2.LEFT)
                 check_push(enemy, 2.0, -1.0, "Icicle")
-                actor._frost_projectile_hit("lance", enemy.global_position, enemy, 1.0, Vector2.RIGHT)
+                actor._frost_projectile_hit(2, "lance", enemy.global_position, enemy, 1.0, Vector2.RIGHT)
                 check_push(enemy, 2.0, 1.0, "Ice Lance")
                 actor._frost_nova(enemy.global_position + Vector2(10, 0))
                 check_push(enemy, 2.0, -1.0, "Frost Nova")

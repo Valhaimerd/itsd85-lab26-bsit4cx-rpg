@@ -17,10 +17,20 @@ func run() -> void:
     await create_timer(0.3).timeout
     var hud = qa.get_node("SkillHUD")
     var enemy = qa.get_node("TestEnemy")
-    var start: Vector2 = hud.buttons.skill0.frame.position + Vector2(39, 39)
+    var enemy_position: Vector2 = enemy.global_position
+    enemy.global_position = qa.body.global_position + Vector2(700.0, 0.0)
+    var target_point: Vector2 = enemy.global_position + Vector2(0.0, -40.0)
+    check(qa._select_target(1, target_point) == enemy, "Missiles reach beyond the Blast radius")
+    check(qa._select_target(0, target_point) != enemy, "Blast keeps its original selection radius")
+    enemy.global_position.x = qa.body.global_position.x + 716.0
+    target_point.x = enemy.global_position.x
+    check(qa._select_target(1, target_point) != enemy, "Missiles reject a target past 715 units")
+    enemy.global_position = enemy_position
+    var start: Vector2 = hud.buttons.skill0.frame.get_rect().get_center() + hud.right_controls.position
     var wheel: float = hud._wheel_radius(start)
     var dead := minf(12.0, wheel * 0.2)
-    var fraction: float = (enemy.global_position.x - qa.body.global_position.x) / qa.ARCANE_RANGE
+    var target_offset: float = enemy.global_position.x - qa.body.global_position.x
+    var fraction: float = target_offset / qa.target_range_for_skill(0)
     var point := start + Vector2.RIGHT * (dead + fraction * (wheel - dead))
     hud.begin_pointer(21, start)
     await create_timer(0.1).timeout
@@ -32,15 +42,18 @@ func run() -> void:
     await create_timer(0.1).timeout
     check(enemy.hits == before + 2, "Releasing prepared Blast hits its selected target")
     await create_timer(0.5).timeout
-    var missile_start: Vector2 = hud.buttons.skill1.frame.position + Vector2(39, 39)
+    var missile_start: Vector2 = hud.buttons.skill1.frame.get_rect().get_center() + hud.right_controls.position
     var missile_wheel: float = hud._wheel_radius(missile_start)
     var missile_dead := minf(12.0, missile_wheel * 0.2)
-    var missile_point := missile_start + Vector2.RIGHT * (missile_dead + fraction * (missile_wheel - missile_dead))
+    var missile_offset: float = enemy.global_position.x - qa.body.global_position.x
+    var missile_fraction: float = missile_offset / qa.target_range_for_skill(1)
+    var missile_point := missile_start + Vector2.RIGHT * (missile_dead + missile_fraction * (missile_wheel - missile_dead))
     hud.begin_pointer(22, missile_start)
     await create_timer(0.1).timeout
     hud.move_pointer(22, missile_point)
     await create_timer(1.0).timeout
     check(qa.transition == "rogue_arcane_hold" and qa.arcane_target == enemy and qa.arcane_missiles_launched == 0, "Missiles select their target without firing while held")
+    check(qa.range_preview.visible and is_equal_approx(qa.range_preview.radius, 715.0), "Missiles show their full selection radius")
     before = enemy.hits
     hud.end_pointer(22, missile_point)
     await create_timer(0.8).timeout

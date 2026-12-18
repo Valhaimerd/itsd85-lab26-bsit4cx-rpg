@@ -6,7 +6,7 @@
 
 **Architecture:** Create a separate Godot scene with hardcoded layout data and an independent inspection camera. Extract the actual environment behavior from Game Terrain QA into shared code, retaining its existing behavior in both scenes. Change geometry inputs for the new map only. Add existing forest artwork and lighting after geometry is in place.
 
-**References:** [Approved grid](C:/Users/Valhaimerd/Desktop/resources/arena-platformer-foundation/ANCIENT-FOREST-STAGE-1-GRID-CURRENT.md), [visual and decoration plan](C:/Users/Valhaimerd/Desktop/resources/arena-platformer-foundation/ANCIENT-FOREST-ARENA-VISUAL-PLAN.md), [terrain plan](C:/Users/Valhaimerd/Desktop/resources/arena-platformer-foundation/ANCIENT-FOREST-TERRAIN-TILE-PLAN.md).
+**References:** [Approved grid](<C:/Users/Valhaimerd/Desktop/resources/stages/Stage 1 - Ancient Forest/Layouts/ANCIENT-FOREST-STAGE-1-GRID-CURRENT.md>), [visual and decoration plan](<C:/Users/Valhaimerd/Desktop/resources/stages/Stage 1 - Ancient Forest/ANCIENT-FOREST-ARENA-VISUAL-PLAN.md>), [terrain plan](<C:/Users/Valhaimerd/Desktop/resources/stages/Stage 1 - Ancient Forest/Terrain/ANCIENT-FOREST-TERRAIN-TILE-PLAN.md>).
 
 ## Global constraints
 
@@ -25,7 +25,7 @@
 
 **Implementation status:** Grid, collision, boundaries and free camera are implemented. Headless geometry checks passed and all 1,024 encoded cells matched the approved grid document. The source camera is inherited from `CharacterIdleLineup.tscn` with no Camera2D property overrides; the new camera uses those same defaults. Interactive camera movement and a rendered full-map inspection remain unverified.
 
-**Files:** Create `scenes/Stage1QA.tscn`, `scripts/ancient_forest_map.gd`, and `tests/ancient_forest_map_geometry.gd`.
+**Files:** Create `Stage1QA.tscn`, `scripts/ancient_forest_map.gd`, and `tests/ancient_forest_map_geometry.gd`. The stage scene now lives at `scenes/stages/Stage1/Stage1QA.tscn`.
 
 - [ ] Encode the following exact 16 rows as hardcoded data. `#` is solid, `/` and `\` are solid 45-degree slopes, `=` is a one-way platform and `.` is empty. Index characters from zero. No inferred death pit or spawn.
 

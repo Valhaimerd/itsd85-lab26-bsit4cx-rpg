@@ -1,6 +1,6 @@
 extends SceneTree
 
-const ENTRY = preload("res://scenes/stages/ancient_forest/Stage1Entry.tscn")
+const ENTRY = preload("res://scenes/stages/Stage1/Stage1Entry.tscn")
 const LOAD = preload("res://tests/fixtures/stage1_loading.gd")
 
 func _initialize() -> void:
@@ -33,6 +33,7 @@ func run() -> void:
         root.add_child(entry)
         var selection = entry.selection
         if not check(selection.selection_state.choose(1, index), "Class choice failed"): return
+        var selected_face: AtlasTexture = selection.portraits[index].get_node("Portrait").texture
         selection.selection_state.advance(45.0)
         if not check(selection.ready_button.text == "Start" and not selection.timer_plate.visible and entry.loading_view == null, "Solo selection is still timed"): return
         selection.ready_button.pressed.emit()
@@ -54,6 +55,9 @@ func run() -> void:
             reveal[0] = transition.active and transition.blackout.color.a > 0.9 and first_frame_ready(entry.stage))
         if not check(await LOAD.wait_for_entry(entry), "Stage did not take over after readiness"): return
         if not check(reveal[0], "Stage should reveal the initialized character HUD and forest before gameplay processes"): return
+        var face := entry.stage.player.get_node("SkillHUD").party_status.party_rows[0].portrait.texture as AtlasTexture
+        if not check(face != null and face.atlas == selected_face.atlas and face.region == selected_face.region,
+                "Stage HUD must keep the selected portrait for class %d" % index): return
         if not check(entry.selection == null and entry.loading_view == null and entry.stage.visible and entry.encounter.boss_navigation_ready, "Stage entered without completing its navigation checks"): return
         if not check(entry.stage.player.current.name == entry.stage.player.NAMES[index] and entry.encounter.wave == 0 and entry.encounter.time_left > 9.8, "Wrong actor or premature wave countdown"): return
         entry.free()

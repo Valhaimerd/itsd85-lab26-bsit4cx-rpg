@@ -15,6 +15,8 @@ func _ready() -> void:
     perception_facing = qa.facing
     # Shared terrain provides solid sight and light occluders; the bridge does not.
     preload("res://scripts/terrain_environment_builder.gd").setup_perception(self, qa)
+    # Projectile effects register from the actor, where this observer is nested.
+    qa.set_meta("projectile_perception_observer", weakref($ProjectilePerception))
 
 func _physics_process(delta: float) -> void:
     camera_pan = arena.camera_pan

@@ -8,7 +8,7 @@ const DEFINITIONS := {
     "battle_banner": ["Battle Banner", "Grants 20% movement speed, 25% action speed, and 4 HP every 2 seconds while inside the banner.", "Paladin/Battle Banner.png"],
     "penance_absorption": ["Penance absorption", "Absorbs incoming damage.", "Priest/Penance.png"],
     "barrier": ["Barrier", "Protected within the barrier.", "Priest/Barrier.png"],
-    "healing_focus": ["Healing Focus", "Improves the Priest's healing and absorption for you.", "Priest/Healing Focus.png"],
+    "healing_focus": ["Healing Focus", "Your casts grant stacks that strengthen the healing and shields you give.", "Priest/Healing Focus.png"],
     "root": ["Root", "Cannot move horizontally.", "Root.png", "ROOT"],
     "stun": ["Stun", "Actions are interrupted and briefly disabled.", "Stun.png", "STUN"],
     "poison": ["Poison", "Takes damage over time from active poison stacks.", "Poison.png", "PSN"],
@@ -20,6 +20,8 @@ static func collect(actor: Node, party: Array) -> Dictionary:
     if actor.mode != "alive" or actor.test_health <= 0.0:
         return effects
     _add(effects, "divine_oath", actor.oath_remaining())
+    if actor.selected == 4:
+        _add(effects, "healing_focus", actor.healing_focus_left, actor.healing_focus_stacks)
     var recipient_key: int = actor.body.get_instance_id()
     var feet: Vector2 = actor.body.global_position
     for caster in party:
@@ -32,10 +34,8 @@ static func collect(actor: Node, party: Array) -> Dictionary:
         if caster.barrier_left > 0.0 and (feet + Vector2(0, -40)).distance_to(caster.barrier_center) <= caster.BARRIER_RADIUS:
             _add(effects, "barrier", caster.barrier_left)
         var state: Dictionary = caster.recipient_state.get(recipient_key, {})
-        if not state.is_empty():
-            if state.shield > 0.0:
-                _add(effects, "penance_absorption", state.shield_left, state.stacks)
-            _add(effects, "healing_focus", state.focus_left, state.focus)
+        if not state.is_empty() and state.shield > 0.0:
+            _add(effects, "penance_absorption", state.shield_left, state.stacks)
     var root := actor.get_node_or_null("MossRoot")
     var stun := actor.get_node_or_null("MonsterQAStun")
     var slow := actor.get_node_or_null("MonsterQASlow")

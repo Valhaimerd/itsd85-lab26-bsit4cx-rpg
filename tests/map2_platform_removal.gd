@@ -1,7 +1,7 @@
 extends SceneTree
 func _initialize() -> void: run.call_deferred()
 func run() -> void:
-    for scene in ["res://scenes/qa/monsters/MonsterAIArena.tscn", "res://scenes/qa/monsters/LeshenControlArena.tscn"]:
+    for scene in ["res://tests/fixtures/set1_mobs_mechanics.tscn", "res://scenes/qa/monsters/boss/set1/set1boss.tscn"]:
         var arena = load(scene).instantiate()
         root.add_child(arena)
         var platform_found := false

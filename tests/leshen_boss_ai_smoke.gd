@@ -1,7 +1,7 @@
 extends SceneTree
 func _initialize() -> void: run.call_deferred()
 func run() -> void:
-    var arena = load("res://scenes/qa/monsters/LeshenControlArena.tscn").instantiate()
+    var arena = load("res://scenes/qa/monsters/boss/set1/set1boss.tscn").instantiate()
     root.add_child(arena)
     current_scene = arena
     for i in range(5): await physics_frame
@@ -47,7 +47,7 @@ func run() -> void:
     await physics_frame
     if arena.leshen.is_on_floor() or arena.leshen.ai_axis < 0.0:
         push_error("Leshen reversed for attack positioning in midair"); quit(1); return
-    arena.leshen.health = 400
+    arena.leshen.health = arena.leshen.max_health * 0.5
     for i in range(4): await physics_frame
     if arena.boss_ai.phase != 2: push_error("Phase transition failed"); quit(1); return
     arena._set_ai(false)

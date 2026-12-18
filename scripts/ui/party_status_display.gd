@@ -13,6 +13,7 @@ const DETAIL_ICON_SIZE := 46.0
 const DETAIL_TIMER_WIDTH := 64.0
 const BAR_WIDTH := 123.0
 const BADGES := preload("res://scripts/ui/player_badge_style.gd")
+const PORTRAIT := preload("res://scripts/ui/character_portrait.gd")
 const NAME_X := 84.0
 const SEAT_BADGE_WIDTH := 27.0
 const SEAT_BADGE_GAP := 4.0
@@ -45,7 +46,7 @@ func _ready() -> void:
     status_group.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(status_group)
     for i in range(8):
-        var pos := Vector2((1 - i % 2) * SLOT_STEP, (i / 2) * SLOT_STEP)
+        var pos := Vector2((1 - i % 2) * SLOT_STEP, floori(float(i) / 2.0) * SLOT_STEP)
         var frame := _image(status_group, _atlas("Status Effect Slot Source.png", Rect2(325, 317, 612, 613)), pos, Vector2.ONE * SLOT_SIZE)
         var icon := _image(status_group, null, pos + Vector2.ONE * 5, Vector2.ONE * (SLOT_SIZE - 10))
         var label := _text(status_group, "", pos + Vector2(0, SLOT_SIZE - 24), Vector2(SLOT_SIZE, 22), 16)
@@ -81,9 +82,9 @@ func _ready() -> void:
     detail_time = _text(detail_panel, "", timer_pos, Vector2(DETAIL_TIMER_WIDTH, 24), 18)
     detail_time.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
-func _atlas(name: String, region: Rect2) -> AtlasTexture:
+func _atlas(filename: String, region: Rect2) -> AtlasTexture:
     var atlas := AtlasTexture.new()
-    atlas.atlas = load(HUD_PATH + name) as Texture2D
+    atlas.atlas = load(HUD_PATH + filename) as Texture2D
     atlas.region = region
     return atlas
 
@@ -131,8 +132,9 @@ func _make_party_row(index: int) -> void:
     background.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
     background.mouse_filter = Control.MOUSE_FILTER_IGNORE
     row.add_child(background)
-    var portrait := _image(row, null, Vector2(13, 11), Vector2(56, 56))
-    portrait.stretch_mode = TextureRect.STRETCH_SCALE
+    var portrait := PORTRAIT.new()
+    row.add_child(portrait)
+    portrait.fit_party_panel()
     var name_label := _text(row, "", Vector2(NAME_X, 12), Vector2(row_width - 95, 23), 13)
     name_label.clip_text = true
     name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -172,6 +174,7 @@ func _make_party_row(index: int) -> void:
 func set_party(index: int, data: Dictionary) -> void:
     var row: Dictionary = party_rows[index]
     row.row.visible = not data.is_empty()
+    row.portrait.texture = data.get("portrait")
     if data.is_empty():
         return
     row.name.text = data.get("name", "")
@@ -192,8 +195,6 @@ func set_party(index: int, data: Dictionary) -> void:
         row.name.add_theme_font_size_override("font_size", 12 if name_offset > 0.0 else 13)
         row.name.position.x = NAME_X + name_offset
         row.name.size.x = row.row.size.x - row.name.position.x - 11.0
-    if data.has("portrait"):
-        row.portrait.texture = data.portrait
     var state: String = data.get("state", "alive")
     var has_health := data.has("health") and data.has("max_health") and float(data.max_health) > 0.0
     row.track.visible = true
@@ -220,12 +221,12 @@ func set_effects(effects: Array) -> void:
     var held_found := false
     for i in range(8):
         var slot: Dictionary = status_slots[i]
-        var visible := i < shown
-        slot.frame.visible = visible
-        slot.icon.visible = visible
-        slot.label.visible = visible
+        var show_slot := i < shown
+        slot.frame.visible = show_slot
+        slot.icon.visible = show_slot
+        slot.label.visible = show_slot
         slot.symbol.hide()
-        if not visible:
+        if not show_slot:
             continue
         if effects.size() > 8 and i == 7:
             slot.icon.texture = null
@@ -236,14 +237,15 @@ func set_effects(effects: Array) -> void:
             slot.icon.texture = load(path) as Texture2D if not path.is_empty() else null
             slot.symbol.text = effect.get("symbol", "")
             slot.symbol.visible = slot.icon.texture == null and not slot.symbol.text.is_empty()
-            slot.label.text = ("%d " % int(effect.stacks) if int(effect.get("stacks", 0)) > 0 else "") + ("%ds" % ceili(float(effect.seconds)) if effect.has("seconds") else "")
+            var remaining_text := "%ds" % ceili(float(effect.seconds)) if effect.has("seconds") else ""
+            slot.label.text = ("%d " % int(effect.stacks) if int(effect.get("stacks", 0)) > 0 else "") + remaining_text
             if not held_effect.is_empty() and effect.get("id", effect.icon) == held_effect:
                 held_found = true
                 detail_panel.position = _detail_position(slot.frame.position.y)
                 detail_icon.texture = slot.icon.texture
                 detail_title.text = effect.get("name", "Status")
                 detail_body.text = effect.get("description", "")
-                detail_time.text = "%.1fs" % float(effect.seconds) if effect.has("seconds") else ""
+                detail_time.text = remaining_text
                 detail_panel.visible = true
     if not held_effect.is_empty() and not held_found:
         end_status_hold(held_pointer)
@@ -292,9 +294,9 @@ func _layout_status_slots() -> void:
         status_columns = columns
         for i in status_slots.size():
             var slot: Dictionary = status_slots[i]
-            var position := Vector2((columns - 1 - i % columns) * SLOT_STEP, (i / columns) * SLOT_STEP)
-            slot.frame.position = position
-            slot.icon.position = position + Vector2.ONE * 5
-            slot.label.position = position + Vector2(0, SLOT_SIZE - 24)
-            slot.symbol.position = position + Vector2(0, 6)
+            var slot_position := Vector2((columns - 1 - i % columns) * SLOT_STEP, floori(float(i) / columns) * SLOT_STEP)
+            slot.frame.position = slot_position
+            slot.icon.position = slot_position + Vector2.ONE * 5
+            slot.label.position = slot_position + Vector2(0, SLOT_SIZE - 24)
+            slot.symbol.position = slot_position + Vector2(0, 6)
     status_group.position = Vector2(safe_bounds.end.x - 4.0 - SLOT_SIZE - (columns - 1) * SLOT_STEP, safe_bounds.position.y + 10.0)

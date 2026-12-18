@@ -186,6 +186,9 @@ func run() -> void:
         class_hud.end_pointer(20, point)
         if character_name == "Archer":
             var control_icon: TextureRect = class_hud.slots[0].icon
+            var ammo_label: Label = class_hud.ammo_label
+            assert(ammo_label.get_theme_font_size("font_size") == 16)
+            assert(class_hud.slots[0].frame.get_rect().encloses(ammo_label.get_rect()))
             for presentation in [["", "Kick"], ["bow_hold", "Bow Arrow"], ["", "Kick"]]:
                 class_scene.transition = presentation[0]
                 class_hud.refresh_presentation()

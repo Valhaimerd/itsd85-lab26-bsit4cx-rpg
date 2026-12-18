@@ -48,6 +48,15 @@ func run() -> void:
     qa._update_beam_visual()
     check(qa.beam_impacts.is_empty(), "Impacts must follow the current direction")
     check(not is_instance_valid(qa.beam_wall_impact), "Free-space endpoint must not get a wall impact")
+    var beam_start := qa.beam_line.get_point_position(0) as Vector2
+    var beam_end := qa.beam_line.get_point_position(1) as Vector2
+    check(is_equal_approx(beam_start.distance_to(beam_end), 760.0), "The free-space beam reaches 760 units")
+    qa.active_slot = 2
+    qa.transition = "rogue_arcane_prepare"
+    qa._update_camera_and_pointer(0.0)
+    check(qa.powder_guide.visible and qa.powder_guide.impact_position.is_equal_approx(qa.to_global(beam_end)), "Beam guide ends at the same point as the beam")
+    qa.transition = ""
+    qa.active_slot = -1
     var platform := StaticBody2D.new()
     platform.collision_layer = 1
     var platform_shape := CollisionShape2D.new()

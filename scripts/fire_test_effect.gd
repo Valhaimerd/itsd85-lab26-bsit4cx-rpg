@@ -20,8 +20,8 @@ var particle_tick := 0.0
 var visual: AnimatedSprite2D
 var ignored_platforms: Array[RID] = []
 
-func launch(owner: Node, effect_kind: String, origin: Vector2, destination: Vector2 = Vector2.ZERO) -> void:
-    qa = owner
+func launch(source_actor: Node, effect_kind: String, origin: Vector2, destination: Vector2 = Vector2.ZERO) -> void:
+    qa = source_actor
     kind = effect_kind
     global_position = origin
     target = destination
@@ -105,7 +105,7 @@ func _physics_process(delta: float) -> void:
             var hurtbox := preload("res://scripts/combat_hurtbox.gd")
             if enemy.alive and hurtbox.overlaps(enemy, zone, bounds):
                 if damage_due:
-                    qa._fire_hit(enemy, 4.0, true)
+                    qa._fire_skill_hit(enemy, 4.0)
                 if not enemy.is_in_group("firewall_physics_blocked") and hurtbox.overlaps(enemy, barrier_rect, bounds) and preload("res://scripts/class_hit_knockback.gd").can_displace(enemy):
                     var side := signf(difference.x)
                     enemy.global_position.x = global_position.x + (1.0 if side == 0.0 else side) * (WALL_WIDTH * 0.5 + bounds.size.x * 0.5 + 1.0)

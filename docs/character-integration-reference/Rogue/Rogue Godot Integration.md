@@ -66,7 +66,7 @@ Embedded-contact candidate: [RENDERED_ROGUE_DUALDAGGERS_BASICDAGGER_EMBEDDED_FAD
 
 **Separate Swipe effect:** [native PNG](<Skills/Swipe/Effect/RENDERED_ROGUE_DUALDAGGERS_SWIPE_EFFECT_V1.png>), [GIF](<Skills/Swipe/Effect/ANIMATE_ROGUE_DUALDAGGERS_SWIPE_EFFECT_V1.gif>), [effect registry](<Skills/Swipe/rogue_dual_daggers_swipe_effect_animations.json>). Eight 64 x 64 frames, one-shot preview at 100 ms per frame; **review required**. A same-index, unshifted overlay crosses the face, so attachment and timing are not validated. Keep the visual separate from damage and invulnerability.
 
-The dedicated Swipe body source is approved. Its [native sheet](<Skills/Swipe/RENDERED_ROGUE_DUALDAGGERS_SWIPE.png>) and [GIF preview](<Skills/Swipe/ANIMATE_ROGUE_DUALDAGGERS_SWIPE.gif>) contain eight 64 x 64 frames; the preview plays once at 100 ms per frame. Both remain **review required** for hand/dagger continuity, transitions, color, real-time playback and Godot behavior. See `swipe` in the [animation registry](<rogue_dual_daggers_animations.json>) and the [Swipe plan](<Skills/Swipe/Swipe Skill.md>). The shared dash remains a separate action; do not conflate their gameplay.
+The [Rogue runtime manifest](../../rogue-phase2-manifest.json) selects the approved IDLE_MATCH_V1 Swipe body export. The companion [animation registry](<rogue_dual_daggers_animations.json>) records its eight 64 × 64 frames, timing, and review details. The [Swipe plan](<Skills/Swipe/Swipe Skill.md>) describes its gameplay.
 
 ### Shock Powder
 
@@ -78,7 +78,7 @@ Artwork registry: [rogue_dual_daggers_shockpowder_animations.json](<Skills/Shock
 
 | Component | Native sheet | Frame grid | Decoded GIF preview | Recorded status |
 | --- | --- | --- | --- | --- |
-| `throw` | [RENDERED_ROGUE_DUALDAGGERS_SHOCKPOWDER_THROW.png](<Skills/Shock Powder/Throw/RENDERED_ROGUE_DUALDAGGERS_SHOCKPOWDER_THROW.png>) | 8 x 64x64 | 100 ms/frame, once | approved source exported review required |
+| `throw` | [Rogue runtime manifest](../../rogue-phase2-manifest.json) | 8 x 64x64 | 100 ms/frame, once | approved IDLE_MATCH_V1 export |
 | `sack_flight` | [RENDERED_ROGUE_DUALDAGGERS_SHOCKPOWDER_SACK_FLIGHT.png](<Skills/Shock Powder/Sack Flight/RENDERED_ROGUE_DUALDAGGERS_SHOCKPOWDER_SACK_FLIGHT.png>) | 8 x 64x64 | 130, 120, 130, 120, 130, 120, 130, 120 ms, loop | approved source exported review required |
 | `powder_burst` | [RENDERED_ROGUE_DUALDAGGERS_SHOCKPOWDER_POWDER_BURST.png](<Skills/Shock Powder/Powder Burst/RENDERED_ROGUE_DUALDAGGERS_SHOCKPOWDER_POWDER_BURST.png>) | 8 x 64x64 | 100 ms/frame, once | approved source exported review required |
 
@@ -108,8 +108,8 @@ Artwork registry: [rogue_dual_daggers_mutilate_animations.json](<Skills/Mutilate
 
 | Component | Native sheet | Frame grid | Decoded GIF preview | Recorded status |
 | --- | --- | --- | --- | --- |
-| `dash` | [RENDERED_ROGUE_DUALDAGGERS_MUTILATE_DASH.png](<Skills/Mutilate/Dash/RENDERED_ROGUE_DUALDAGGERS_MUTILATE_DASH.png>) | 8 x 64x64 | 100 ms/frame, once | approved source exported review required |
-| `strike` | [RENDERED_ROGUE_DUALDAGGERS_MUTILATE_STRIKE.png](<Skills/Mutilate/Strike/RENDERED_ROGUE_DUALDAGGERS_MUTILATE_STRIKE.png>) | 8 x 64x64 | 100 ms/frame, once | approved source exported review required |
+| `dash` | [Rogue runtime manifest](../../rogue-phase2-manifest.json) | 8 x 64x64 | 100 ms/frame, once | approved IDLE_MATCH_V1 export |
+| `strike` | [Rogue runtime manifest](../../rogue-phase2-manifest.json) | 8 x 64x64 | 100 ms/frame, once | approved IDLE_MATCH_V1 export |
 | `dash_streaks` | [RENDERED_ROGUE_DUALDAGGERS_MUTILATE_DASH_STREAKS.png](<Skills/Mutilate/Dash Streaks/RENDERED_ROGUE_DUALDAGGERS_MUTILATE_DASH_STREAKS.png>) | 8 x 64x64 | 100 ms/frame, once | approved source exported review required |
 | `silver_x` | [RENDERED_ROGUE_DUALDAGGERS_MUTILATE_SILVER_X.png](<Skills/Mutilate/Silver X/RENDERED_ROGUE_DUALDAGGERS_MUTILATE_SILVER_X.png>) | 8 x 64x64 | 100 ms/frame, once | approved source exported review required |
 | `heal_particle` | [RENDERED_ROGUE_DUALDAGGERS_MUTILATE_HEAL_PARTICLE.png](<Skills/Mutilate/Heal Particle/RENDERED_ROGUE_DUALDAGGERS_MUTILATE_HEAL_PARTICLE.png>) | 8 x 64x64 | 100 ms/frame, once | approved source exported review required |

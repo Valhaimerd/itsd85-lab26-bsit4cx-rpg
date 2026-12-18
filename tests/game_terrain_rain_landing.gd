@@ -13,7 +13,7 @@ func run() -> void:
     var shape = platform.get_node("CollisionShape2D")
     var center: Vector2 = shape.global_position + Vector2(0, -shape.shape.size.y * 0.5)
     for offset in [-40.0, 40.0]:
-        var landing: Dictionary = actor._rain_landing(center, platform, offset)
+        var landing: Dictionary = actor._rain_landing(center, offset)
         assert(landing.collider == platform and absf(landing.position.x - center.x - offset) < 2.0)
     print("GAME_TERRAIN_RAIN_SURFACE_OK")
     qa.free()

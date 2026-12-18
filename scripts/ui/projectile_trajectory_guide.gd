@@ -15,6 +15,15 @@ func _ready() -> void:
     modulate.a = 0.7
     visible = false
 
+func show_segment(origin: Vector2, endpoint: Vector2, has_impact: bool) -> void:
+    global_position = origin
+    points = PackedVector2Array([Vector2.ZERO, endpoint - origin])
+    impact_found = has_impact
+    impact_position = endpoint
+    path_length = origin.distance_to(endpoint)
+    show()
+    queue_redraw()
+
 func update_trajectory(space: PhysicsDirectSpaceState2D, origin: Vector2, velocity: Vector2, gravity: float, lifetime: float, step: float, exclude: Array[RID] = [], collision_mask: int = 1 | 4, enemy_limit: int = 1, collision_trace: Callable = Callable(), distance_limit := INF) -> void:
     global_position = origin
     points = PackedVector2Array([Vector2.ZERO])

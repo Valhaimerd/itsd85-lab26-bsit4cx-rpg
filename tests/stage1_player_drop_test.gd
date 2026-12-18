@@ -15,7 +15,7 @@ func run() -> void:
     quit()
 
 func _check_drop(index: int, whirlwind: bool) -> bool:
-    var stage = load("res://scenes/stages/ancient_forest/Stage1QA.tscn").instantiate()
+    var stage = load("res://scenes/stages/Stage1/Stage1QA.tscn").instantiate()
     root.add_child(stage)
     await process_frame
     assert(stage.activate_character(index))

@@ -3,9 +3,7 @@ extends "res://scripts/characters/priest/priest_skill_qa.gd"
 # Local QA values, not final balance.
 const ARCANE_PREP := 0.8
 const ARCANE_RECOVERY := 0.45
-const ARCANE_RANGE := 650.0
-const LONG_RANGE := 7.0 * TERRAIN_TILE_SIZE
-const BEAM_RANGE := LONG_RANGE
+const BEAM_RANGE := BASE_STATS.ARCANE_BEAM_RANGE
 const BEAM_WIDTH := 14.0 * 1.3
 const BEAM_DURATION := 5.0
 const MISSILE_COUNT := 12
@@ -103,7 +101,10 @@ func _attack_requested() -> bool:
     return _control_pressed("qa_attack") and not _control_pressed("qa_crouch") and not aiming_slots[0] and not aiming_slots[1] and not aiming_slots[2] and pending_skill.is_empty()
 
 func target_range_for_skill(slot: int) -> float:
-    return LONG_RANGE if slot in [1, 2] else ARCANE_RANGE
+    match slot:
+        1: return BASE_STATS.ARCANE_MISSILES_RANGE
+        2: return BEAM_RANGE
+    return BASE_STATS.ARCANE_BLAST_RANGE
 
 func _staff_tip_offset() -> Vector2:
     # The approved channel sheet's runestone is around (50, 30); its first pose is at (51, 29).
@@ -234,14 +235,14 @@ func _clear_arcane_fx() -> void:
 func _release_arcane(slot: int) -> void:
     if transition not in ["rogue_arcane_prepare", "rogue_arcane_hold", "rogue_arcane_channel"]:
         return
-    var ready := transition != "rogue_arcane_prepare"
-    if ready and slot in [0, 1] and not _arcane_target_valid(arcane_target):
+    var cast_ready := transition != "rogue_arcane_prepare"
+    if cast_ready and slot in [0, 1] and not _arcane_target_valid(arcane_target):
         skill_progress_finished.emit(1.0, false)
         skill_note = "No valid target"
         _cancel_arcane()
         return
-    skill_progress_finished.emit(minf(skill_time / skill_duration, 1.0) if not ready else 1.0, ready)
-    if not ready:
+    skill_progress_finished.emit(minf(skill_time / skill_duration, 1.0) if not cast_ready else 1.0, cast_ready)
+    if not cast_ready:
         _cancel_arcane()
         return
     if slot != 2:
@@ -364,8 +365,7 @@ func _missile_impact_sound(at: Vector2) -> void:
     if active < 2:
         _class_cue("missile", at)
 
-func _beam_endpoint(origin: Vector2, direction: Vector2) -> Vector2:
-    var trace := _beam_trace(origin, direction)
+func _beam_endpoint(origin: Vector2, direction: Vector2, trace: Dictionary) -> Vector2:
     return trace.position if not trace.is_empty() else origin + direction.normalized() * BEAM_RANGE
 
 func _beam_trace(origin: Vector2, direction: Vector2) -> Dictionary:
@@ -382,7 +382,7 @@ func _update_beam_visual() -> void:
     var origin: Vector2 = body.global_position + _staff_tip_offset()
     var direction := _beam_direction()
     var trace := _beam_trace(origin, direction)
-    var endpoint: Vector2 = trace.position if not trace.is_empty() else origin + direction.normalized() * BEAM_RANGE
+    var endpoint := _beam_endpoint(origin, direction, trace)
     if not is_instance_valid(beam_start):
         beam_start = _make_effect("beam_beam_start")
         beam_start.scale *= 1.3
@@ -440,7 +440,7 @@ func _update_beam_impacts(origin: Vector2, endpoint: Vector2, trace: Dictionary)
 func _beam_tick() -> void:
     var origin: Vector2 = body.global_position + _staff_tip_offset()
     var direction := _beam_direction().normalized()
-    var endpoint := _beam_endpoint(origin, direction)
+    var endpoint := _beam_endpoint(origin, direction, _beam_trace(origin, direction))
     for enemy in _beam_enemies(origin, endpoint):
         _arcane_hit(enemy, 2.0, direction.x)
 
@@ -469,7 +469,7 @@ func _beam_enemies(origin: Vector2, endpoint: Vector2) -> Array:
 func _arcane_hit(enemy: Node2D, damage: float, push_direction: float = 0.0) -> void:
     if not is_instance_valid(enemy) or not enemy.alive or not _combat_hit(enemy, damage):
         return
-    preload("res://scripts/class_hit_knockback.gd").skill_push(enemy, push_direction if absf(push_direction) > 0.001 else facing, 1.0)
+    preload("res://scripts/class_hit_knockback.gd").skill_push(enemy, push_direction if absf(push_direction) > 0.001 else float(facing), 1.0)
     if fissile_cooldown > 0.0:
         return
     fissile_cooldown = FISSILE_COOLDOWN
@@ -560,6 +560,10 @@ func cancel_skill_gesture(slot: int) -> void:
         if arcane_queued == slot:
             arcane_queued = -1
             arcane_queued_order = -1
+        if slot == 3:
+            blink_aiming = false
+            skill_aim[slot] = Vector2.ZERO
+            skill_world[slot] = Vector2.ZERO
         aiming_slots[slot] = false
         suppressed_slots[slot] = true
     else:
@@ -590,6 +594,7 @@ func _update_camera_and_pointer(delta: float) -> void:
     aim_pointer.visible = false
     var selected_target: CanvasItem
     if active_slot in [0, 1] and transition in ["rogue_arcane_prepare", "rogue_arcane_hold"]:
+        _style_skill_guides(active_slot, [range_preview, target_cursor])
         var point := _arcane_input_point(active_slot)
         range_preview.show_area(body.global_position + Vector2(0, -40), target_range_for_skill(active_slot))
         selected_target = _select_target(active_slot, point) if lan_replica and target_selector_moved[active_slot] else arcane_target
@@ -598,12 +603,13 @@ func _update_camera_and_pointer(delta: float) -> void:
         desired.x = clampf(desired.x + lead.x * 0.7, _camera_min_x(), _camera_max_x())
         desired.y = clampf(desired.y + lead.y * 0.7, (848.0 if stage_character_index >= 0 else 0.0), (1448.0 if stage_character_index >= 0 else 600.0))
     elif active_slot == 2 and transition in ["rogue_arcane_prepare", "rogue_arcane_channel"]:
+        _style_skill_guides(2, [powder_guide])
         var origin: Vector2 = body.global_position + _staff_tip_offset()
         var direction := _beam_direction()
-        powder_guide.visible = true
-        var excluded: Array[RID] = preload("res://scripts/area_projectile_terrain.gd").one_way_exclusions(self)
-        powder_guide.update_trajectory(get_world_2d().direct_space_state, origin, direction * BEAM_RANGE, 0.0, 1.0, 1.0 / Engine.physics_ticks_per_second, excluded, 1)
+        var trace := _beam_trace(origin, direction)
+        powder_guide.show_segment(origin, _beam_endpoint(origin, direction, trace), not trace.is_empty())
     elif blink_aiming:
+        _style_skill_guides(3, [target_cursor, area_preview])
         var direction := _input_direction(3)
         if direction == Vector2.ZERO:
             direction = Vector2(facing, 0)
@@ -611,7 +617,7 @@ func _update_camera_and_pointer(delta: float) -> void:
         var effect_center := destination + Vector2(0, -40)
         target_cursor.show_at(effect_center, destination.distance_to(body.global_position) < 8.0)
         area_preview.show_area(effect_center, BLINK_RADIUS)
-    _update_target_highlight(selected_target)
+    _update_target_highlight(selected_target, active_slot)
     $Camera2D.global_position = $Camera2D.global_position.lerp(desired + (get_meta("stage_camera_pan", Vector2.ZERO) if stage_character_index >= 0 else Vector2.ZERO), 1.0 - exp(-6.0 * delta))
     queue_redraw()
 
@@ -624,8 +630,8 @@ func _draw() -> void:
             direction = Vector2(facing, 0)
         var origin: Vector2 = body.global_position + Vector2(0, -40)
         var destination := _blink_destination(direction) + Vector2(0, -40)
-        draw_line(to_local(origin), to_local(destination), Color("e9b86d"), 2.0, true)
-        draw_arc(to_local(origin), BLINK_RADIUS, 0, TAU, 64, Color(0.95, 0.76, 0.43, 0.75), 2.0, true)
+        draw_line(to_local(origin), to_local(destination), _skill_indicator_color(3, Color("e9b86d")), 2.0, true)
+        draw_arc(to_local(origin), BLINK_RADIUS, 0, TAU, 64, _skill_indicator_color(3, Color(0.95, 0.76, 0.43, 0.75)), 2.0, true)
 
 func get_qa_status() -> String:
     return "ARCANE MAGE AUDIO QA | WASD move • J attack • Shift dash • Z/X/C/V skills • Q cancel • E revive ally\nH damage • R reset • T down • Y revive • U ghost • I patrol\n%s | HP %.0f | Fissile %.1fs" % [skill_note, test_health, fissile_cooldown]

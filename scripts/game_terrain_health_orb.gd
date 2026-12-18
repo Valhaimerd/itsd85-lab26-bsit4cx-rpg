@@ -56,13 +56,14 @@ func _ready() -> void:
 	light.color = Color(1.0, 0.24, 0.18)
 	light.energy = 0.4
 	light.texture_scale = 0.6
+	light.range_item_cull_mask = preload("res://scripts/world_light_layers.gd").ALL
 	add_child(light)
 	velocity = Vector2(0, -270.0)
 
 func _physics_process(delta: float) -> void:
-	var owner = arena.get_ref() if arena else null
-	if not is_instance_valid(owner): queue_free(); return
-	if owner.has_meta("stage_cinematic_subject") or owner.has_meta("stage_encounter_ended"):
+	var terrain = arena.get_ref() if arena else null
+	if not is_instance_valid(terrain): queue_free(); return
+	if terrain.has_meta("stage_cinematic_subject") or terrain.has_meta("stage_encounter_ended"):
 		return
 	age += delta
 	if age >= LIFETIME:
@@ -72,9 +73,9 @@ func _physics_process(delta: float) -> void:
 	self_modulate.a = visibility
 	get_node("OrbLight").energy = 0.4 * visibility
 	pickup_delay = maxf(0.0, pickup_delay - delta)
-	var player = recipient.get_ref() if recipient else owner.active
-	if owner.get("lan_managed"):
-		var match_node: Node = owner.get_node_or_null("LanMatch")
+	var player = recipient.get_ref() if recipient else terrain.active
+	if terrain.get("lan_managed"):
+		var match_node: Node = terrain.get_node_or_null("LanMatch")
 		if is_instance_valid(match_node):
 			player = match_node.nearest_injured(global_position)
 	if pickup_delay <= 0.0 and is_instance_valid(player) and player.mode == "alive" and player.test_health < player.max_health:

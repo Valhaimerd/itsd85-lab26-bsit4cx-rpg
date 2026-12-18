@@ -2,6 +2,7 @@ extends Node2D
 
 var qa: Node
 var kind := ""
+var skill_slot := -1
 var velocity := Vector2.ZERO
 var remaining := 2.0
 var charge := 0.0
@@ -11,9 +12,10 @@ var storm: Dictionary = {}
 var shard_variant := 1
 var ignored_platforms: Array[RID] = []
 
-func launch(owner_qa: Node, type: String, origin: Vector2, direction: Vector2, power: float) -> void:
+func launch(owner_qa: Node, type: String, slot: int, origin: Vector2, direction: Vector2, power: float) -> void:
     qa = owner_qa
     kind = type
+    skill_slot = slot
     charge = power
     global_position = origin
     velocity = direction.normalized() * (qa.ICICLE_SPEED if type == "icicle" else lerpf(qa.LANCE_MIN_SPEED, qa.LANCE_MAX_SPEED, power))
@@ -70,8 +72,8 @@ func _physics_process(delta: float) -> void:
                     if storm.get("active", false):
                         qa._blizzard_shard_hit(enemy, velocity)
                         qa._shard_sound(hit.position)
-                        var impact: AnimatedSprite2D = qa._play_effect_at("blizzard_impact_" + str(shard_variant), hit.position)
-                        impact.set_meta("terrain_light_offset", hit.normal * 8.0)
+                        var enemy_impact: AnimatedSprite2D = qa._play_effect_at("blizzard_impact_" + str(shard_variant), hit.position)
+                        enemy_impact.set_meta("terrain_light_offset", hit.normal * 8.0)
                     hit_ids[collider.get_instance_id()] = true
                 excluded.append(collider.get_rid())
                 start = hit.position + velocity.normalized() * 0.1
@@ -90,7 +92,7 @@ func _physics_process(delta: float) -> void:
             return
         var is_enemy: bool = enemy != null and enemy.alive
         var terminal: bool = kind != "lance" or not is_enemy or hit_ids.size() >= 2
-        qa._frost_projectile_hit(kind, hit.position, enemy if is_enemy else collider, charge, velocity, terminal)
+        qa._frost_projectile_hit(skill_slot, kind, hit.position, enemy if is_enemy else collider, charge, velocity, terminal)
         if kind != "lance" or not is_enemy:
             queue_free()
             return

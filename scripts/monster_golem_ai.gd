@@ -99,7 +99,7 @@ func _advance_attack(delta: float) -> void:
             var rel: Vector2 = actor.collision.global_position - center
             var nearest := Vector2(clampf(0.0, rel.x - half.x, rel.x + half.x), clampf(0.0, rel.y - half.y, rel.y + half.y))
             if nearest.length_squared() > IMPACT_RADIUS * IMPACT_RADIUS or not _sweep_clear(actor.collision.global_position): continue
-            preload("res://scripts/stage_damage.gd").apply(actor, 22.0, true)
+            if not preload("res://scripts/stage_damage.gd").try_hit(actor, 22.0, true): continue
             var status = actor.get_node_or_null("MonsterQAStun")
             if status and actor.mode == "alive": status.apply_stun(signf(actor.body.global_position.x - center.x) if absf(actor.body.global_position.x - center.x) > 0.01 else facing)
     if elapsed >= 1.4:

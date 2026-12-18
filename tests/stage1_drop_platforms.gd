@@ -4,7 +4,7 @@ func _initialize() -> void:
     call_deferred("run")
 
 func run() -> void:
-    var stage = load("res://scenes/stages/ancient_forest/Stage1QA.tscn").instantiate()
+    var stage = load("res://scenes/stages/Stage1/Stage1QA.tscn").instantiate()
     root.add_child(stage)
     var controller = load("res://scripts/characters/shared/character_action_qa.gd").new()
     await process_frame

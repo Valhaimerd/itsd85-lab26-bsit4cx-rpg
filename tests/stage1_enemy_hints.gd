@@ -10,7 +10,7 @@ func check(ok: bool, message: String) -> bool:
     return ok
 
 func run() -> void:
-    var entry = load("res://scenes/stages/ancient_forest/Stage1Entry.tscn").instantiate()
+    var entry = load("res://scenes/stages/Stage1/Stage1Entry.tscn").instantiate()
     root.add_child(entry)
     await process_frame
     if not check(await preload("res://tests/fixtures/stage1_loading.gd").prepare(entry), "Stage did not finish loading"): return

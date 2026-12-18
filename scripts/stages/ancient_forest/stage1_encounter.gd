@@ -11,10 +11,8 @@ const Routes = preload("res://scripts/stages/ancient_forest/stage1_monster_route
 const CINEMATIC = preload("res://scripts/stages/ancient_forest/stage1_cinematic.gd")
 const SCENARIOS := preload("res://scripts/stages/ancient_forest/stage1_scenarios.gd")
 const SUMMIT := Vector2i(41, 8)
-const TARGETING := preload("res://scripts/monster_targeting.gd")
-const ACTIVE_WAVE_SECONDS := 30.0
-const PURSUIT_REFRESH_SECONDS := 10.0
-const REGULAR_WAVE_SECONDS := 240.0
+const PURSUIT := preload("res://scripts/monster_pursuit.gd")
+const REGULAR_WAVE_SECONDS := 150.0
 const BOSS_WAVE_SECONDS := 960.0
 const WAVE_CLEAR_HEAL_FRACTION := 0.10
 const WAVE_EXPIRED := "Time expired."
@@ -41,12 +39,14 @@ var death_shot_done := false
 var wave := 0
 var time_left := 10.0
 var wave_time_left := 0.0
-var active_wave_time_left := ACTIVE_WAVE_SECONDS
-var pursuit_active := false
-var pursuit_refresh_left := 0.0
-var pursuit_samples: Dictionary = {}
-# Monster controllers share this array. Update it in place as the wave advances.
-var pursuit_points: Array[Vector2] = []
+var pursuit := PURSUIT.new()
+var active_wave_time_left: float:
+	get: return pursuit.seconds_left
+	set(value): pursuit.seconds_left = value
+var pursuit_active: bool:
+	get: return pursuit.active
+var pursuit_points: Array[Vector2]:
+	get: return pursuit.points
 var spawn_wait := 0.0
 var previous_point := -1
 var pending: Array = []
@@ -204,43 +204,9 @@ func _physics_process(delta: float) -> void:
 		_update_panel()
 
 func _advance_pursuit(delta: float, party: Array) -> void:
-	if not pursuit_active:
-		var time_after_tick := active_wave_time_left - delta
-		active_wave_time_left = maxf(0.0, time_after_tick)
-		if active_wave_time_left > 0.0:
-			return
-		pursuit_active = true
-		pursuit_refresh_left = PURSUIT_REFRESH_SECONDS - fposmod(-time_after_tick, PURSUIT_REFRESH_SECONDS)
-		_sample_pursuit(party)
+	if pursuit.advance(delta, party):
 		cinematic.play_wave_pursuit(wave)
 		wave_cue.emit(wave, WaveCue.PURSUIT)
-		return
-
-	pursuit_refresh_left -= delta
-	if pursuit_refresh_left <= 0.0:
-		pursuit_refresh_left = PURSUIT_REFRESH_SECONDS - fposmod(-pursuit_refresh_left, PURSUIT_REFRESH_SECONDS)
-		_sample_pursuit(party)
-	else:
-		for id: int in pursuit_samples.keys():
-			if not TARGETING.can_detect_actor(instance_from_id(id)):
-				pursuit_samples.erase(id)
-		if pursuit_points.size() != pursuit_samples.size():
-			pursuit_points.assign(pursuit_samples.values())
-
-func _sample_pursuit(party: Array) -> void:
-	var eligible := party.filter(TARGETING.can_detect_actor)
-	eligible.sort_custom(func(a: Node, b: Node) -> bool: return TARGETING.target_order(a) < TARGETING.target_order(b))
-	pursuit_samples.clear()
-	for actor: Node in eligible:
-		pursuit_samples[actor.get_instance_id()] = actor.body.global_position
-	pursuit_points.assign(pursuit_samples.values())
-
-func _reset_pursuit() -> void:
-	active_wave_time_left = ACTIVE_WAVE_SECONDS
-	pursuit_active = false
-	pursuit_refresh_left = 0.0
-	pursuit_samples.clear()
-	pursuit_points.clear()
 
 func pursuit_seconds() -> int:
 	return ceili(active_wave_time_left) if state == State.ACTIVE else -1
@@ -251,8 +217,7 @@ func wave_seconds() -> int:
 func refresh_party_targets(departing: Node = null) -> void:
 	if not is_instance_valid(lan_match):
 		return
-	if is_instance_valid(departing) and pursuit_samples.erase(departing.get_instance_id()):
-		pursuit_points.assign(pursuit_samples.values())
+	pursuit.forget(departing)
 	if is_instance_valid(boss):
 		_refresh_party_target(boss, departing)
 	for index in range(managers.size() - 1, -1, -1):
@@ -273,7 +238,7 @@ func _refresh_party_target(manager: Node2D, departing: Node) -> void:
 
 
 func _begin_wave() -> void:
-	_reset_pursuit()
+	pursuit.reset()
 	wave += 1
 	wave_time_left = BOSS_WAVE_SECONDS if wave == waves.size() else REGULAR_WAVE_SECONDS
 	if is_instance_valid(lan_match):
@@ -293,7 +258,7 @@ func _begin_wave() -> void:
 func _clear_wave(party: Array) -> void:
 	for member in party:
 		member.test_health = minf(member.max_health, member.test_health + member.max_health * WAVE_CLEAR_HEAL_FRACTION)
-	_reset_pursuit()
+	pursuit.reset()
 	cinematic.play_wave_cleared(wave)
 	wave_cue.emit(wave, WaveCue.CLEARED)
 	if wave == waves.size():
@@ -469,7 +434,7 @@ func _complete(cleared: bool, error := "") -> void:
 	# A deferred monster exit can arrive after the stage leaves the tree.
 	if state == State.FINISHED or not is_inside_tree(): return
 	state = State.FINISHED
-	_reset_pursuit()
+	pursuit.reset()
 	stage.set_meta("stage_encounter_ended", true)
 	pending.clear()
 	cinematic.stop(cleared)

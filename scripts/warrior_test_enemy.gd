@@ -8,6 +8,7 @@ var slow_left := 0.0
 var hits := 0
 var alive := true
 var show_placeholder := true
+var display_name := "TEST ENEMY"
 var label_vertical_offset := 0.0
 
 func _ready() -> void:
@@ -51,5 +52,5 @@ func _draw() -> void:
     draw_rect(Rect2(-22, -80, 44, 80), color)
     var outline := Color("9bd7ff") if alive and slow_left > 0.0 else Color("f1c995")
     draw_rect(Rect2(-22, -80, 44, 80), outline, false, 2.0)
-    draw_string(ThemeDB.fallback_font, Vector2(-50, -92 + label_vertical_offset), "TEST ENEMY" if alive else "DEFEATED", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.WHITE)
+    draw_string(ThemeDB.fallback_font, Vector2(-100, -92 + label_vertical_offset), display_name if alive else "DEFEATED", HORIZONTAL_ALIGNMENT_CENTER, 200, 13, Color.WHITE)
     draw_string(ThemeDB.fallback_font, Vector2(-100, -108 + label_vertical_offset), "%d / %d" % [int(health), int(MAX_HEALTH)], HORIZONTAL_ALIGNMENT_CENTER, 200, 13, Color.WHITE)

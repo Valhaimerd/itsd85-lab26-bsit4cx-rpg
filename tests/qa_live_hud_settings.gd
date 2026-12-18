@@ -5,7 +5,7 @@ func _initialize() -> void:
 
 func run() -> void:
     for path in [
-        "res://scenes/stages/ancient_forest/Stage1QA.tscn",
+        "res://scenes/stages/Stage1/Stage1QA.tscn",
         "res://scenes/qa/characters/ClassSkillQA.tscn",
         "res://scenes/qa/characters/ClassTerrainQA.tscn",
         "res://scenes/qa/combat/GameTerrainQA.tscn",

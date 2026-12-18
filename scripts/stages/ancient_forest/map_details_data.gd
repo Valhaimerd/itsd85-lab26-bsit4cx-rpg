@@ -2,6 +2,7 @@ extends RefCounted
 
 const SCENARIOS = preload("res://scripts/stages/ancient_forest/stage1_scenarios.gd")
 const LESHEN_ACTOR = preload("res://scripts/monsters/bosses/leshen/leshen_controlled.gd")
+const WISP_ACTOR = preload("res://scripts/monster_wisp_ai.gd")
 const MONSTERS = preload("res://scripts/forest_monster_catalog.gd")
 const FOREST_SCENARIO_LORE := [
     "Treants stir at dusk as wolves leave their trails. Goblins slip among the roots, and webs and spores gather along the path to Leshen's grove.",
@@ -28,6 +29,7 @@ const FOREST_PROFILES := {
     },
     4: {
         "attack": "Spark · 8", "cooldown": "5 s",
+        "mechanics": "Projectile speed · %.1f units/s" % WISP_ACTOR.SPARK_SPEED,
         "lore": "A small forest spirit made of wavering light. It rises as prey approaches and fires an arcane spark.",
     },
     5: {

@@ -4,7 +4,7 @@ func _initialize() -> void:
 	run.call_deferred()
 
 func run() -> void:
-	var stage = load("res://scenes/stages/ancient_forest/Stage1QA.tscn").instantiate()
+	var stage = load("res://scenes/stages/Stage1/Stage1QA.tscn").instantiate()
 	root.add_child(stage)
 	await process_frame
 	for path in ["SmallRecessBackWall", "WideHollowBackWall"]:

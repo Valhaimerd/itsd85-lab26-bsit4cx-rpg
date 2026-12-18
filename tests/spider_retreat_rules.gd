@@ -2,7 +2,7 @@ extends SceneTree
 func _initialize(): run.call_deferred()
 func fail(message): push_error(message); quit(1)
 func run():
- var a=load("res://scenes/qa/monsters/MonsterAIArena.tscn").instantiate()
+ var a=load("res://tests/fixtures/set1_mobs_mechanics.tscn").instantiate()
  root.add_child(a)
  current_scene=a
  await process_frame

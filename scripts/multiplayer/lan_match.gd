@@ -42,6 +42,7 @@ const HUD_FIELDS := [
     "rain_valid", "fire_target", "fire_target_valid", "frost_target", "frost_target_valid",
     "throw_charge", "keyboard_cursor", "keyboard_cursor_active", "recovery_cooldown_slot",
     "wall_window", "ammo_recharge_elapsed", "inside_banner", "blizzard_active",
+    "wall_cast_active", "oath_cast_active",
 ]
 
 var stage: Node2D
@@ -143,7 +144,6 @@ func prepare() -> bool:
     overlay.quit_requested.connect(func(_role: String): session.leave_room())
     overlay.overlay_changed.connect(_on_overlay_changed)
     _setup_chat()
-    _configure_teammate_portraits()
     if host:
         stage.get_node("Terrain").process_mode = Node.PROCESS_MODE_ALWAYS
         encounter = ENCOUNTER.new()
@@ -247,9 +247,7 @@ func _nearest(candidates: Array, at: Vector2) -> Node:
 func living_bodies_except(actor: Node) -> Array:
     return living_players().filter(func(member): return member != actor and member.mode == "alive").map(func(member): return member.body)
 
-func protect_player(actor: Node, amount: float) -> float:
-    if actor.body.oath_left > 0.0:
-        amount *= 0.8
+func absorb_party_damage(actor: Node, amount: float) -> float:
     for member in living_players():
         if member == actor or member.selected != 4:
             continue
@@ -292,16 +290,6 @@ func party_rows() -> Array[Dictionary]:
             rows.append({"name": data.name, "seat": seat + 1, "health": actor.test_health,
                 "max_health": actor.max_health, "state": state, "class": actor.selected, "shield": party_shield(peer)})
     return rows
-
-func _configure_teammate_portraits() -> void:
-    var hud: Node = stage.player.get_node("SkillHUD")
-    var origins: Array = preload("res://scripts/character_catalog.gd").PORTRAIT_CROP_ORIGINS
-    for actor in actors.values():
-        var frame := actor.current.sprite_frames.get_frame_texture("idle", 0) as AtlasTexture
-        var crop := AtlasTexture.new()
-        crop.atlas = frame.atlas
-        crop.region = Rect2(frame.region.position + origins[actor.selected], Vector2(32, 32))
-        hud.party_portraits[actor.selected] = crop
 
 func _peer(actor: Node) -> int:
     return int(actors.find_key(actor))
@@ -1098,7 +1086,7 @@ func _owner_skill_state(peer: int, actor: Node) -> Array:
             status[field] = actor.get(field)
     if actor.selected == 4:
         var priest_state: Dictionary = actor._state(actor.body)
-        for field in ["shield", "shield_left", "focus", "focus_left", "stacks"]:
+        for field in ["shield", "shield_left", "stacks"]:
             status[field] = priest_state[field]
     return [actor.skill_cooldowns, actor.dash_cooldown_remaining(), actor.revive_progress, _revive_progress_for(peer), status,
         PLAYER_STATUS.collect(actor, actors.values())]
@@ -1182,9 +1170,12 @@ func _visual_appearance(node: Node2D) -> Array:
         texture = texture.atlas
     if not texture or not texture.resource_path.begins_with("res://"):
         return []
-    var alpha := node.modulate * node.self_modulate
-    return [texture.resource_path, extra, node.global_scale, node.global_rotation, node.flip_h, node.flip_v,
+    var alpha := node.modulate * PROJECTILE_PERCEPTION.unfaded_self_modulate(node)
+    var appearance := [texture.resource_path, extra, node.global_scale, node.global_rotation, node.flip_h, node.flip_v,
         node.offset, node.centered, alpha, clampi(node.z_index, -1, 10), node.visible]
+    if node.texture_filter == CanvasItem.TEXTURE_FILTER_LINEAR:
+        appearance.append(true)
+    return appearance
 
 func _effect_owner(node: Node) -> int:
     if node.has_meta("lan_effect_owner"):

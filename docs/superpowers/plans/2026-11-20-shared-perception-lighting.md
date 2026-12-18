@@ -16,7 +16,7 @@
 
 **Technology:** Godot 4.7.2, 2D Compatibility renderer, existing GDScript and Godot shaders. No new dependency or asset generation.
 
-**References:** Companion design `C:/Users/Valhaimerd/Desktop/resources/arena-platformer-foundation/ANCIENT-FOREST-ARENA-VISUAL-PLAN.md`; prior inventory and QA matrix [all light sources plan](2026-11-20-all-light-sources-perception-qa.md), whose per-light implementation direction is superseded.
+**References:** Companion design [Ancient Forest visual plan](<C:/Users/Valhaimerd/Desktop/resources/stages/Stage 1 - Ancient Forest/ANCIENT-FOREST-ARENA-VISUAL-PLAN.md>); prior inventory and QA matrix [all light sources plan](2026-11-20-all-light-sources-perception-qa.md), whose per-light implementation direction is superseded.
 
 ## Non-negotiable behavior
 

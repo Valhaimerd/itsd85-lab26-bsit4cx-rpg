@@ -8,7 +8,7 @@
 
 **Tech stack:** Godot 4.7.2, GDScript, Compatibility renderer; headless regression tests and rendered in-game captures.
 
-**Design references:** `C:/Users/Valhaimerd/Desktop/resources/arena-platformer-foundation/ANCIENT-FOREST-ARENA-VISUAL-PLAN.md` (Light and perception separation, plus later prototype note) and `C:/Users/Valhaimerd/Desktop/resources/arena-platformer-foundation/CLASS-TERRAIN-QA-LIGHTING-PLAN.md`. Earlier source-position gating descriptions are historical and are superseded by the approved per-location light rule.
+**Design references:** [Ancient Forest visual plan](<C:/Users/Valhaimerd/Desktop/resources/stages/Stage 1 - Ancient Forest/ANCIENT-FOREST-ARENA-VISUAL-PLAN.md>) (Light and perception separation, plus later prototype note) and [class terrain QA lighting plan](<C:/Users/Valhaimerd/Desktop/resources/docs/Revisions/CLASS-TERRAIN-QA-LIGHTING-PLAN.md>). Earlier source-position gating descriptions are historical and are superseded by the approved per-location light rule.
 
 ## Required behavior
 

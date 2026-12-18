@@ -6,7 +6,7 @@ func _initialize() -> void:
 func run() -> void:
     var paths = {"warrior": "warrior_test_projectile.gd", "archer": "archer_test_projectile.gd", "priest": "priest_penance_bolt.gd", "fire": "fire_test_effect.gd", "frost": "frost_projectile.gd"}
     for item in [[0,"warrior"],[2,"archer"],[4,"priest"],[5,"fire"],[6,"frost"],[7,"arcane"]]:
-        var stage = load("res://scenes/stages/ancient_forest/Stage1QA.tscn").instantiate()
+        var stage = load("res://scenes/stages/Stage1/Stage1QA.tscn").instantiate()
         root.add_child(stage)
         await process_frame
         assert(stage.activate_character(item[0]))
@@ -20,7 +20,8 @@ func run() -> void:
             return
         var origin := Vector2(15 * 128 + 64, 1190)
         if item[1] == "arcane":
-            assert(actor._beam_endpoint(origin, Vector2.DOWN).y > 1300.0)
+            var trace: Dictionary = actor._beam_trace(origin, Vector2.DOWN)
+            assert(actor._beam_endpoint(origin, Vector2.DOWN, trace).y > 1300.0)
         else:
             var shot = load("res://scripts/" + paths[item[1]]).new()
             actor.add_child(shot)
@@ -40,7 +41,7 @@ func run() -> void:
                     shot.launch(actor, actor.powder_guide.global_position, Vector2.DOWN)
                     actor.cancel_skill()
                 "fire": shot.launch(actor, "fireball", origin, Vector2.DOWN)
-                "frost": shot.launch(actor, "icicle", origin, Vector2.DOWN, 0.0)
+                "frost": shot.launch(actor, "icicle", 0, origin, Vector2.DOWN, 0.0)
             var passed := false
             for frame in range(50):
                 await physics_frame
@@ -60,7 +61,8 @@ func run() -> void:
                 assert(contacts.size() == 1 and contacts[0].distance_to(expected_contact) < 1.0)
         var solid_origin := Vector2(64, 1190)
         if item[1] == "arcane":
-            var solid_endpoint: Vector2 = actor._beam_endpoint(solid_origin, Vector2.DOWN)
+            var trace: Dictionary = actor._beam_trace(solid_origin, Vector2.DOWN)
+            var solid_endpoint: Vector2 = actor._beam_endpoint(solid_origin, Vector2.DOWN, trace)
             assert(absf(solid_endpoint.y - 1280.0) < 2.0)
         else:
             var solid_shot = load("res://scripts/" + paths[item[1]]).new()
@@ -70,7 +72,7 @@ func run() -> void:
                 "archer": solid_shot.launch(actor, solid_origin, Vector2.DOWN * 900.0, "basic")
                 "priest": solid_shot.launch(actor, solid_origin, Vector2.DOWN)
                 "fire": solid_shot.launch(actor, "fireball", solid_origin, Vector2.DOWN)
-                "frost": solid_shot.launch(actor, "icicle", solid_origin, Vector2.DOWN, 0.0)
+                "frost": solid_shot.launch(actor, "icicle", 0, solid_origin, Vector2.DOWN, 0.0)
             var passed_solid := false
             for frame in range(50):
                 await physics_frame

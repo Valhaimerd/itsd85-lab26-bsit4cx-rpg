@@ -39,7 +39,7 @@ func run():
                 6:
                     shot = load("res://scripts/frost_projectile.gd").new()
                     scene.active.add_child(shot)
-                    shot.launch(scene.active, "icicle", origin, Vector2.RIGHT, 0.0)
+                    shot.launch(scene.active, "icicle", 0, origin, Vector2.RIGHT, 0.0)
             var before: float = enemy.health
             for i in range(35): await physics_frame
             if not is_instance_valid(enemy) or enemy.health >= before:

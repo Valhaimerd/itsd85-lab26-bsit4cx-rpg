@@ -12,7 +12,7 @@ func add_wall(a,at,size):
  a.add_child(wall)
  return wall
 func run():
- var a=load("res://scenes/qa/monsters/MonsterAIArena.tscn").instantiate()
+ var a=load("res://tests/fixtures/set1_mobs_mechanics.tscn").instantiate()
  root.add_child(a)
  current_scene=a
  await process_frame

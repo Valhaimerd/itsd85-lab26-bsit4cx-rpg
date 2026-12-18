@@ -20,6 +20,8 @@ var intro_elapsed := 0.0
 var leaf_timer := 0.0
 var health_orb_drop_chance := 0.1
 var stage_world: Node2D
+var regular_actor_root: Node2D
+var skip_regular_appearance := false
 var combat_suspended := false
 
 func _input(_event: InputEvent) -> void:
@@ -39,8 +41,13 @@ func spawn(index: int, target: Node, enable_ai: bool, location := Vector2.INF, d
         if not has_regular_art(index):
             push_error("Missing regular monster content for index %d" % index)
             return
-        monster_owner = CATALOG.create_actor(monster_data[CATALOG.regular_slot(index)], player, platform_routes, monster_spawn)
-        add_child(monster_owner)
+        # The mob arena keeps actors beside the manager so released effects are also arena children.
+        var actor_parent := regular_actor_root if is_instance_valid(regular_actor_root) else self
+        var actor_position := monster_spawn
+        if actor_parent != self:
+            actor_position = actor_parent.to_local(monster_spawn if location == Vector2.INF else location)
+        monster_owner = CATALOG.create_actor(monster_data[CATALOG.regular_slot(index)], player, platform_routes, actor_position)
+        actor_parent.add_child(monster_owner)
         monster_owner.setup_navigation(navigation_map)
         monster_owner.pursuit_points = pursuit_points
         monster_owner.appearance_locked = true
@@ -50,6 +57,8 @@ func spawn(index: int, target: Node, enable_ai: bool, location := Vector2.INF, d
         monster_owner.sprite.animation_finished.connect(_on_monster_animation_finished)
         monster_owner.defeated.connect(_on_regular_monster_defeated, CONNECT_ONE_SHOT)
         _add_monster_light(index)
+        if skip_regular_appearance:
+            _finish_appearance()
     else:
         monster_owner = preload("res://scripts/monsters/bosses/leshen/leshen_controlled.gd").new()
         monster_owner.stage_root_warnings = is_instance_valid(stage_world)
@@ -98,8 +107,28 @@ func awaken() -> void:
     monster_owner._start("awaken")
 
 func _on_regular_monster_defeated() -> void:
-    if not is_instance_valid(monster_owner) or randf() >= health_orb_drop_chance: return
+    if not is_instance_valid(monster_owner) or health_orb_drop_chance <= 0.0 or randf() >= health_orb_drop_chance:
+        return
+    var feet: Vector2 = monster_owner.global_position
+    var query := PhysicsRayQueryParameters2D.create(feet + Vector2(0, -4), feet + Vector2(0, 2048), 1)
+    query.exclude = [monster_owner.get_rid()]
+    var hit: Dictionary = monster_owner.get_world_2d().direct_space_state.intersect_ray(query)
+    var ground: Vector2 = hit.position if not hit.is_empty() else feet
+    if is_instance_valid(regular_actor_root):
+        # Switching actors frees this manager before any queued arena pickup can be created.
+        _drop_arena_health_orb.call_deferred(ground)
+        return
     var terrain := stage_world if is_instance_valid(stage_world) else get_parent()
+    terrain.call_deferred("add_child", _create_health_orb(terrain, ground))
+
+func _drop_arena_health_orb(ground: Vector2) -> void:
+    if not is_instance_valid(regular_actor_root) or not is_instance_valid(monster_owner):
+        return
+    var orb := _create_health_orb(regular_actor_root, ground)
+    orb.set_meta("monster_effect_owner", monster_owner.get_instance_id())
+    regular_actor_root.add_child(orb)
+
+func _create_health_orb(terrain: Node, ground: Vector2) -> Node2D:
     var orb = preload("res://scripts/game_terrain_health_orb.gd").new()
     orb.name = "HealthOrb"
     orb.arena = weakref(terrain)
@@ -107,13 +136,8 @@ func _on_regular_monster_defeated() -> void:
         orb.recipient = weakref(stage_world.player)
     elif is_instance_valid(player) and "player" in terrain and terrain.player == player:
         orb.recipient = weakref(player)
-    var feet: Vector2 = monster_owner.global_position
-    var query := PhysicsRayQueryParameters2D.create(feet + Vector2(0, -4), feet + Vector2(0, 2048), 1)
-    query.exclude = [monster_owner.get_rid()]
-    var hit: Dictionary = monster_owner.get_world_2d().direct_space_state.intersect_ray(query)
-    var ground: Vector2 = hit.position if not hit.is_empty() else feet
     orb.position = terrain.to_local(ground) + Vector2(0, -orb.RADIUS - 1.0) if terrain is Node2D else ground + Vector2(0, -orb.RADIUS - 1.0)
-    terrain.call_deferred("add_child", orb)
+    return orb
 
 func _physics_process(delta: float) -> void:
     if is_instance_valid(stage_world) and not is_instance_valid(monster_owner) and get_child_count() == 0:
@@ -146,7 +170,7 @@ func _emit_spawn_leaf() -> void:
     var leaf := AnimatedSprite2D.new()
     leaf.sprite_frames = frames
     leaf.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-    leaf.position = monster_owner.position + Vector2(randf_range(-50, 50), randf_range(-95, -20))
+    leaf.position = to_local(monster_owner.global_position) + Vector2(randf_range(-50, 50), randf_range(-95, -20))
     add_child(leaf)
     leaf.animation_finished.connect(leaf.queue_free, CONNECT_ONE_SHOT)
     leaf.play()

@@ -1,24 +1,30 @@
 extends "res://scripts/characters/priest/priest_skill_qa.gd"
 
 # Local QA values; balance and final enemy status integration are not settled.
-const FROST_PREP := 0.8
-const FROST_CHARGE := 1.0
+const FROST_PREP := BASE_STATS.FROST_FORMATION_SECONDS
+const FROST_CHARGE := BASE_STATS.ICE_LANCE_CHARGE_SECONDS
 const FROST_RECOVERY := 0.45
 const FROST_RANGE := 650.0
 const NOVA_RADIUS := 240.0
 const BLIZZARD_RADIUS := 160.0
 const BLIZZARD_HEIGHT := 160.0
 const BLIZZARD_CLOUD_HEIGHT := (BLIZZARD_HEIGHT + 90.0) * 2.2
-const FROZEN_OFFSET := Vector2(0, -12)
+const BLIZZARD_TERRAIN := preload("res://scripts/area_projectile_terrain.gd")
+const FROZEN_SCALE := 2.8
+const FROZEN_BASE_OFFSET := Vector2(0, -8)
 const FROST_TINT := Color(0.94, 0.97, 1.0, 1.0)
 const ICICLE_SPEED := 650.0
 const LANCE_MIN_SPEED := 600.0
 const LANCE_MAX_SPEED := 900.0
 const WINTER_COOLDOWN := 10.0
+const WEAPON_SKILL_SLOT := 0
 const BLIZZARD_SLOW_DURATION := 3.0
 const FROST_NAMES := ["Icicle", "Frost Nova", "Ice Lance", "Blizzard"]
 const FORMATIONS := ["icicle_formation", "nova_mini_formation", "lance_mini_formation", "blizzard_mini_formation"]
 const HOLDS := ["icicle_hold", "nova_mini_hold", "lance_charge_hold", "blizzard_mini_hold"]
+# Pearl centers in the native Channeling sheet, split into the two casting clips.
+const STAFF_HEAD_ENTER := [Vector2(52, 30), Vector2(52, 29)]
+const STAFF_HEAD_HOLD := [Vector2(52, 29.5), Vector2(52, 29), Vector2(52, 29.5), Vector2(52, 29.5), Vector2(52, 29.5), Vector2(52, 29.5)]
 
 var frost_fx: AnimatedSprite2D
 var frost_target := Vector2.ZERO
@@ -66,6 +72,7 @@ func _ready() -> void:
             atlas.atlas = texture
             atlas.region = Rect2(int(index) * 64, 0, 64, 64)
             frames.add_frame(action, atlas)
+    current.frame_changed.connect(_position_frost_formation)
     skill_note = "Frost Mage QA: temporary values"
 
 func _physics_process(delta: float) -> void:
@@ -115,9 +122,16 @@ func target_range_for_skill(_slot: int) -> float:
 func _lance_platform_exclusions() -> Array[RID]:
     return preload("res://scripts/area_projectile_terrain.gd").one_way_exclusions(self)
 
-func _arm_winter() -> void:
-    if winter_cooldown <= 0.0:
+func _frost_skill_delivered(slot: int) -> void:
+    if slot > WEAPON_SKILL_SLOT and slot < SKILL_ACTIONS.size() and winter_cooldown <= 0.0:
         winter_ready = true
+
+func _frost_skill_hit(slot: int, enemy: Node2D) -> void:
+    if slot != WEAPON_SKILL_SLOT or not winter_ready:
+        return
+    winter_ready = false
+    winter_cooldown = WINTER_COOLDOWN
+    _apply_freeze(enemy, 2.0)
 
 func _staff_tip_global() -> Vector2:
     # Frost's registry records x=50, y=24–25 during channeling.
@@ -126,6 +140,25 @@ func _staff_tip_global() -> Vector2:
     if current.flip_h:
         local.x = -local.x
     return current.to_global(local)
+
+func _staff_head_global() -> Vector2:
+    var head: Vector2 = STAFF_HEAD_ENTER[current.frame] if current.animation == &"cast_enter" else STAFF_HEAD_HOLD[current.frame]
+    var local := head - Vector2(32, 32) + current.offset
+    if current.flip_h:
+        local.x = -local.x
+    return current.to_global(local)
+
+func _position_frost_formation() -> void:
+    if not is_instance_valid(frost_fx) or current.animation not in [&"cast_enter", &"cast_hold"]:
+        return
+    var spec: Dictionary = skill_assets[String(frost_fx.animation)]
+    frost_fx.scale = Vector2.ONE * 2.0 * float(spec.get("draw_scale", 1.0))
+    frost_fx.flip_h = current.flip_h
+    var pivot: Array = spec.get("staff_pivot_native", [32, 32])
+    var pivot_offset := Vector2(pivot[0], pivot[1]) - Vector2(32, 32)
+    if frost_fx.flip_h:
+        pivot_offset.x = -pivot_offset.x
+    frost_fx.global_position += _staff_head_global() - frost_fx.to_global(pivot_offset)
 
 func _handle_skill_input(delta: float) -> void:
     for slot in range(4):
@@ -183,18 +216,21 @@ func _begin_frost(slot: int) -> void:
     current.play("cast_enter")
     frost_fx = _make_effect(FORMATIONS[slot])
     body.add_child(frost_fx)
-    frost_fx.global_position = _staff_tip_global()
     frost_fx.play(FORMATIONS[slot])
+    _position_frost_formation()
     skill_progress_started.emit(skill_icons[FROST_NAMES[slot]].path, SKILL_ACTIONS[slot])
     if slot == 3:
         _update_frost_target(0.0)
     skill_note = "Preparing " + FROST_NAMES[slot]
 
+func _frost_projectile_origin() -> Vector2:
+    return _formation_projectile_origin(frost_fx, _staff_tip_global())
+
 func _release_frost(slot: int) -> void:
-    var ready := skill_time >= FROST_PREP
-    var progress := clampf((skill_time - FROST_PREP) / FROST_CHARGE, 0.0, 1.0) if slot == 2 and ready else minf(skill_time / FROST_PREP, 1.0)
-    skill_progress_finished.emit(progress, ready)
-    if not ready or (slot == 3 and not frost_target_valid):
+    var cast_ready := skill_time >= FROST_PREP
+    var progress := clampf((skill_time - FROST_PREP) / FROST_CHARGE, 0.0, 1.0) if slot == 2 and cast_ready else minf(skill_time / FROST_PREP, 1.0)
+    skill_progress_finished.emit(progress, cast_ready)
+    if not cast_ready or (slot == 3 and not frost_target_valid):
         _cancel_frost()
         return
     var direction := _input_direction(slot)
@@ -202,18 +238,20 @@ func _release_frost(slot: int) -> void:
         direction = Vector2(facing, 0)
     _face_aim_direction(direction if slot != 3 else frost_target - body.global_position)
     _class_cue("release")
+    var origin := Vector2.ZERO
+    if slot in [0, 2]:
+        _position_frost_formation()
+        origin = _frost_projectile_origin()
     _clear_frost_fx()
     if slot in [0, 2]:
         var projectile := preload("res://scripts/frost_projectile.gd").new()
         add_child(projectile)
-        projectile.launch(self, "icicle" if slot == 0 else "lance", _staff_tip_global(), direction, progress)
-        if slot == 2:
-            _arm_winter()
+        projectile.launch(self, "icicle" if slot == WEAPON_SKILL_SLOT else "lance", slot, origin, direction, progress)
     elif slot == 1:
         _frost_nova(collision.global_position)
     else:
         _start_storm(frost_target)
-        _arm_winter()
+    _frost_skill_delivered(slot)
     if slot != 3:
         _queue_action_cooldown(slot, 2.0 if slot == 0 else 8.0)
     current.play("cast_release", 0.8 / FROST_RECOVERY)
@@ -246,14 +284,21 @@ func _step_skill(delta: float) -> void:
     var progress := clampf((skill_time - FROST_PREP) / FROST_CHARGE, 0.0, 1.0) if active_slot == 2 and skill_time >= FROST_PREP else minf(skill_time / FROST_PREP, 1.0)
     skill_progress_changed.emit(progress)
     if is_instance_valid(frost_fx):
-        frost_fx.global_position = _staff_tip_global()
-        frost_fx.flip_h = facing < 0
         if skill_time >= FROST_PREP and frost_fx.animation != HOLDS[active_slot]:
+            var hold: String = HOLDS[active_slot]
             var frames := SpriteFrames.new()
             frames.remove_animation("default")
-            _add_skill_animation(frames, HOLDS[active_slot])
+            _add_skill_animation(frames, hold)
             frost_fx.sprite_frames = frames
-            frost_fx.play(HOLDS[active_slot])
+            frost_fx.play(hold)
+            var frame_y_offsets: Array = skill_assets[hold].get("frame_y_offsets", [])
+            if not frame_y_offsets.is_empty():
+                frost_fx.frame_changed.connect(_align_miniature_frame.bind(frost_fx, frame_y_offsets))
+                _align_miniature_frame(frost_fx, frame_y_offsets)
+        _position_frost_formation()
+
+func _align_miniature_frame(sprite: AnimatedSprite2D, frame_y_offsets: Array) -> void:
+    sprite.offset.y = float(frame_y_offsets[sprite.frame]) if sprite.frame < frame_y_offsets.size() else 0.0
 
 func _clear_frost_fx() -> void:
     if is_instance_valid(frost_fx):
@@ -288,6 +333,15 @@ func cancel_skill_gesture(slot: int) -> void:
     else:
         cancel_skill()
 
+func _ensure_animation(action: String) -> void:
+    if action == "fall" and current.sprite_frames.has_animation(&"fall_entry"):
+        if current.animation == &"fall_entry" and current.is_playing():
+            return
+        if current.animation == &"jump" and current.frame == current.sprite_frames.get_frame_count(&"jump") - 1:
+            current.play(&"fall_entry")
+            return
+    super._ensure_animation(action)
+
 func _animation_finished(sprite: AnimatedSprite2D) -> void:
     if sprite == current and transition == "attack" and frost_queue >= 0:
         transition = ""
@@ -306,13 +360,12 @@ func _release_daggers(_aim: Vector2) -> void:
     _class_cue("staff_swing")
     _play_effect_at("basic_motion", body.global_position + Vector2(facing * 52, -44))
     for enemy in get_tree().get_nodes_in_group("rogue_test_enemies"):
-        var diff: Vector2 = enemy.global_position - body.global_position
         if preload("res://scripts/class_hit_knockback.gd").overlaps(body, enemy, facing, 20, 80, -60, 0) and _combat_hit(enemy, BASE_STATS.PHYSICAL_DAMAGE[selected]):
             preload("res://scripts/class_hit_knockback.gd").push(enemy, facing, BASE_STATS.STAFF_STRIKE_KNOCKBACK)
             _class_cue("staff_hit", enemy.global_position)
             _play_effect_at("basic_impact", enemy.global_position + Vector2(0, -40))
 
-func _frost_projectile_hit(kind: String, point: Vector2, collider: Object, charge := 0.0, direction := Vector2.RIGHT, terminal := true) -> void:
+func _frost_projectile_hit(slot: int, kind: String, point: Vector2, collider: Object, charge := 0.0, direction := Vector2.RIGHT, terminal := true) -> void:
     if terminal:
         _class_cue(kind, point)
         var impact := _play_effect_at(kind + "_impact", point)
@@ -325,25 +378,21 @@ func _frost_projectile_hit(kind: String, point: Vector2, collider: Object, charg
     if not is_instance_valid(collider) or not collider.is_in_group("rogue_test_enemies") or not collider.alive:
         return
     if _combat_hit(collider, BASE_STATS.ICICLE_DAMAGE if kind == "icicle" else lerpf(14.0, 28.0, charge)):
-        preload("res://scripts/class_hit_knockback.gd").skill_push(collider, direction.x if absf(direction.x) > 0.001 else facing, 1.0)
+        preload("res://scripts/class_hit_knockback.gd").skill_push(collider, direction.x if absf(direction.x) > 0.001 else float(facing), 1.0)
         if kind == "lance" and not terminal:
             _class_cue("icicle", point)
         if kind == "icicle":
             _apply_chill(collider, 3.0)
-            if winter_ready:
-                winter_ready = false
-                winter_cooldown = WINTER_COOLDOWN
-                _apply_freeze(collider, 2.0)
         else:
             delayed_freezes.append({"target": weakref(collider), "left": 0.8})
+        _frost_skill_hit(slot, collider)
 
 func _frost_nova(center: Vector2) -> void:
     _class_cue("nova")
     var effect := _play_effect_at("nova_burst_and_fade", center)
     effect.scale = Vector2.ONE * (NOVA_RADIUS * 2.0 / 54.0)
-    _arm_winter()
     for enemy in get_tree().get_nodes_in_group("rogue_test_enemies"):
-        if enemy.alive and _combat_target_distance(enemy, center, Vector2.ZERO) <= NOVA_RADIUS and _combat_hit(enemy, 15.0):
+        if enemy.alive and _combat_target_distance(enemy, center, Vector2.ZERO) <= NOVA_RADIUS and _combat_hit(enemy, BASE_STATS.FROST_NOVA_DAMAGE):
             preload("res://scripts/class_hit_knockback.gd").skill_push_from(enemy, center, facing, 1.0)
             _apply_freeze(enemy, 2.0)
 
@@ -379,17 +428,9 @@ func _apply_freeze(enemy: Node2D, duration: float) -> void:
         return
     if enemy.has_method("apply_freeze") and "statuses" in enemy and is_instance_valid(enemy.statuses):
         enemy.apply_freeze(duration)
-        if not is_instance_valid(enemy.statuses.visuals.get("freeze")):
-            var shared_fx := _make_effect("frozen_appearance")
-            shared_fx.scale *= 1.4
-            enemy.add_child(shared_fx)
-            shared_fx.position = FROZEN_OFFSET
-            shared_fx.play("frozen_appearance")
-            shared_fx.animation_finished.connect(func():
-                if is_instance_valid(shared_fx):
-                    shared_fx.frame = shared_fx.sprite_frames.get_frame_count("frozen_appearance") - 1
-                    shared_fx.pause())
-            enemy.statuses.visuals["freeze"] = shared_fx
+        if enemy.statuses.has_status("freeze") and not is_instance_valid(enemy.statuses.visuals.get("freeze")):
+            var shared_fx := _start_frozen_appearance(enemy)
+            enemy.statuses.set_status_visual("freeze", shared_fx, _play_frozen_crumble.bind(enemy))
         return
     var state: Dictionary = frost_states.get(enemy.get_instance_id(), {"enemy": weakref(enemy), "chill": 0.0, "freeze": 0.0, "gate": 0.0})
     if not state.has("base_self_modulate"):
@@ -399,18 +440,29 @@ func _apply_freeze(enemy: Node2D, duration: float) -> void:
         if "patrol" in enemy:
             state.patrol = enemy.patrol
             enemy.patrol = false
-        var fx := _make_effect("frozen_appearance")
-        fx.scale *= 1.4
-        enemy.add_child(fx)
-        fx.position = FROZEN_OFFSET
-        fx.play("frozen_appearance")
-        fx.animation_finished.connect(func():
-            if is_instance_valid(fx):
-                fx.frame = fx.sprite_frames.get_frame_count("frozen_appearance") - 1
-                fx.pause())
-        state.freeze_fx = fx
+        state.freeze_fx = _start_frozen_appearance(enemy)
     state.freeze = maxf(state.freeze, duration)
     frost_states[enemy.get_instance_id()] = state
+
+func _start_frozen_appearance(enemy: Node2D) -> AnimatedSprite2D:
+    var fx := _make_effect("frozen_appearance")
+    fx.scale = Vector2.ONE * FROZEN_SCALE
+    fx.offset = FROZEN_BASE_OFFSET
+    enemy.add_child(fx)
+    fx.play("frozen_appearance")
+    return fx
+
+func _play_frozen_crumble(enemy: Node2D) -> void:
+    if not is_instance_valid(enemy) or not enemy.alive:
+        return
+    var fx := _make_effect("frozen_crumble")
+    # The 43-pixel opening is half a pixel left of the held 42-pixel spike cluster.
+    fx.scale = Vector2(42.0 / 43.0, 1.0) * FROZEN_SCALE
+    fx.offset = FROZEN_BASE_OFFSET + Vector2(0.5, 0)
+    add_child(fx)
+    fx.global_position = enemy.global_position
+    fx.animation_finished.connect(fx.queue_free)
+    fx.play("frozen_crumble")
 
 func _advance_frost_status(delta: float) -> void:
     for job in delayed_freezes.duplicate():
@@ -442,7 +494,7 @@ func _advance_frost_status(delta: float) -> void:
                 if "patrol" in enemy: enemy.patrol = state.get("patrol", false)
                 if is_instance_valid(state.get("freeze_fx")):
                     state.freeze_fx.queue_free()
-                _play_effect_at("frozen_crumble", enemy.global_position + FROZEN_OFFSET)
+                _play_frozen_crumble(enemy)
         if state.chill <= 0.0 and state.freeze <= 0.0 and state.has("base_self_modulate"):
             enemy.self_modulate = state.base_self_modulate
             state.erase("base_self_modulate")
@@ -459,8 +511,7 @@ func _update_frost_target(delta: float) -> void:
             keyboard_cursor[3] = origin + (keyboard_cursor[3] + axis.normalized() * 450.0 * delta - origin).limit_length(FROST_RANGE)
         point = keyboard_cursor[3] if keyboard_cursor_active[3] else origin
     point = origin + (point - origin).limit_length(FROST_RANGE)
-    var query := PhysicsRayQueryParameters2D.create(point, point + Vector2(0, 600), 1)
-    var hit := get_world_2d().direct_space_state.intersect_ray(query)
+    var hit := BLIZZARD_TERRAIN.landing_surface(get_world_2d().direct_space_state, point)
     frost_target_valid = not hit.is_empty() and origin.distance_to(hit.position) <= FROST_RANGE
     frost_target = hit.position if frost_target_valid else point
 
@@ -517,16 +568,21 @@ func _advance_storms(delta: float) -> void:
 func _blizzard_shard_hit(enemy: Node2D, direction := Vector2.DOWN) -> void:
     if not enemy.alive or not _combat_hit(enemy, 4.0):
         return
-    preload("res://scripts/class_hit_knockback.gd").skill_push(enemy, direction.x if absf(direction.x) > 0.001 else facing, 1.0)
+    preload("res://scripts/class_hit_knockback.gd").skill_push(enemy, direction.x if absf(direction.x) > 0.001 else float(facing), 1.0)
     _apply_chill(enemy, BLIZZARD_SLOW_DURATION)
 
 func _emit_blizzard_shard(storm: Dictionary) -> void:
+    var center: Vector2 = storm.position
+    var column := center + Vector2(randf_range(-BLIZZARD_RADIUS, BLIZZARD_RADIUS), 0)
+    var landing := BLIZZARD_TERRAIN.landing_surface(get_world_2d().direct_space_state, column)
+    if landing.is_empty():
+        return
     var variant: int = int(storm.variant) % 4 + 1
     storm.variant += 1
-    var area := _storm_area(storm.position)
+    var area := _storm_area(Vector2(center.x, landing.position.y))
     var shard := preload("res://scripts/frost_projectile.gd").new()
     add_child(shard)
-    shard.launch_shard(self, Vector2(randf_range(area.position.x, area.end.x), storm.position.y - BLIZZARD_CLOUD_HEIGHT + 60.0), area, storm, variant)
+    shard.launch_shard(self, Vector2(column.x, center.y - BLIZZARD_CLOUD_HEIGHT + 60.0), area, storm, variant)
 
 func _shard_sound(at: Vector2) -> void:
     var active := 0
@@ -546,11 +602,13 @@ func _update_camera_and_pointer(delta: float) -> void:
     powder_guide.visible = false
     aim_pointer.visible = false
     if transition == "rogue_frost_aim":
+        _style_skill_guides(active_slot, [target_cursor, range_preview, area_preview, powder_guide])
         if active_slot == 1:
             area_preview.show_area(collision.global_position, NOVA_RADIUS)
         elif active_slot == 3:
             target_cursor.show_at(frost_target, not frost_target_valid)
-            range_preview.show_area(body.global_position + Vector2(0, -40), FROST_RANGE)
+            if frost_target_valid:
+                area_preview.show_landing_span(frost_target, BLIZZARD_RADIUS)
             var lead := frost_target - body.global_position
             desired.x = clampf(desired.x + lead.x * 0.7, _camera_min_x(), _camera_max_x())
             desired.y = clampf(desired.y + lead.y * 0.7, (848.0 if stage_character_index >= 0 else 0.0), (1448.0 if stage_character_index >= 0 else 600.0))
@@ -564,17 +622,8 @@ func _update_camera_and_pointer(delta: float) -> void:
             var excluded: Array[RID] = []
             if active_slot in [0, 2]:
                 excluded = _lance_platform_exclusions()
-            powder_guide.update_trajectory(get_world_2d().direct_space_state, _staff_tip_global(), direction * speed, 0.0, 2.0, 1.0 / Engine.physics_ticks_per_second, excluded, 1 | 4, 3 if active_slot == 2 else 1)
+            powder_guide.update_trajectory(get_world_2d().direct_space_state, _frost_projectile_origin(), direction * speed, 0.0, 2.0, 1.0 / Engine.physics_ticks_per_second, excluded, 1 | 4, 3 if active_slot == 2 else 1)
     $Camera2D.global_position = $Camera2D.global_position.lerp(desired + (get_meta("stage_camera_pan", Vector2.ZERO) if stage_character_index >= 0 else Vector2.ZERO), 1.0 - exp(-6.0 * delta))
-    queue_redraw()
-
-func _draw() -> void:
-    if not _uses_local_aim():
-        return
-    if transition == "rogue_frost_aim" and active_slot == 3:
-        var area := _storm_area(frost_target)
-        area.position = to_local(area.position)
-        draw_rect(area, Color("f4c275") if frost_target_valid else Color("d35d54"), false, 2.0)
 
 func get_qa_status() -> String:
     var winter_status := "%.1fs" % winter_cooldown if winter_cooldown > 0.0 else ("READY" if winter_ready else "—")

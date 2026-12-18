@@ -60,6 +60,9 @@ func run() -> void:
     qa._begin_fire(3)
     qa._update_fire_target(3, 0.01)
     check(qa.fire_target_valid and absf(qa.fire_target.y - qa.body.global_position.y) < 2.0, "Wall selector must project onto the ground")
+    qa._update_camera_and_pointer(0.01)
+    check(qa.target_cursor.visible and qa.range_preview.visible and not qa.area_preview.visible,
+        "Wall retains its aiming cross and placement range guide")
     var tip: Vector2 = qa.current.to_global(Vector2(-24 if qa.current.flip_h else 24, -3))
     check(is_instance_valid(qa.fire_fx) and qa.fire_fx.global_position.distance_to(tip) <= 10.0, "Formation must appear at the staff tip")
     print("FIRE_PHASE2_VISUAL_ALIGNMENT failures: ", failures)

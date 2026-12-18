@@ -1,6 +1,6 @@
 extends SceneTree
 
-const STAGE := preload("res://scenes/stages/ancient_forest/Stage1QA.tscn")
+const STAGE := preload("res://scenes/stages/Stage1/Stage1QA.tscn")
 const MATCH := preload("res://scripts/multiplayer/lan_match.gd")
 const PEERS := [1, 12, 42, 54]
 const BASIC := ["qa_skill_weapon", "qa_attack", "qa_attack", "qa_skill_weapon"]
@@ -148,13 +148,17 @@ func _check_host_support(game: Node) -> void:
             break
         await physics_frame
     var rows: Array = game.party_rows()
-    _check(is_equal_approx(float(rows[0].get("shield", 0.0)), 4.0), "A live ally hit must display +4 shield in the host's party row.")
+    _check(is_equal_approx(float(rows[0].get("shield", 0.0)), 4.2), "A live ally hit must use the host Priest's retained Focus stack.")
     _check(is_zero_approx(float(rows[1].get("shield", 0.0))), "The bystander's health bar must remain unshielded.")
-    _check(game._owner_skill_state(12, guest)[5].has("penance_absorption"), "Host Penance reaches only the intended guest.")
+    var guest_status: Dictionary = game._owner_skill_state(12, guest)[5]
+    _check(guest_status.has("penance_absorption") and not guest_status.has("healing_focus"), "The guest receives Penance while the Priest owns Focus.")
     _check(not game._owner_skill_state(42, observer)[5].has("penance_absorption"), "An ally without a shield cannot display Penance.")
-    _check(is_zero_approx(game.protect_player(guest, 2.0)), "The guest's shield absorbed the first hit.")
-    _check(is_equal_approx(float(game.party_rows()[0].get("shield", 0.0)), 2.0), "The health bar sees the remaining two points.")
-    _check(is_zero_approx(game.protect_player(guest, 2.0)), "The remaining shield absorbed the next hit.")
+    var guest_hp: float = guest.test_health
+    guest.receive_stage_damage(2.0)
+    _check(is_equal_approx(guest.test_health, guest_hp), "The guest's shield absorbs a full hit at zero Armor.")
+    _check(is_equal_approx(float(game.party_rows()[0].get("shield", 0.0)), 2.2), "The health bar sees the remaining boosted shield.")
+    guest.receive_stage_damage(2.2)
+    _check(is_equal_approx(guest.test_health, guest_hp), "The remaining shield absorbs the next hit.")
     _check(not game._owner_skill_state(12, guest)[5].has("penance_absorption"), "A depleted shield vanishes immediately from the outgoing status view.")
     priest._start_barrier()
     guest.body.global_position = priest.body.global_position
@@ -179,7 +183,9 @@ func _check_oath(game: Node) -> void:
     _check(is_equal_approx(probe.damage, 13.2), "Oath boosts the guest's skill damage by ten percent.")
     bystander._combat_hit(probe, 10.0)
     _check(is_equal_approx(probe.damage, 10.0), "Oath does not boost a bystander.")
-    _check(is_equal_approx(game.protect_player(recipient, 10.0), 8.0), "Oath still reduces damage received by the guest.")
+    var recipient_hp: float = recipient.test_health
+    recipient.receive_stage_damage(10.0)
+    _check(is_equal_approx(recipient_hp - recipient.test_health, 8.0), "Oath reduces the Archer's hit at zero Armor.")
     var owner_state: Array = game._owner_skill_state(42, recipient)
     var status: Dictionary = owner_state[4]
     _check(owner_state.size() > 5 and owner_state[5].has("divine_oath"), "Recipient status strip must contain Oath.")
@@ -188,6 +194,10 @@ func _check_oath(game: Node) -> void:
     caster.body.oath_left = 8.0
     caster._combat_hit(probe, 8.0)
     _check(is_equal_approx(probe.damage, 8.8), "Overlapping Oaths apply one outgoing multiplier.")
+    caster.guard_active = false
+    var caster_hp: float = caster.test_health
+    caster.receive_stage_damage(10.0)
+    _check(is_equal_approx(caster_hp - caster.test_health, 6.0), "Overlapping Oaths reduce an incoming hit only once before Armor.")
     recipient.body.oath_left = 0.001
     await physics_frame
     await physics_frame

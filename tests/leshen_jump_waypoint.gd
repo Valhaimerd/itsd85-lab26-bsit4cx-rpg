@@ -1,7 +1,7 @@
 extends SceneTree
 func _initialize() -> void: run.call_deferred()
 func run() -> void:
-    var arena = load("res://scenes/qa/monsters/LeshenControlArena.tscn").instantiate()
+    var arena = load("res://scenes/qa/monsters/boss/set1/set1boss.tscn").instantiate()
     root.add_child(arena)
     arena.leshen.global_position = Vector2(1320,512)
     for i in range(5): await physics_frame

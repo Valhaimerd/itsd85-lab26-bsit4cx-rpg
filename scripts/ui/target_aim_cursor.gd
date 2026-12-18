@@ -6,7 +6,8 @@ func _ready() -> void:
     var unlit := CanvasItemMaterial.new()
     unlit.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
     material = unlit
-    z_index = 5
+    # Keep the cross above the ground-targeting stroke.
+    z_index = 6
     visible = false
 
 func show_at(point: Vector2, invalid: bool) -> void:

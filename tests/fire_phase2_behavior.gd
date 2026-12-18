@@ -29,7 +29,17 @@ func run() -> void:
     qa._place_wall(Vector2(1300, 400))
     assert(qa.walls.size() == 4, "Cannot place a fifth wall")
     qa._advance_wall_window(6.1)
-    assert(qa.wall_window == 0.0 and qa.skill_cooldowns[3] > 0.0, "Cooldown starts when the window ends")
+    assert(qa.wall_window == 0.0 and qa.wall_cast_active and is_zero_approx(qa.skill_cooldowns[3]), "Closing the window keeps the skill active while walls remain")
+    assert(not qa._eligible(3) and not qa._place_wall(Vector2(1300, 400)))
+    var active_walls: Array = qa.walls.duplicate()
+    for i in range(active_walls.size() - 1):
+        active_walls[i]._physics_process(active_walls[i].remaining)
+    qa._advance_wall_window(0.0)
+    assert(qa.walls.size() == 1 and is_zero_approx(qa.skill_cooldowns[3]))
+    var last_wall = qa.walls[0]
+    last_wall._physics_process(last_wall.remaining)
+    qa._advance_wall_window(0.0)
+    assert(not qa.wall_cast_active and is_equal_approx(qa.skill_cooldowns[3], 12.0), "The last wall's expiration starts the full cooldown")
     print("Fire Phase 2 wall behavior passed")
     qa.queue_free()
     quit()

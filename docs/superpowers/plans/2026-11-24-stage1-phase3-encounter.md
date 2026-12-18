@@ -6,7 +6,7 @@
 
 **Architecture:** A stage-owned encounter controller owns the schedule, individual monster lifecycles and boss state. Adapt existing GameTerrainQA actor construction and effects to receive a position and Stage1 route data; bind the existing panel presentation to encounter state. Preserve Stage1QAbackup and existing QA scene behavior. Use Godot's existing scene tree and physics; no new dependency.
 
-**Design:** `C:/Users/Valhaimerd/Desktop/resources/arena-platformer-foundation/ANCIENT-FOREST-SPAWN-DESIGN.md`; parent plan `2026-11-23-stage1-solo-integration.md`. Read the monster integration playbook, forest monster guides, per-species records and Leshen records before implementing their AI/combat. Reuse actual source behavior, not guessed replacements.
+**Design:** [Ancient Forest spawn design](<C:/Users/Valhaimerd/Desktop/resources/stages/Stage 1 - Ancient Forest/ANCIENT-FOREST-SPAWN-DESIGN.md>); parent plan `2026-11-23-stage1-solo-integration.md`. Read the monster integration playbook, forest monster guides, per-species records and Leshen records before implementing their AI/combat. Reuse actual source behavior, not guessed replacements.
 
 ## Confirmed rules
 

@@ -204,12 +204,12 @@ func position_player_launcher() -> void:
     var right_edge := row_transform * Vector2(row.size.x + 10.0, 0.0)
     var local := launcher.get_global_transform_with_canvas().affine_inverse() * right_edge
     var background := launcher.get_child(0) as TextureRect
-    var button := launcher.get_node("MenuButton") as Button
+    var menu_button := launcher.get_node("MenuButton") as Button
     background.position = local
-    button.position = local
+    menu_button.position = local
     background.size = Vector2(98, 46) * 1.2
-    button.size = background.size
-    button.add_theme_font_size_override("font_size", 22)
+    menu_button.size = background.size
+    menu_button.add_theme_font_size_override("font_size", 22)
 
 func resize_canvas() -> void:
     var view := get_viewport().get_visible_rect().size

@@ -92,13 +92,14 @@
       "status": "approved_source_exported_review_required"
     },
     "rain_draw": {
-      "path": "res://assets/characters/archer/skills/RENDERED_ARCHER_BOW_RAINOFARROWS_BUNDLE_DRAW.png",
-      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Skills\\Rain of Arrows\\Bundle Draw\\RENDERED_ARCHER_BOW_RAINOFARROWS_BUNDLE_DRAW.png",
-      "sha256": "2540478a50f4c9932ebacfe0b5ff087c91a78fad19395a091d639ec806098499",
+      "path": "res://assets/characters/archer/skills/RENDERED_ARCHER_BOW_RAINOFARROWS_BUNDLE_DRAW_LIGHTING_V2.png",
+      "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Skills\\Rain of Arrows\\Bundle Draw\\RENDERED_ARCHER_BOW_RAINOFARROWS_BUNDLE_DRAW_LIGHTING_V2.png",
+      "sha256": "546ebb32ded054bf85b70320da47e06cdf75c9601e595b5516900f50f907d482",
       "frames": 8,
       "fps": 10,
       "loop": false,
-      "status": "approved_source_exported_review_required"
+      "status": "exact_native_and_preview_user_approved",
+      "source_record": "selected_revisions.bundle_draw"
     },
     "rain_fire": {
       "path": "res://assets/characters/archer/skills/RENDERED_ARCHER_BOW_RAINOFARROWS_BUNDLE_FIRING.png",

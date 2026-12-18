@@ -2,6 +2,7 @@ extends CanvasLayer
 
 const UI_SETTINGS = preload("res://scripts/ui/ui_settings.gd")
 const CLASS_CATALOG = preload("res://scripts/character_catalog.gd")
+const BASE_STATS = preload("res://scripts/character_base_stats.gd")
 const CANVAS := Vector2(1280, 720)
 const ACTION_SIZE := Vector2(78, 78)
 const BASE_SKILL_SIZE := ACTION_SIZE * 1.3 * 0.9
@@ -27,6 +28,7 @@ const HUD_PATH := "res://assets/ui/hud/"
 const ICON_PATH := "res://assets/ui/phase2/"
 const ACTIVE_SKILL_TINT := Color(0.65, 0.65, 0.65)
 const COOLDOWN_TINT := Color(0.48, 0.48, 0.48)
+const SKILL_CANCEL_OVERLAY := Color(0.96, 0.18, 0.20, 0.55)
 const LAN_LATENCY := preload("res://scripts/multiplayer/lan_latency.gd")
 const LATENCY_INSET := 8.0
 
@@ -44,6 +46,7 @@ var slots: Array[Dictionary] = []
 var buttons: Dictionary = {}
 var owners: Dictionary = {}
 var claimed: Dictionary = {}
+var skill_positions: Dictionary = {}
 var left_camera_pan_area := Rect2()
 var pan_origin := Vector2.ZERO
 var camera_pan_scale := 1.0
@@ -61,7 +64,7 @@ var progress_hold_action := ""
 var progress_waiting_for_release := false
 var qa: Node
 var party_status: Control
-var party_portraits: Array[Texture2D] = []
+var party_portraits := {}
 const PLAYER_STATUS := preload("res://scripts/player_status_icons.gd")
 var active_status_effects: Array = []
 
@@ -92,23 +95,6 @@ func _ready() -> void:
 		party_status = preload("res://scripts/ui/party_status_display.gd").new()
 		party_status.row_width_factor = 1.2
 		hud.add_child(party_status)
-		var crop_origins: Array = CLASS_CATALOG.PORTRAIT_CROP_ORIGINS
-		if qa.stage_character_index >= 0:
-			party_portraits.resize(qa.NAMES.size())
-			var frame := qa.current.sprite_frames.get_frame_texture("idle", 0) as AtlasTexture
-			var crop := AtlasTexture.new()
-			crop.atlas = frame.atlas
-			crop.region = Rect2(frame.region.position + crop_origins[qa.selected], Vector2(32, 32))
-			party_portraits[qa.selected] = crop
-		else:
-			var body: Dictionary = CLASS_CATALOG.MANIFEST.read(CLASS_CATALOG.BODY_MANIFEST)
-			for i in CLASS_CATALOG.IDS.size():
-				var frames := CLASS_CATALOG.idle_preview(i, body)
-				var frame := frames.get_frame_texture("idle", 0) as AtlasTexture
-				var crop := AtlasTexture.new()
-				crop.atlas = frame.atlas
-				crop.region = Rect2(frame.region.position + crop_origins[i], Vector2(32, 32))
-				party_portraits.append(crop)
 	charge_bar = preload("res://scripts/ui/skill_progress_bar.gd").new()
 	hud.add_child(charge_bar)
 	charge_track = charge_bar.track
@@ -125,7 +111,7 @@ func _ready() -> void:
 	var button_step := SKILL_SIZE + Vector2.ONE * SLOT_GAP
 	var upper_left := Vector2((ATTACK_SIZE - SKILL_SIZE.x - button_step.x) / 2.0, -button_step.y)
 	var weapon_pos := Vector2(minf(0.0, upper_left.x) - button_step.x, ATTACK_SIZE - SKILL_SIZE.y + LOWER_ROW_OVERHANG)
-	var skill_positions := [
+	var slot_positions := [
 		weapon_pos,
 		weapon_pos - Vector2(0, button_step.y),
 		upper_left,
@@ -142,7 +128,7 @@ func _ready() -> void:
 	_button("dash", right_controls, weapon_pos - Vector2(button_step.x, 0), ICON_PATH + "Dash and Revival Icons/Dash.png", "DASH", SKILL_SIZE)
 	var paths := ["Whirlwind.png", "Throw Weapon.png", "Wild Charge.png", "Berserker.png"]
 	for i in range(4):
-		_button("skill" + str(i), right_controls, skill_positions[i], ICON_PATH + "Warrior/" + paths[i], "", SKILL_SIZE)
+		_button("skill" + str(i), right_controls, slot_positions[i], ICON_PATH + "Warrior/" + paths[i], "", SKILL_SIZE, true)
 		slots.append(buttons["skill" + str(i)])
 	cancel_control = Control.new()
 	cancel_control.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -218,10 +204,19 @@ func _joystick(key: String, pos: Vector2, dimension := 170.0) -> void:
 	if key == "attack":
 		_label(parent, "ATK", pos + Vector2((dimension - 60) / 2.0, dimension - 48), Vector2(60, 23), 15)
 
-func _button(key: String, parent: Control, pos: Vector2, path: String, caption: String, dimensions := ACTION_SIZE) -> void:
+func _button(key: String, parent: Control, pos: Vector2, path: String, caption: String, dimensions := ACTION_SIZE, skill := false) -> void:
 	var margin := 9.0 * dimensions.x / ACTION_SIZE.x
 	var frame := _picture(parent, _art("Action Control Frame Source.png", Rect2(158, 165, 938, 922)), pos, dimensions)
 	var icon := _picture(parent, load(path) as Texture2D, pos + Vector2.ONE * margin, dimensions - Vector2.ONE * margin * 2.0)
+	var cancel_overlay: ColorRect
+	if skill:
+		cancel_overlay = ColorRect.new()
+		cancel_overlay.color = SKILL_CANCEL_OVERLAY
+		cancel_overlay.position = icon.position
+		cancel_overlay.size = icon.size
+		cancel_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cancel_overlay.hide()
+		parent.add_child(cancel_overlay)
 	var highlight := Panel.new()
 	highlight.position = pos
 	highlight.size = dimensions
@@ -237,6 +232,8 @@ func _button(key: String, parent: Control, pos: Vector2, path: String, caption: 
 	if not caption.is_empty():
 		_label(parent, caption, pos + Vector2(0, -23), Vector2(dimensions.x, 20), 15)
 	buttons[key] = {"frame": frame, "icon": icon, "timer": timer, "highlight": highlight}
+	if skill:
+		buttons[key].cancel_overlay = cancel_overlay
 
 func _start_skill_progress(icon_path: String, hold_action: String) -> void:
 	progress_hold_action = hold_action
@@ -260,9 +257,9 @@ static func viewport_safe_rect(view: Rect2) -> Rect2:
 		var area := DisplayServer.get_display_safe_area()
 		var window_size := Vector2(DisplayServer.window_get_size())
 		if area.has_area() and window_size.x > 0.0 and window_size.y > 0.0:
-			var offset := Vector2(area.position - DisplayServer.window_get_position())
+			var safe_area_offset := Vector2(area.position - DisplayServer.window_get_position())
 			var ratio := view.size / window_size
-			var bounded := view.intersection(Rect2(view.position + offset * ratio, Vector2(area.size) * ratio))
+			var bounded := view.intersection(Rect2(view.position + safe_area_offset * ratio, Vector2(area.size) * ratio))
 			if bounded.has_area():
 				return bounded
 	return view
@@ -302,8 +299,8 @@ func _apply_layout(view: Rect2, safe: Rect2) -> void:
 	var preferred_left := reference_left + (MOVE_CENTER.x - extra * 0.4 - MOVE_SIZE * 0.5) * auto_scale
 	var side_room := maxf(0.0, safe_hud.size.x - MOVE_SIZE - cluster.size.x - SLOT_GAP)
 	var min_right_gap := minf(RIGHT_MIN_MARGIN * auto_scale / factor, side_room)
-	var offset := RIGHT_MARGIN_OFFSET * auto_scale / factor
-	var max_side_gap := minf(side_room - min_right_gap, (side_room + offset) / 2.0)
+	var right_margin_offset := RIGHT_MARGIN_OFFSET * auto_scale / factor
+	var max_side_gap := minf(side_room - min_right_gap, (side_room + right_margin_offset) / 2.0)
 	var side_gap := clampf((preferred_left - safe.position.x) / factor, minf(MOVE_MIN_MARGIN.x * auto_scale / factor, max_side_gap), max_side_gap)
 	var max_bottom_gap := maxf(0.0, safe_hud.size.y - MOVE_SIZE)
 	var preferred_bottom := (CANVAS.y - MOVE_CENTER.y - MOVE_SIZE * 0.5) * auto_scale / factor
@@ -312,7 +309,7 @@ func _apply_layout(view: Rect2, safe: Rect2) -> void:
 	var pan_area := LEFT_CAMERA_PAN_AREA
 	pan_area.size.y = maxf(0.0, minf(pan_area.end.y, bases.move.position.y) - pan_area.position.y)
 	left_camera_pan_area = pan_area.intersection(safe_hud)
-	var right_gap := maxf(min_right_gap, side_gap - offset)
+	var right_gap := maxf(min_right_gap, side_gap - right_margin_offset)
 	var max_combat_bottom_gap := maxf(0.0, safe_hud.size.y - cluster.size.y)
 	var min_combat_bottom_gap := minf(ATTACK_MIN_BOTTOM_MARGIN - LOWER_ROW_OVERHANG, max_combat_bottom_gap)
 	var combat_bottom_gap := clampf(bottom_gap + ATTACK_BOTTOM_OFFSET - LOWER_ROW_OVERHANG, min_combat_bottom_gap, max_combat_bottom_gap)
@@ -362,6 +359,19 @@ func _update_latency() -> void:
 func _cancel_hit_rect() -> Rect2:
 	return Rect2(CANCEL_FRAME.position + cancel_control.position, CANCEL_FRAME.size)
 
+func _points_at_cancel(point: Vector2) -> bool:
+	return cancel_control.is_visible_in_tree() and _cancel_hit_rect().has_point(point)
+
+func _refresh_cancel_hover() -> void:
+	var mask := 0
+	if not is_instance_valid(qa.lan_match) or not qa.lan_match.gameplay_input_blocked():
+		for id in skill_positions:
+			if _points_at_cancel(skill_positions[id]):
+				mask |= 1 << int(String(owners[id]).trim_prefix("skill"))
+	qa.skill_cancel_hover_mask = mask
+	for i in range(slots.size()):
+		slots[i].cancel_overlay.visible = (mask & (1 << i)) != 0
+
 func _skill_in_use(slot: int) -> bool:
 	var action: String = qa.transition
 	if qa.recovery_cooldown_slot == slot or (action.begins_with("rogue_") and qa.active_slot == slot):
@@ -375,13 +385,17 @@ func _skill_in_use(slot: int) -> bool:
 		[0, 2]:
 			return action == "skill_wild" or qa.wild_left > 0.0
 		[0, 3]:
-			return action in ["skill_berserk_start", "skill_berserk_loop"] or qa.berserk_left > 0.0
+			return action == "skill_berserk" or qa.berserk_left > 0.0
 		[2, 1]:
 			return qa.prepared_arrows > 0 and qa.power_remaining > 0.0
+		[3, 2]:
+			return qa.oath_cast_active
 		[3, 3]:
 			return qa.banner_remaining > 0.0
 		[4, 3]:
 			return qa.barrier_left > 0.0
+		[5, 3]:
+			return qa.wall_cast_active
 		[6, 3]:
 			return qa.blizzard_active
 		[7, 3]:
@@ -390,6 +404,11 @@ func _skill_in_use(slot: int) -> bool:
 
 func _process(_delta: float) -> void:
 	refresh_presentation()
+
+func _party_portrait(index: int) -> Texture2D:
+	if not party_portraits.has(index):
+		party_portraits[index] = CLASS_CATALOG.default_portrait(index, {"classes": qa.catalog})
+	return party_portraits[index]
 
 func refresh_presentation() -> void:
 	if is_instance_valid(dash_guide) and dash_guide.visible and is_instance_valid(qa.body):
@@ -403,7 +422,7 @@ func refresh_presentation() -> void:
 	if is_instance_valid(party_status):
 		var player_state: String = "alive" if qa.mode in ["alive", "reviving"] else ("dead" if qa.mode == "ghost" else "downed")
 		var selected_class: int = clampi(qa.selected, 0, CLASS_CATALOG.IDS.size() - 1)
-		var player_data := {"name": CLASS_CATALOG.NAMES[selected_class] + " (you)", "health": qa.test_health, "max_health": qa.max_health, "state": player_state, "portrait": party_portraits[selected_class]}
+		var player_data := {"name": CLASS_CATALOG.NAMES[selected_class] + " (you)", "health": qa.test_health, "max_health": qa.max_health, "state": player_state, "portrait": _party_portrait(selected_class)}
 		if is_instance_valid(qa.lan_match):
 			var member: Dictionary = qa.lan_match.players.get(qa.lan_match.local_id, {})
 			if not member.is_empty():
@@ -419,18 +438,27 @@ func refresh_presentation() -> void:
 			for i in range(3):
 				var teammate: Dictionary = teammates[i] if i < teammates.size() else {}
 				if not teammate.is_empty():
-					teammate["portrait"] = party_portraits[teammate["class"]]
+					teammate["portrait"] = _party_portrait(teammate["class"])
 				party_status.set_party(i + 1, teammate)
+		elif qa.qa_use_skill_arena_shortcuts:
+			for index in range(2):
+				var ally = test_ally if index == 0 else qa.get_node_or_null("TestAlly2")
+				if is_instance_valid(ally):
+					party_status.set_party(index + 1, {
+						"name": ally.display_name, "health": ally.health, "max_health": ally.max_health,
+						"state": "alive" if ally.alive else "downed",
+						"shield": ally.shield_hp if selected_class == 4 else 0.0,
+					})
 		else:
-			party_status.set_party(1, {"name": "Rogue (test ally)", "state": "downed" if test_ally.downed else "alive", "portrait": party_portraits[1]} if test_ally else {})
+			party_status.set_party(1, {"name": "Rogue (test ally)", "state": "downed" if test_ally.downed else "alive", "portrait": _party_portrait(1)} if test_ally else {})
 		var received: Dictionary = qa.lan_match.local_status_effects(qa) if is_instance_valid(qa.lan_match) else PLAYER_STATUS.collect(qa, [qa])
 		active_status_effects = PLAYER_STATUS.describe(received)
 		if selected_class == 0 and qa.wild_left > 0.0:
-			active_status_effects.append({"id": "wild_charge", "name": "Wild Charge", "description": "Increases movement speed and defenses.", "icon": ICON_PATH + "Warrior/Wild Charge.png", "seconds": qa.wild_left})
+			active_status_effects.append({"id": "wild_charge", "name": "Wild Charge", "description": "Increases movement speed and grants +%d Armor." % BASE_STATS.WILD_CHARGE_ARMOR_BONUS, "icon": ICON_PATH + "Warrior/Wild Charge.png", "seconds": qa.wild_left})
 		if selected_class == 0 and qa.berserk_left > 0.0:
 			active_status_effects.append({"id": "berserker", "name": "Berserker", "description": "Increases attack speed and melee damage. Adds 1 HP to eligible hit heals.", "icon": ICON_PATH + "Warrior/Berserker.png", "seconds": qa.berserk_left})
 		if selected_class == 0 and qa.passive_stacks > 0:
-			active_status_effects.append({"id": "killing_spree", "name": "Killing Spree", "description": "Eligible hits build damage stacks and heal 1 HP per attack, up to once every 0.1 s.", "icon": ICON_PATH + "Warrior/Killing Spree.png", "seconds": qa.passive_stack_left, "stacks": qa.passive_stacks})
+			active_status_effects.append({"id": "killing_spree", "name": "Killing Spree", "description": "Eligible hits build damage stks and heal 1 HP per attack, up to once every 0.1 s.", "icon": ICON_PATH + "Warrior/Killing Spree.png", "seconds": qa.passive_stack_left, "stacks": qa.passive_stacks})
 		if selected_class == 2 and qa.rhythm_stacks > 0:
 			active_status_effects.append({"id": "rhythm", "name": "Rhythm", "description": "Speeds up bow draw, charge, Barrage and Rain of Arrows.", "icon": ICON_PATH + "Archer/Rhythm.png", "seconds": qa.rhythm_left, "stacks": qa.rhythm_stacks})
 		if selected_class == 2 and qa.prepared_arrows > 0 and qa.power_remaining > 0.0:
@@ -446,10 +474,15 @@ func refresh_presentation() -> void:
 		progress_waiting_for_release = false
 		charge_bar.finish_progress(1.0, true)
 	status.text = qa.get_qa_status()
+	if qa.qa_class_selection_managed:
+		status.text += "\nP Character Selection"
+	if qa.qa_use_skill_arena_shortcuts:
+		status.text += " • - Damage allies • = Heal allies"
 	revive_group.visible = qa.can_revive_ally()
 	cancel_control.visible = qa.can_cancel_skill()
+	_refresh_cancel_hover()
 	var dash_remaining: float = qa.dash_cooldown_remaining()
-	buttons.dash.timer.text = "%.1fs" % dash_remaining if dash_remaining > 0.0 else ""
+	buttons.dash.timer.text = "%ds" % ceili(dash_remaining) if dash_remaining > 0.0 else ""
 	buttons.dash.icon.modulate = COOLDOWN_TINT if dash_remaining > 0.0 else Color.WHITE
 	for i in range(slots.size()):
 		var remaining: float = qa.skill_cooldowns[i]
@@ -457,7 +490,7 @@ func refresh_presentation() -> void:
 		var cooling_down := remaining > 0.0
 		var held: bool = not cooling_down and qa.mode == "alive" and not qa.previewing and Input.is_action_pressed(SLOT_ACTIONS[i])
 		slots[i].highlight.visible = in_use or held
-		slots[i].timer.text = "%.1fs" % remaining if cooling_down and not in_use else ""
+		slots[i].timer.text = "%ds" % ceili(remaining) if cooling_down and not in_use else ""
 		var tint := Color.WHITE
 		if in_use:
 			tint = ACTIVE_SKILL_TINT
@@ -476,7 +509,7 @@ func refresh_presentation() -> void:
 func begin_pointer(id: int, point: Vector2) -> void:
 	if owners.has(id):
 		return
-	if cancel_control.visible and _cancel_hit_rect().has_point(point):
+	if _points_at_cancel(point):
 		_cancel_skill_input()
 		return
 	for key in ["move", "attack"]:
@@ -506,6 +539,8 @@ func begin_pointer(id: int, point: Vector2) -> void:
 			if key == "skill1":
 				aim_origin = point
 				qa.set_pointer_aim(Vector2.ZERO)
+			if key.begins_with("skill"):
+				skill_positions[id] = point
 			Input.action_press(_action_for(key))
 			return
 	if (_player_camera_pan_available() or qa.get_parent().has_method("set_camera_pan")) and not claimed.has("camera_pan") and _camera_pan_hit(point):
@@ -530,11 +565,11 @@ func _camera_pan_hit(point: Vector2) -> bool:
 func _player_camera_pan_available() -> bool:
 	return qa.has_method("set_camera_pan") and (not "stage_character_index" in qa or qa.stage_character_index >= 0 or qa.has_method("_update_perception"))
 
-func _set_camera_pan(offset: Vector2, active: bool) -> void:
+func _set_camera_pan(pan_offset: Vector2, active: bool) -> void:
 	if _player_camera_pan_available():
-		qa.set_camera_pan(offset, active)
+		qa.set_camera_pan(pan_offset, active)
 	elif qa.get_parent().has_method("set_camera_pan"):
-		qa.get_parent().set_camera_pan(offset, active)
+		qa.get_parent().set_camera_pan(pan_offset, active)
 
 func move_pointer(id: int, point: Vector2) -> void:
 	if not owners.has(id):
@@ -556,8 +591,11 @@ func move_pointer(id: int, point: Vector2) -> void:
 			_set_axis_actions(direction)
 		else:
 			_update_attack_pointer(drag, radius)
-	elif key == "skill1":
-		qa.set_pointer_aim(point - aim_origin)
+	elif key.begins_with("skill"):
+		skill_positions[id] = point
+		if not _points_at_cancel(point):
+			_update_skill_pointer(id, point, int(key.trim_prefix("skill")))
+		_refresh_cancel_hover()
 	elif key == "dash":
 		var dx := point.x - dash_origin.x
 		qa.dash_pointer_direction = signf(dx) if absf(dx) > 12.0 else 0.0
@@ -565,12 +603,18 @@ func move_pointer(id: int, point: Vector2) -> void:
 func _update_attack_pointer(drag: Vector2, radius: float) -> void:
 	qa.set_attack_aim(drag / radius)
 
+func _update_skill_pointer(_id: int, point: Vector2, slot: int) -> void:
+	if slot == 1:
+		qa.set_pointer_aim(point - aim_origin)
+
 func end_pointer(id: int, point: Vector2) -> void:
 	if not owners.has(id):
 		return
 	var key: String = owners[id]
 	owners.erase(id)
 	claimed.erase(key)
+	if skill_positions.erase(id):
+		_refresh_cancel_hover()
 	if key == "camera_pan":
 		_set_camera_pan(Vector2.ZERO, false)
 		return
@@ -592,7 +636,7 @@ func end_pointer(id: int, point: Vector2) -> void:
 			Input.action_release("qa_attack")
 			qa.set_attack_aim(Vector2.ZERO)
 	else:
-		if key.begins_with("skill") and cancel_control.visible and _cancel_hit_rect().has_point(point):
+		if key.begins_with("skill") and _points_at_cancel(point):
 			_cancel_skill_input(int(key.trim_prefix("skill")))
 		Input.action_release(_action_for(key))
 

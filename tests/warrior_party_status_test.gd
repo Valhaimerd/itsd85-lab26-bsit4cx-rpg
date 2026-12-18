@@ -3,6 +3,14 @@ extends SceneTree
 func _initialize() -> void:
     run.call_deferred()
 
+func hold_first_status(hud, touch: InputEventScreenTouch) -> void:
+    var display = hud.party_status
+    var slot: Control = display.status_slots[0].frame
+    touch.position = slot.get_global_transform_with_canvas() * (slot.size / 2.0)
+    touch.pressed = true
+    hud._input(touch)
+    assert(display.detail_panel.visible)
+
 func run() -> void:
     var scene: Node = load("res://tests/fixtures/class_qa/WarriorSkillQA.tscn").instantiate()
     root.add_child(scene)
@@ -31,7 +39,10 @@ func run() -> void:
     assert(display.party_rows[0].health.color == Color("355d38"))
     assert(is_equal_approx(display.party_rows[0].health.size.x, (display.party_rows[0].track.size.x - 4.0) * (40.0 / scene.max_health)))
     assert(Rect2(Vector2.ZERO, display.party_rows[0].track.size).encloses(display.party_rows[0].health.get_rect()))
-    assert(display.party_rows[0].portrait.texture != null and display.party_rows[1].portrait.texture != null)
+    var warrior := display.party_rows[0].portrait.texture as AtlasTexture
+    var rogue := display.party_rows[1].portrait.texture as AtlasTexture
+    assert(warrior.atlas.resource_path == scene.catalog.Warrior.default_portrait.path)
+    assert(rogue.atlas.resource_path == scene.catalog.Rogue.default_portrait.path)
     assert(display.party_rows[0].value.get_parent() == display.party_rows[0].track)
     assert(display.party_rows[0].shield.get_parent() == display.party_rows[0].track)
     assert(display.party_rows[0].value.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER)
@@ -49,11 +60,9 @@ func run() -> void:
     assert(display.status_slots[0].label.get_theme_font_size("font_size") == 16)
     var touch := InputEventScreenTouch.new()
     touch.index = 12
-    touch.pressed = true
-    touch.position = display.status_slots[0].frame.get_global_transform_with_canvas() * (display.status_slots[0].frame.size / 2.0)
-    hud._input(touch)
+    hold_first_status(hud, touch)
     assert(display.detail_panel.visible and display.detail_title.text == "Wild Charge")
-    assert(display.detail_icon.texture != null and display.detail_time.text == "2.4s")
+    assert(display.detail_icon.texture != null and display.detail_time.text == "3s")
     assert(is_equal_approx(display.detail_panel.size.x, 350.0))
     assert(display.detail_title.get_theme_font_size("font_size") == 20)
     assert(display.detail_body.get_theme_font_size("font_size") == 17)
@@ -75,7 +84,7 @@ func run() -> void:
     assert(popup.end.x < display.status_slots[1].frame.get_global_rect().position.x)
     scene.wild_left = 1.8
     hud._process(0.0)
-    assert(display.status_slots[0].label.text == "2s" and display.detail_time.text == "1.8s")
+    assert(display.status_slots[0].label.text == "2s" and display.detail_time.text == "2s")
     var wave: CanvasLayer = scene.get_node("EncounterQA")
     var view := root.get_visible_rect()
     var narrower_view := Rect2(0, 0, 1280, 720)
@@ -83,12 +92,15 @@ func run() -> void:
     wave.panel.position.x = (narrower_view.size.x - wave.panel.size.x) * 0.5
     wave.show()
     hud._process(0.0)
+    # A layout change releases the previous touch. Check the popup at the new slot.
+    hold_first_status(hud, touch)
     assert(not display.detail_panel.get_global_rect().intersects(wave.panel.get_global_rect()),
         "The wide details card must clear the encounter banner.")
     var inset_view := Rect2(0, 0, 1343, 720)
     var safe := Rect2(68, 36, 1206, 630)
     hud._apply_layout(inset_view, safe)
     hud._process(0.0)
+    hold_first_status(hud, touch)
     assert(safe.encloses(display.party_rows[0].row.get_global_rect()), "The health row must honor the top and left insets.")
     assert(safe.encloses(display.status_slots[0].frame.get_global_rect()), "The status strip must honor the top and right insets.")
     assert(safe.encloses(display.detail_panel.get_global_rect()), "The held status detail must stay inside the safe area.")
@@ -102,6 +114,7 @@ func run() -> void:
         assert(root.size == resolution)
         scene.wild_left = 1.8
         hud._process(0.0)
+        hold_first_status(hud, touch)
         var resized := root.get_visible_rect()
         var factor: float = hud.canvas.scale.x
         var health_bounds: Rect2 = display.party_rows[0].row.get_global_rect()
@@ -116,7 +129,7 @@ func run() -> void:
     await process_frame
     await process_frame
     hud._process(0.0)
-    touch.position = display.status_slots[0].frame.get_global_transform_with_canvas() * (display.status_slots[0].frame.size / 2.0)
+    hold_first_status(hud, touch)
     touch.pressed = false
     hud._input(touch)
     assert(not display.detail_panel.visible)
@@ -136,6 +149,7 @@ func run() -> void:
     assert(not display.party_rows[0].health.visible)
     assert(not display.status_slots[0].frame.visible)
     display.set_party(0, {"name": "QA", "health": 100.0, "max_health": 100.0, "shield": 34.0})
+    assert(display.party_rows[0].portrait.texture == null)
     assert(display.party_rows[0].value.text == "100 / 100 + 34")
     assert(display.party_rows[0].shield.visible and is_equal_approx(display.party_rows[0].shield.size.x, (display.party_rows[0].track.size.x - 4.0) * 0.34))
     assert(is_equal_approx(display.party_rows[0].shield.position.x + display.party_rows[0].shield.size.x, display.party_rows[0].track.size.x - 2.0))
@@ -168,7 +182,7 @@ func run() -> void:
         assert(root.get_visible_rect().grow(0.01).encloses(slot.frame.get_global_rect()))
     display.begin_status_hold(15, touch.position, debuffs)
     assert(display.detail_panel.visible and display.detail_title.text == "Root")
-    assert(display.detail_time.text == "1.2s" and display.detail_icon.texture != null)
+    assert(display.detail_time.text == "2s" and display.detail_icon.texture != null)
     display.end_status_hold(15)
     display.set_effects([])
     assert(not display.status_slots[0].frame.visible)

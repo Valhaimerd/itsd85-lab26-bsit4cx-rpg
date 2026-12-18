@@ -1,6 +1,6 @@
 extends SceneTree
 
-const STAGE := preload("res://scenes/stages/ancient_forest/Stage1QA.tscn")
+const STAGE := preload("res://scenes/stages/Stage1/Stage1QA.tscn")
 const ENCOUNTER := preload("res://scripts/stages/ancient_forest/stage1_encounter.gd")
 const LAN_MATCH := preload("res://scripts/multiplayer/lan_match.gd")
 
@@ -180,7 +180,7 @@ func verify_pursuit(stage: Node, encounter: Node, actor: Node) -> void:
     assert(encounter.pursuit_points == [start] and not audio.wave_active.playing)
     var teammate: Node = stage.create_party_actor(0, false, null, 2)
     var teammate_start: Vector2 = teammate.body.global_position
-    encounter._sample_pursuit([actor, teammate])
+    encounter.pursuit.sample([actor, teammate])
     assert(encounter.pursuit_points.size() == 2)
     actor.untargetable_left = 1.0
     encounter._advance_pursuit(0.1, [actor, teammate])

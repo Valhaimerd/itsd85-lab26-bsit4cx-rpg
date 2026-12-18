@@ -81,7 +81,7 @@ func _advance_attack(delta: float) -> void:
             var player_rect := Rect2(c.global_position-size*0.5,size)
             if not (area.intersects(player_rect,true) or hand.intersects(player_rect,true)) or not _sweep_clear(c.global_position): continue
             sweep_hits[actor.get_instance_id()] = true
-            preload("res://scripts/stage_damage.gd").apply(actor, 14.0, true)
+            if not preload("res://scripts/stage_damage.gd").try_hit(actor, 14.0, true): continue
             var root_status := actor.get_node_or_null("MossRoot")
             if root_status and actor.mode == "alive": root_status.apply_root()
             audio.play_cue("8_impact",actor.body)

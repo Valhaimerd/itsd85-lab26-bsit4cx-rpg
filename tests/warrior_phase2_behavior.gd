@@ -90,8 +90,10 @@ func run() -> void:
             check(child.scale.is_equal_approx(Vector2(2.4, 2.4)), "Berserker pulse should be 1.2 times larger")
     check(pulse_found, "Berserker completion pulse should be visible")
     check(scene.current.scale.is_equal_approx(Vector2(2, 2)), "Berserker must not enlarge Warrior")
+    var before_berserk_hit: float = scene.test_health
     scene.take_test_damage(20.0)
-    check(absf(scene.test_health - 74.0) < 0.1, "Berserker's QA incoming-damage modifier should apply")
+    check(is_equal_approx(scene.test_health, before_berserk_hit - 24.0),
+        "Berserker increases the incoming hit before Armor applies")
 
     enemy.reset_fixture()
     scene.body.global_position = Vector2(610, 560)
@@ -101,7 +103,7 @@ func run() -> void:
     Input.action_press("qa_attack")
     await pause_for(1.7)
     Input.action_release("qa_attack")
-    check(enemy.hits >= 2 and scene.passive_stacks > 0 and scene.test_health > 74.0, "Held melee should repeat and trigger the passive test fixture")
+    check(enemy.hits >= 2 and scene.passive_stacks > 0 and scene.test_health > before_berserk_hit - 24.0, "Held melee should repeat and trigger the passive test fixture")
     await pause_for(0.8)
     scene.berserk_left = 0.01
     await pause_for(0.1)

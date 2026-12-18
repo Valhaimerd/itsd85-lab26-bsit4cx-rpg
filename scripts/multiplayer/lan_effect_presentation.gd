@@ -33,6 +33,9 @@ static func apply(visual: Node2D, appearance: Array, caster: Node) -> void:
         sprite.texture = load(appearance[0]) as Texture2D
     sprite.region_rect = appearance[1]
     sprite.region_enabled = sprite.region_rect.has_area()
+    var smooth := appearance.size() > 11 and bool(appearance[11])
+    sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if smooth else CanvasItem.TEXTURE_FILTER_NEAREST
+    sprite.region_filter_clip_enabled = smooth
     sprite.scale = appearance[2]
     sprite.rotation = appearance[3]
     sprite.flip_h = appearance[4]

@@ -2,6 +2,7 @@ extends "res://scripts/characters/rogue/rogue_skill_qa.gd"
 
 const FIRE_RANGE := 720.0
 const METEOR_RADIUS := 130.0
+const METEOR_SPACING := 65.0
 const FIREBALL_RADIUS := 48.0
 const FIREBALL_IMPACT_PEAK_WIDTH := 38.0
 const BREATH_RANGE := 360.0
@@ -12,9 +13,16 @@ const BREATH_TICK_INTERVAL := 0.25
 const METEOR_EXPLOSION_PEAK_WIDTH := 48.0
 const FIRE_PREP := 0.8
 const FIRE_RECOVERY := 0.45
+const WALL_COOLDOWN := 12.0
 const FIRE_EFFECT := preload("res://scripts/fire_test_effect.gd")
+const AREA_PROJECTILE_TERRAIN := preload("res://scripts/area_projectile_terrain.gd")
+const BURN_SOURCES := &"fire_mage_burn_sources"
+
+@export var scorching_flames_equipped := true
+
 var wall_window := 0.0
 var wall_remaining := 0
+var wall_cast_active := false
 var walls: Array[Node] = []
 var fire_fx: AnimatedSprite2D
 var fire_target := Vector2.ZERO
@@ -35,10 +43,15 @@ func _ready() -> void:
 	indicator_material.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	material = indicator_material
 	super._ready()
+	add_to_group(BURN_SOURCES)
 	var data: Dictionary = CLASS_CATALOG.skill_manifest(&"fire_mage")
 	skill_assets = data.assets
 	skill_icons = data.icons
 	select_character(5)
+	var body_palette := ShaderMaterial.new()
+	body_palette.shader = preload("res://scripts/characters/fire_mage/fire_mage_body_palette.gdshader")
+	current.material = body_palette
+	current.light_mask = preload("res://scripts/world_light_layers.gd").FIRE_MAGE_BODY
 	body.position = Vector2(410, 560)
 	for i in range(NAMES.size()):
 		if sprites[i] != null:
@@ -51,6 +64,10 @@ func _ready() -> void:
 	aim_pointer.z_index = 0
 	aim_pointer.queue_redraw()
 	skill_note = "Fire Mage QA: temporary values"
+
+func _exit_tree() -> void:
+	_clear_burning()
+	super._exit_tree()
 
 func _input(event: InputEvent) -> void:
 	if stage_character_index >= 0:
@@ -77,6 +94,7 @@ func _input(event: InputEvent) -> void:
 			class_audio.stop_cue(cue)
 		wall_window = 0.0
 		wall_remaining = 0
+		wall_cast_active = false
 		skill_cooldowns = [0.0, 0.0, 0.0, 0.0]
 		meteor_jobs.clear()
 		for wall in walls.duplicate():
@@ -88,10 +106,7 @@ func _input(event: InputEvent) -> void:
 				child.queue_free()
 			elif child.is_in_group("fire_breath_particles"):
 				child.queue_free()
-		for status in fire_status.values():
-			if is_instance_valid(status.fx):
-				status.fx.queue_free()
-		fire_status.clear()
+		_clear_burning()
 		blocked_test_projectiles = 0
 	super._input(event)
 
@@ -125,9 +140,8 @@ func _release_daggers(_aim: Vector2) -> void:
 	var motion := _play_effect_at("basic_motion", body.global_position + Vector2(facing * 32, -52))
 	motion.scale *= 1.5
 	for enemy in get_tree().get_nodes_in_group("rogue_test_enemies"):
-		var diff: Vector2 = enemy.global_position - body.global_position
-		var visible: bool = not enemy.has_method("_clear_line") or enemy._clear_line(body.global_position + Vector2(0, -30))
-		if visible and preload("res://scripts/class_hit_knockback.gd").overlaps(body, enemy, facing, 20, 80, -60, 0) and _deal_enemy_hit(enemy, BASE_STATS.PHYSICAL_DAMAGE[selected]):
+		var enemy_visible: bool = not enemy.has_method("_clear_line") or enemy._clear_line(body.global_position + Vector2(0, -30))
+		if enemy_visible and preload("res://scripts/class_hit_knockback.gd").overlaps(body, enemy, facing, 20, 80, -60, 0) and _combat_hit(enemy, BASE_STATS.PHYSICAL_DAMAGE[selected]):
 			preload("res://scripts/class_hit_knockback.gd").push(enemy, facing, BASE_STATS.STAFF_STRIKE_KNOCKBACK)
 			_class_cue("staff_hit", enemy.global_position)
 			var impact := _play_effect_at("basic_impact", enemy.global_position + Vector2(0, -48))
@@ -159,18 +173,19 @@ func _get_move_speed() -> float:
 	return super._get_move_speed() * (slow.multiplier() if slow else 1.0)
 
 func _advance_wall_window(delta: float) -> void:
-	if wall_window <= 0.0:
-		return
-	wall_window = maxf(0.0, wall_window - delta)
-	if wall_window == 0.0:
-		wall_remaining = 0
-		skill_cooldowns[3] = 12.0
-		if active_slot == 3 and fast_wall:
-			cancel_skill()
+	if wall_window > 0.0:
+		wall_window = maxf(0.0, wall_window - delta)
+		if wall_window == 0.0:
+			wall_remaining = 0
+			if active_slot == 3 and fast_wall:
+				cancel_skill()
+	if wall_cast_active and wall_window == 0.0 and walls.is_empty():
+		wall_cast_active = false
+		skill_cooldowns[3] = WALL_COOLDOWN
 
 func _eligible(slot: int) -> bool:
-	if slot == 3 and wall_window > 0.0:
-		return wall_remaining > 0 and mode == "alive" and not previewing and not crouched and not _control_pressed("qa_crouch") and body.is_on_floor()
+	if slot == 3 and wall_cast_active:
+		return wall_window > 0.0 and wall_remaining > 0 and mode == "alive" and not previewing and not crouched and not _control_pressed("qa_crouch") and body.is_on_floor()
 	return super._eligible(slot)
 
 func _handle_skill_input(delta: float) -> void:
@@ -248,10 +263,10 @@ func _begin_fire(slot: int) -> void:
 	skill_note = "Preparing " + ["Fireball", "Fire Breath", "Meteor", "Wall of Flames"][slot]
 
 func _release_fire(slot: int) -> void:
-	var ready := fast_wall or skill_time >= skill_duration
+	var cast_ready := fast_wall or skill_time >= skill_duration
 	if not fast_wall:
-		skill_progress_finished.emit(minf(skill_time / FIRE_PREP, 1.0), ready)
-	if not ready or (slot in [2, 3] and not fire_target_valid):
+		skill_progress_finished.emit(minf(skill_time / FIRE_PREP, 1.0), cast_ready)
+	if not cast_ready or (slot in [2, 3] and not fire_target_valid):
 		if not fast_wall:
 			class_audio.stop_cue("formation")
 		_clear_fire_fx()
@@ -296,7 +311,7 @@ func _release_fire(slot: int) -> void:
 		if approach == 0.0:
 			approach = float(facing)
 		for i in range(3):
-			meteor_jobs.append({"delay": i * 0.35, "target": fire_target + Vector2((i - 1) * 65, 0), "approach": approach})
+			meteor_jobs.append({"delay": i * 0.35, "target": fire_target + Vector2((i - 1) * METEOR_SPACING, 0), "approach": approach})
 		_queue_action_cooldown(slot, 12.0)
 	else:
 		_class_cue("wall", fire_target)
@@ -348,7 +363,7 @@ func _step_skill(delta: float) -> void:
 				var center := _enemy_bounds(enemy).get_center()
 				var hurtboxes := preload("res://scripts/combat_hurtbox.gd").rectangles(enemy, Rect2(center, Vector2.ZERO))
 				if hurtboxes.any(func(rect: Rect2): return preload("res://scripts/combat_hurtbox.gd").overlaps_fan(rect, origin, fire_direction, BREATH_RANGE, BREATH_HALF_ANGLE)):
-					if _fire_hit(enemy, 4.0, true):
+					if _fire_skill_hit(enemy, 4.0):
 						_push_breath_enemy(enemy, center - origin)
 		if skill_time >= BREATH_DURATION:
 			_finish_fan()
@@ -377,16 +392,16 @@ func _position_breath_formation() -> void:
 	fire_fx.global_position = _staff_tip_global() + Vector2(facing * (32.0 - source_x) * fire_fx.scale.x, -4)
 
 func _emit_breath_flame() -> void:
-	var name := "breath_flame_%d" % (fire_emission_index % 4 + 1)
+	var animation_name := "breath_flame_%d" % (fire_emission_index % 4 + 1)
 	var direction := fire_direction.rotated(randf_range(-BREATH_HALF_ANGLE, BREATH_HALF_ANGLE))
 	fire_emission_index += 1
-	var flame := _make_effect(name)
+	var flame := _make_effect(animation_name)
 	add_child(flame)
 	flame.add_to_group("fire_breath_particles")
 	flame.global_position = _staff_tip_global()
 	flame.rotation = direction.angle()
 	flame.animation_finished.connect(flame.queue_free)
-	flame.play(name)
+	flame.play(animation_name)
 	flame.create_tween().tween_property(flame, "global_position", flame.global_position + direction * randf_range(BREATH_RANGE * 0.85, BREATH_RANGE), 0.8)
 
 func _push_breath_enemy(enemy: Node2D, difference: Vector2) -> void:
@@ -464,8 +479,13 @@ func _update_fire_target(slot: int, delta: float) -> void:
 	fire_target = origin + (point - origin).limit_length(FIRE_RANGE)
 	fire_target_valid = true
 	if slot in [2, 3]:
-		var query := PhysicsRayQueryParameters2D.create(fire_target, fire_target + Vector2(0, 600), 1)
-		var hit := get_world_2d().direct_space_state.intersect_ray(query)
+		var space := get_world_2d().direct_space_state
+		var hit: Dictionary
+		if slot == 2:
+			hit = AREA_PROJECTILE_TERRAIN.landing_surface(space, fire_target)
+		else:
+			var query := PhysicsRayQueryParameters2D.create(fire_target, fire_target + Vector2(0, 600), 1)
+			hit = space.intersect_ray(query)
 		fire_target_valid = not hit.is_empty() and origin.distance_to(hit.position) <= FIRE_RANGE
 		if fire_target_valid:
 			fire_target = hit.position
@@ -482,11 +502,13 @@ func _update_camera_and_pointer(delta: float) -> void:
 	powder_guide.visible = false
 	aim_pointer.visible = false
 	if transition == "rogue_fire_aim":
+		_style_skill_guides(active_slot, [target_cursor, range_preview, area_preview, powder_guide, aim_pointer])
 		if active_slot in [2, 3]:
 			target_cursor.show_at(fire_target, not fire_target_valid)
-			range_preview.show_area(body.global_position + Vector2(0, -40), FIRE_RANGE)
-			if active_slot == 2:
-				area_preview.show_area(fire_target, METEOR_RADIUS)
+			if active_slot == 3:
+				range_preview.show_area(body.global_position + Vector2(0, -40), FIRE_RANGE)
+			elif fire_target_valid:
+				area_preview.show_landing_span(fire_target, METEOR_SPACING + METEOR_RADIUS)
 			var lead := fire_target - body.global_position
 			desired.x = clampf(desired.x + lead.x * 0.7, _camera_min_x(), _camera_max_x())
 			desired.y = clampf(desired.y + lead.y * 0.7, (848.0 if stage_character_index >= 0 else 0.0), (1448.0 if stage_character_index >= 0 else 600.0))
@@ -495,7 +517,7 @@ func _update_camera_and_pointer(delta: float) -> void:
 			if direction == Vector2.ZERO:
 				direction = Vector2(facing, 0)
 			powder_guide.visible = true
-			var excluded: Array[RID] = preload("res://scripts/area_projectile_terrain.gd").one_way_exclusions(self)
+			var excluded: Array[RID] = AREA_PROJECTILE_TERRAIN.one_way_exclusions(self)
 			powder_guide.update_trajectory(get_world_2d().direct_space_state, _staff_tip_global(), direction * FIRE_EFFECT.FIREBALL_SPEED, 0.0, FIRE_EFFECT.FIREBALL_LIFETIME, 1.0 / Engine.physics_ticks_per_second, excluded, 1 | 4, 1, FIRE_EFFECT.FIREBALL_COLLISION.trace)
 			if powder_guide.impact_found:
 				area_preview.show_area(powder_guide.impact_position, FIREBALL_RADIUS)
@@ -514,8 +536,10 @@ func _draw() -> void:
 		return
 	if transition == "rogue_fire_aim" and active_slot == 3:
 		var base := to_local(fire_target)
-		draw_rect(Rect2(base + Vector2(-FIRE_EFFECT.WALL_WIDTH * 0.5, -FIRE_EFFECT.WALL_HEIGHT), Vector2(FIRE_EFFECT.WALL_WIDTH, FIRE_EFFECT.WALL_HEIGHT)), Color(1.0, 0.78, 0.34, 0.9), false, 2.0)
-		draw_rect(Rect2(base + Vector2(-FIRE_EFFECT.WALL_DAMAGE_HALF_WIDTH, -FIRE_EFFECT.WALL_HEIGHT), Vector2(FIRE_EFFECT.WALL_DAMAGE_HALF_WIDTH * 2.0, FIRE_EFFECT.WALL_HEIGHT)), Color(1.0, 0.35, 0.15, 0.65), false, 2.0)
+		var boundary := _skill_indicator_color(3, Color(1.0, 0.78, 0.34, 0.9))
+		var damage_boundary := _skill_indicator_color(3, Color(1.0, 0.35, 0.15, 0.65))
+		draw_rect(Rect2(base + Vector2(-FIRE_EFFECT.WALL_WIDTH * 0.5, -FIRE_EFFECT.WALL_HEIGHT), Vector2(FIRE_EFFECT.WALL_WIDTH, FIRE_EFFECT.WALL_HEIGHT)), boundary, false, 2.0)
+		draw_rect(Rect2(base + Vector2(-FIRE_EFFECT.WALL_DAMAGE_HALF_WIDTH, -FIRE_EFFECT.WALL_HEIGHT), Vector2(FIRE_EFFECT.WALL_DAMAGE_HALF_WIDTH * 2.0, FIRE_EFFECT.WALL_HEIGHT)), damage_boundary, false, 2.0)
 
 
 func _wall_overlaps(at: Vector2) -> bool:
@@ -531,7 +555,7 @@ func _wall_overlaps(at: Vector2) -> bool:
 func _place_wall(at: Vector2) -> bool:
 	if wall_window > 0.0 and wall_remaining <= 0:
 		return false
-	if wall_window <= 0.0 and skill_cooldowns[3] > 0.0:
+	if wall_window <= 0.0 and (wall_cast_active or skill_cooldowns[3] > 0.0):
 		return false
 	if _wall_overlaps(at):
 		return false
@@ -558,6 +582,7 @@ func _place_wall(at: Vector2) -> bool:
 	if wall_window <= 0.0:
 		wall_window = 6.0
 		wall_remaining = 4
+		wall_cast_active = true
 	wall_remaining -= 1
 	var effect = FIRE_EFFECT.new()
 	add_child(effect)
@@ -592,20 +617,16 @@ func _fireball_impact(at: Vector2, normal: Vector2 = Vector2.ZERO) -> void:
 	effect.scale = Vector2.ONE * (FIREBALL_RADIUS * 2.0 / FIREBALL_IMPACT_PEAK_WIDTH)
 	for enemy in get_tree().get_nodes_in_group("rogue_test_enemies"):
 		if preload("res://scripts/combat_hurtbox.gd").distance_to(enemy, at, _enemy_bounds(enemy)) <= FIREBALL_RADIUS and (not enemy.has_method("_clear_line") or enemy._clear_line(at)):
-			if _fire_hit(enemy, BASE_STATS.FIREBALL_DAMAGE, true):
+			if _fire_skill_hit(enemy, BASE_STATS.FIREBALL_DAMAGE):
 				preload("res://scripts/class_hit_knockback.gd").skill_push_from(enemy, at, facing, 6.0)
 
 func _advance_meteors(delta: float) -> void:
 	for job in meteor_jobs.duplicate():
 		job.delay -= delta
 		if job.delay <= 0.0:
-			var at: Vector2 = job.target
-			# Resolve each staggered landing independently: an area can cross
-			# a platform edge or span surfaces at different heights.
-			var query := PhysicsRayQueryParameters2D.create(at + Vector2(0, -2), at + Vector2(0, 600), 1)
-			var hit := get_world_2d().direct_space_state.intersect_ray(query)
+			var hit := AREA_PROJECTILE_TERRAIN.landing_surface(get_world_2d().direct_space_state, job.target)
 			if not hit.is_empty():
-				at = hit.position
+				var at: Vector2 = hit.position
 				var effect = FIRE_EFFECT.new()
 				add_child(effect)
 				effect.impact_normal = hit.normal
@@ -634,72 +655,69 @@ func _meteor_impact(at: Vector2, approach: float = 1.0, normal: Vector2 = Vector
 	explosion.z_index = -1
 	for enemy in get_tree().get_nodes_in_group("rogue_test_enemies"):
 		if _combat_target_distance(enemy, at, Vector2.ZERO) <= METEOR_RADIUS:
-			if _fire_hit(enemy, 16.0, true):
+			if _fire_skill_hit(enemy, 16.0):
 				preload("res://scripts/class_hit_knockback.gd").skill_push_from(enemy, at, facing, 6.0)
 
-func _deal_enemy_hit(enemy: Node, damage: float) -> bool:
-	return _combat_hit(enemy, damage)
-
-func _fire_hit(enemy: Node2D, damage: float, burning: bool) -> bool:
+func _fire_skill_hit(enemy: Node2D, damage: float) -> bool:
 	if not is_instance_valid(enemy) or not enemy.alive:
 		return false
 	var id := enemy.get_instance_id()
-	var status: Dictionary = fire_status.get(id, {"target": enemy, "stacks": 0, "vulnerability_left": 0.0, "burn_left": 0.0, "burn_tick": 1.0, "burn_emit_left": 0.0, "fx": null})
-	var multiplier := 1.0 + float(status.stacks) * 0.1
-	if not _deal_enemy_hit(enemy, damage * multiplier):
+	if scorching_flames_equipped:
+		for caster in get_tree().get_nodes_in_group(BURN_SOURCES):
+			var burn: Dictionary = caster.fire_status.get(id, {})
+			if burn.get("burn_left", 0.0) > 0.0:
+				damage *= 1.0 + BASE_STATS.SCORCHING_FLAMES_DAMAGE_BONUS
+				break
+	if not _combat_hit(enemy, damage):
 		return false
-	if randf() < 0.35:
-		status.stacks = mini(5, status.stacks + 1)
-		status.vulnerability_left = 5.0
-	if burning:
-		if status.burn_left <= 0.0:
-			status.burn_tick = 1.0
-		status.burn_left = 8.0
-		if not is_instance_valid(status.fx):
-			var fx := Node2D.new()
-			fx.name = "BurningParticles"
-			fx.set_meta("terrain_light_offset", Vector2(0, -40))
-			preload("res://scripts/terrain_skill_light.gd").attach(fx, "burn_status", _audio_class(), self)
-			enemy.add_child(fx)
-			status.fx = fx
-	fire_status[id] = status
+	if not is_instance_valid(enemy) or not enemy.alive:
+		return true
+	var burn_state: Dictionary = fire_status.get(id, {"target": enemy, "burn_left": 0.0, "burn_tick": 1.0, "burn_emit_left": 0.0, "fx": null})
+	if burn_state.burn_left <= 0.0:
+		burn_state.burn_tick = 1.0
+	burn_state.burn_left = BASE_STATS.SCORCHING_FLAMES_BURN_SECONDS if scorching_flames_equipped else BASE_STATS.FIRE_BURN_SECONDS
+	if not is_instance_valid(burn_state.fx):
+		var fx := Node2D.new()
+		fx.name = "BurningParticles"
+		fx.set_meta("terrain_light_offset", Vector2(0, -40))
+		preload("res://scripts/terrain_skill_light.gd").attach(fx, "burn_status", _audio_class(), self)
+		enemy.add_child(fx)
+		burn_state.fx = fx
+	fire_status[id] = burn_state
 	return true
+
+func _clear_burning() -> void:
+	for burn_state in fire_status.values():
+		if is_instance_valid(burn_state.fx):
+			burn_state.fx.queue_free()
+	fire_status.clear()
 
 func _advance_fire_status(delta: float) -> void:
 	for id in fire_status.keys():
-		var status: Dictionary = fire_status[id]
-		if not is_instance_valid(status.target):
-			if is_instance_valid(status.fx):
-				status.fx.queue_free()
+		var burn_state: Dictionary = fire_status[id]
+		if not is_instance_valid(burn_state.target) or not burn_state.target.alive:
+			if is_instance_valid(burn_state.fx):
+				burn_state.fx.queue_free()
 			fire_status.erase(id)
 			continue
-		var enemy: Node2D = status.target
-		if not enemy.alive:
-			if is_instance_valid(status.fx):
-				status.fx.queue_free()
-			fire_status.erase(id)
-			continue
-		status.vulnerability_left = maxf(0.0, status.vulnerability_left - delta)
-		if status.vulnerability_left == 0.0:
-			status.stacks = 0
-		var burn_delta := minf(delta, float(status.burn_left))
-		status.burn_left = maxf(0.0, status.burn_left - delta)
-		status.burn_tick -= burn_delta
-		while status.burn_tick <= 0.0001 and enemy.alive:
-			status.burn_tick += 1.0
+		var enemy: Node2D = burn_state.target
+		var burn_delta := minf(delta, float(burn_state.burn_left))
+		burn_state.burn_left = maxf(0.0, burn_state.burn_left - delta)
+		burn_state.burn_tick -= burn_delta
+		while burn_state.burn_tick <= 0.0001 and enemy.alive:
+			burn_state.burn_tick += 1.0
 			if enemy.has_method("receive_ongoing_test_damage"):
-				enemy.receive_ongoing_test_damage(1.0)
+				enemy.receive_ongoing_test_damage(BASE_STATS.FIRE_BURN_DAMAGE_PER_SECOND)
 			else:
-				enemy.receive_test_hit(1.0)
-		if status.burn_left > 0.0 and enemy.alive:
-			status.burn_emit_left -= delta
-			if status.burn_emit_left <= 0.0 and is_instance_valid(status.fx):
-				status.burn_emit_left = 0.35
-				_emit_burning_particle(status.fx)
-		elif is_instance_valid(status.fx):
-			status.fx.queue_free()
-			status.fx = null
-		if status.burn_left == 0.0 and status.vulnerability_left == 0.0:
+				enemy.receive_test_hit(BASE_STATS.FIRE_BURN_DAMAGE_PER_SECOND)
+		if burn_state.burn_left > 0.0 and enemy.alive:
+			burn_state.burn_emit_left -= delta
+			if burn_state.burn_emit_left <= 0.0 and is_instance_valid(burn_state.fx):
+				burn_state.burn_emit_left = 0.35
+				_emit_burning_particle(burn_state.fx)
+		else:
+			if is_instance_valid(burn_state.fx):
+				burn_state.fx.queue_free()
 			fire_status.erase(id)
 
 func _emit_burning_particle(parent: Node2D) -> void:

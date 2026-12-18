@@ -123,7 +123,7 @@ func run() -> void:
     quit()
 
 func _make_stage(settings_path: String) -> Node:
-    var stage := load("res://scenes/stages/ancient_forest/Stage1QA.tscn").instantiate() as Node
+    var stage := load("res://scenes/stages/Stage1/Stage1QA.tscn").instantiate() as Node
     stage.set("ui_settings_path", settings_path)
     root.add_child(stage)
     await process_frame

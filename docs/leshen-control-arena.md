@@ -1,15 +1,16 @@
-# Leshen Control Arena
+# Set 1 Boss
 
-Open `res://scenes/qa/monsters/LeshenControlArena.tscn` and run the current scene. It reuses both Monster AI Arena maps with one Fire Mage and one Leshen. Leshen supports manual control and the autonomous AI toggle. The Fire Mage fixture retains a hidden, disabled ally node for its inherited code.
+Open `res://scenes/qa/monsters/boss/set1/set1boss.tscn` and run the current scene. It uses the two Set 1 maps with one Fire Mage and one Leshen. Stage 1 and the arena share the boss controller and its sensing, attack contact, and pursuit rules. The arena shows the full fight from either control view. The maps retain their own terrain and spawn points. The dated tuning and verification notes below describe earlier builds.
 
 ## Controls
 
-- `1`: Fire Mage; `2`: Leshen. The inactive actor remains a damageable, gravity-driven target.
+- `1` selects Fire Mage and `2` selects Leshen. The inactive actor remains a damageable, gravity-driven target. Fire Mage's skill effects and cooldowns continue while Leshen is controlled.
 - `M`: change map and reset both actors; `R`: reset both actors on the current map. The selected actor is retained.
+- **3** toggles half or full health for phase tests. **4** toggles autonomous AI. **5** cycles the official Stage 1 scenarios and resets both actors. AI starts off.
 - Leshen: `A/D` move, `W` jump, `P` plus `A/D` charge, `J` claw, `K` branch, `L` root cast, `I` airborne scream (rise, 1.5-second loop, descent), `G` grounded scream, `B` grand entrance, and `H` defeat preview.
 - Fire Mage retains its QA movement, attack, dash and Z/X/C/V skills. Arena-reserved keys suppress the fixture's conflicting debug controls.
 
-Leshen uses the shared balance values of 800 HP, 14 claw damage, 10 thorn damage and 20 root damage. His terrain collider is 84 x 250 scene units. Root warnings use ten evenly spaced positions across a five-tile-wide cast box centered on Leshen at cast start, checking up to three tiles above and one below for upward-facing ground and stacked platforms; the body pauses on frame 7 during warnings and eruptions, and a cast hits the mage at most once. The airborne scream lifts the physics body up to 128 scene units (64 native pixels at 2x), holds it aloft, then descends to its starting height as the final descent pose begins; terrain can obstruct the lift or return. Charge and screams cause no damage. Projectile flight and emitted effects continue after a control switch; reset removes them.
+Leshen starts in Dim at 600 HP, with 14 claw, 10 thorn, and 20 root damage. Dark and Pitch Black use the same HP, damage scaling, and half-health phase threshold as Stage 1. Manual and autonomous Root Eruption place warnings on eligible terrain. Each cluster's hitbox follows its eruption frames. Damage and the two-second root require spike contact and apply at most once per player per cast. The entrance blocks damage and AI until Settle completes. Autonomous pursuit activates after 30 seconds and refreshes the sampled player position every 10 seconds. Projectile flight and emitted effects continue after a control switch. Reset removes them.
 
 The controller copies 16 current, approved native body sheets into `res://assets/monsters/leshen/`, with 192 x 248 body cells and unchanged pixels. It uses idle V2, walk V5, charge V3, jump V3, fall V1, claw V2, throw V2, aligned root cast V2, scream rise/loop V2 and descent V4, grounded scream and death V3, and entrance awaken/rise/settle V2. Existing 64 x 64 effect sheets are separate. Jump, fall, claw, thorn throw and root cast run at their restored 1.0x rate of 15 FPS. Walk and grounded scream use 7.5 FPS (0.5x its original 15 FPS). Other body actions remain at 10.5 FPS and idle at approximately 4.67 FPS (70% of their previous rates). Detached Leshen effects and the branch flight loop also use 70% of their previous animation rates. The root-cast contact pose still holds through the separate warning and eruption timers. These runtime rates are provisional; review GIF timing and artwork files remain unchanged. Audio alignment and action readability at the new rates need live review.
 
@@ -65,7 +66,7 @@ Correction: root warning and eruption visuals use their original display sizes a
 
 Root eruption visuals use 0.72x their prior display size so two approximately 29-native-pixel-wide clusters can fit across a 64-native-pixel tile. Warning size and gameplay spacing remain unchanged; the terrain-clearance region is reduced to 56 by 62 scene units to fit the smaller spikes. Ground alignment and pit readability need live review.
 
-Each root cluster uses a provisional 58-by-63-scene-unit damage rectangle aligned to the smaller effect peak, checked against the target collider; a cast still hits each target at most once. Effect bounds and hit timing need live review.
+Earlier per-cluster tuning used a provisional 58-by-63-scene-unit rectangle at the effect peak.
 
 Leshen and Troll knockback use a quadratic ease-out over their existing 0.4-second durations; Golem stun knockback uses the same curve over its existing 0.15 seconds. Open-space distances remain 64, 153.6 and 102.4 scene units respectively. Terrain can stop movement early. Headless combat and an easing-distance check passed; live feel and wall/ledge behavior require review.
 
@@ -89,7 +90,7 @@ During charge, Leshen follows the last visible target direction instead of AStar
 
 ## Root cast trigger and animation update
 
-The phase-2 AI root trigger is a circle with radius 176 scene units (88 native pixels), centered 128 scene units above Leshen’s feet. The player collider touching the circle qualifies, on either side; detection and line of sight still apply. This trigger does not change the cast’s separate damage box, warning, spikes or once-per-cast damage rule. The root-cast body animation runs at 10.8 FPS, 10% below its previous 12 FPS. Warning and eruption playback and the hold timers are unchanged. The circle is an estimate of the user sketch and needs live visual review.
+The phase-2 AI root trigger is a circle with radius 176 scene units (88 native pixels), centered 128 scene units above Leshen’s feet. The player collider touching the circle qualifies, on either side; detection and line of sight still apply. The trigger controls when Leshen chooses the attack. Spike contact determines damage. The root-cast body animation runs at 10.8 FPS, 10% below its previous 12 FPS. Warning and eruption playback and the hold timers are unchanged. The circle is an estimate of the user sketch and needs live visual review.
 
 ## Roaming and awareness update
 

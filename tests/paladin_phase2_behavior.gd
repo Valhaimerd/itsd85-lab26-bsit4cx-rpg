@@ -24,7 +24,7 @@ func run() -> void:
     check(scene.guard_active, "A Guard tap must protect after the raise finishes")
     var old_health: float = scene.test_health
     scene.take_directional_damage(20.0, scene.facing)
-    check(absf(scene.test_health - (old_health - 6.0)) < 0.01, "Front Guard reduces damage by 70 percent")
+    check(absf(scene.test_health - (old_health - 4.0)) < 0.01, "Front Guard reduces the hit by 70 percent before applying Armor")
     Input.action_press("qa_skill_weapon")
     await create_timer(0.08).timeout
     Input.action_release("qa_skill_weapon")

@@ -1,6 +1,6 @@
 # Leshen control arena: transfer guide
 
-Leshen's arena is a playable QA integration, not a standalone production boss. Start with `res://scenes/qa/monsters/LeshenControlArena.tscn` and `res://scripts/qa/monsters/leshen_control_arena.gd`: it extends `monster_ai_arena.gd` and creates the map, Fire Mage fixture, boss and AI in code. Copying the scene alone leaves its behavior and dependencies behind. Read this alongside `leshen-control-arena.md`, `leshen-boss-ai-plan.md`, and the resources workspace's Leshen integration, visual, attack and animation records. Later notes can supersede early historical sections; confirm current code.
+Leshen's arena is a playable QA integration, not a standalone production boss. Start with `res://scenes/qa/monsters/boss/set1/set1boss.tscn` and `res://scripts/qa/monsters/leshen_control_arena.gd`: it extends `monster_ai_arena.gd` and creates the map, Fire Mage fixture, boss and AI in code. Copying the scene alone leaves its behavior and dependencies behind. Read this alongside `leshen-control-arena.md`, `leshen-boss-ai-plan.md`, and the resources workspace's Leshen integration, visual, attack and animation records. Later notes can supersede early historical sections; confirm current code.
 
 ## Components to trace
 

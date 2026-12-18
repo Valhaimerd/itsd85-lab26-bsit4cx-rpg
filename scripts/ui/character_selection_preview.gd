@@ -10,16 +10,20 @@ const SelectionState = preload("res://scripts/ui/character_selection_state.gd")
 const BASE_STATS = preload("res://scripts/character_base_stats.gd")
 const STAT_ICON = preload("res://scripts/ui/combat_stat_icon.gd")
 const BADGES := preload("res://scripts/ui/player_badge_style.gd")
+const PORTRAIT := preload("res://scripts/ui/character_portrait.gd")
 const REFINEMENT := "res://assets/ui/character_selection/refinement/"
+const PANEL_FRAME_STEPS := Vector2(3.0, 6.0)
+const LEATHER_PANEL_PATH := "res://assets/ui/shared/leather_panel.png"
+const LEATHER_PANEL_REGION := Rect2i(59, 90, 1656, 706)
 @export var preview_outside_dismiss := false
 
 const CATALOG = preload("res://scripts/character_catalog.gd")
 const NAMES := CATALOG.NAMES
 const CLASS_IDS := CATALOG.IDS
 const NODE_NAMES := CATALOG.NODE_NAMES
-const ATTRIBUTE_NAMES := ["HP", "Movement Speed", "Magic Damage", "Physical Damage"]
+const ATTRIBUTE_NAMES := ["HP", "Movement Speed", "Magic Damage", "Physical Damage", "Armor"]
 const ATTRIBUTE_COLORS := [
-    Color("add18f"), Color("a9d8ee"), Color("c7b1dd"), Color("f1bb84"),
+    Color("add18f"), Color("a9d8ee"), Color("c7b1dd"), Color("f1bb84"), Color("c4c4c4"),
 ]
 const LORE := CATALOG.LORE
 const LOADOUTS := CATALOG.SKILL_NAMES
@@ -59,7 +63,7 @@ var content: Control
 var leather_panel: StyleBoxTexture
 var leather_button: StyleBoxTexture
 var portrait_frame_skin: StyleBoxTexture
-var portrait_mask: ShaderMaterial
+var panel_frame_skin: StyleBoxTexture
 var slot_frame_skin: StyleBoxTexture
 var skill_icon_mask: ShaderMaterial
 var popup_skin: StyleBoxTexture
@@ -124,23 +128,14 @@ func show_practice_error() -> void:
 
 func _ready() -> void:
     texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-    leather_panel = _leather_style("res://assets/ui/shared/leather_panel.png", Rect2i(59, 90, 1656, 706), Vector2i(331, 141), Vector2(20, 17))
+    leather_panel = _leather_style(LEATHER_PANEL_PATH, LEATHER_PANEL_REGION, Vector2i(331, 141), Vector2(20, 17))
     leather_button = _leather_style("res://assets/ui/shared/leather_button.png", Rect2i(133, 142, 1907, 436), Vector2i(381, 87), Vector2(19, 16))
-    portrait_frame_skin = _leather_style(REFINEMENT + "Portrait Frame Source.png", Rect2i(89, 80, 1086, 1083), Vector2i(96, 96), Vector2(10, 10))
-    var portrait_shader := Shader.new()
-    portrait_shader.code = """shader_type canvas_item;
-uniform vec2 card_size;
-varying vec2 local_pos;
-void vertex() { local_pos = VERTEX; }
-void fragment() {
-    vec2 edge = min(local_pos, card_size - local_pos);
-    if ((edge.x < card_size.x * 0.10 && edge.y < card_size.y * 0.16) ||
-        (edge.y < card_size.y * 0.10 && edge.x < card_size.x * 0.16)) {
-        discard;
-    }
-}"""
-    portrait_mask = ShaderMaterial.new()
-    portrait_mask.shader = portrait_shader
+    var portrait_frame_art := REFINEMENT + "Portrait Frame Source.png"
+    var portrait_frame_region := Rect2i(89, 80, 1086, 1083)
+    portrait_frame_skin = _leather_style(portrait_frame_art, portrait_frame_region, Vector2i(96, 96), Vector2(10, 10))
+    panel_frame_skin = _leather_style(portrait_frame_art, portrait_frame_region, Vector2i(64, 64), Vector2(8, 8))
+    panel_frame_skin.draw_center = false
+    panel_frame_skin.modulate_color = Color("e0c9ae")
     slot_frame_skin = _leather_style(REFINEMENT + "Skill Slot Frame Source.png", Rect2i(129, 108, 1001, 1010), Vector2i(96, 96), Vector2(10, 10))
     var slot_shader := Shader.new()
     slot_shader.code = """shader_type canvas_item;
@@ -185,6 +180,8 @@ void fragment() {
     left_column = _panel(Rect2(10, 10, 390, 700), Color("41131b"))
     center_column = _panel(Rect2(410, 10, 435, 700), Color("20191a"))
     right_column = _panel(Rect2(855, 10, 415, 700), Color("41131b"))
+    for column in [left_column, center_column, right_column]:
+        _add_panel_frame(column)
     portrait_scroll = ScrollContainer.new()
     portrait_scroll.name = "PortraitScroll"
     portrait_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -206,17 +203,11 @@ void fragment() {
         button.accessibility_name = NAMES[i]
         for state in ["normal", "hover", "pressed", "disabled"]:
             button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
-        var portrait := TextureRect.new()
+        var portrait := PORTRAIT.new()
         portrait.name = "Portrait"
-        portrait.position = Vector2(2, 2)
-        portrait.size = Vector2(114, 114)
-        portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-        portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-        portrait.stretch_mode = TextureRect.STRETCH_SCALE
-        portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        portrait.material = portrait_mask
         portrait.texture = CATALOG.default_portrait(i, body, previews[i])
         button.add_child(portrait)
+        portrait.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         var border := Panel.new()
         border.name = "PortraitBorder"
         border.size = button.size
@@ -245,12 +236,16 @@ void fragment() {
     forest.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
     forest.mouse_filter = Control.MOUSE_FILTER_IGNORE
     forest.texture = load("res://assets/ui/character_selection/character_selection_forest_v2.png")
+    var forest_mask := PORTRAIT.create_mask()
+    forest_mask.set_shader_parameter("corner_steps", PANEL_FRAME_STEPS - forest.position)
+    forest.material = forest_mask
     preview_stage.add_child(forest)
     preview = AnimatedSprite2D.new()
     preview.position = Vector2(202, 225)
     preview.scale = Vector2(2.25, 2.25)
     preview.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
     preview_stage.add_child(preview)
+    _add_panel_frame(preview_stage)
     class_label = _label(Rect2(430, 376, 395, 46), "", 29, HORIZONTAL_ALIGNMENT_CENTER)
     _build_character_details()
     _build_skins()
@@ -297,9 +292,9 @@ void fragment() {
     vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
     var shader := Shader.new()
     shader.code = "shader_type canvas_item; void fragment() { float e = max(abs(UV.x - 0.5) * 2.0, abs(UV.y - 0.5) * 2.0); COLOR = vec4(0.0, 0.0, 0.0, smoothstep(0.75, 1.1, e) * 0.28); }"
-    var material := ShaderMaterial.new()
-    material.shader = shader
-    vignette.material = material
+    var vignette_material := ShaderMaterial.new()
+    vignette_material.shader = shader
+    vignette.material = vignette_material
     content.add_child(vignette)
     for child in content.get_children():
         if child is Control and child not in [background, vignette, portrait_scroll]:
@@ -421,7 +416,8 @@ func _skill_reading(data: Array, expanded := false) -> HBoxContainer:
     tile.mouse_filter = Control.MOUSE_FILTER_PASS
     var ink: Color = DETAIL_COLORS[int(data[1])]
     var caption: String = data[2]
-    var value_text: String = data[3]
+    var full_value: String = data[3]
+    var value_text := full_value if expanded else full_value.replace(" units", " p").replace(" count", " n")
     if caption == "Cast":
         caption = "Cast time"
     match int(data[1]):
@@ -455,7 +451,7 @@ func _skill_reading(data: Array, expanded := false) -> HBoxContainer:
     value.add_theme_color_override("font_color", ink)
     if not expanded:
         value.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    value.accessibility_name = tile.tooltip_text
+    value.accessibility_name = "%s: %s" % [caption, full_value]
     return tile
 
 func _layout_skill_header() -> void:
@@ -506,7 +502,8 @@ func _build_character_details() -> void:
     var attribute_card := Panel.new()
     attribute_card.name = "AttributeCard"
     attribute_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    attribute_card.add_theme_stylebox_override("panel", leather_panel)
+    var attribute_skin := _leather_style(LEATHER_PANEL_PATH, LEATHER_PANEL_REGION, Vector2i(166, 71), Vector2(10, 9))
+    attribute_card.add_theme_stylebox_override("panel", attribute_skin)
     preview_stage.add_child(attribute_card)
     attribute_card.anchor_left = 0.5
     attribute_card.anchor_right = 0.5
@@ -523,7 +520,10 @@ func _build_character_details() -> void:
     attribute_card.add_child(attributes)
     attributes.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     attributes.add_theme_constant_override("separation", 18)
-    var kinds := [STAT_ICON.Kind.HEALTH, STAT_ICON.Kind.MOVEMENT, STAT_ICON.Kind.MAGIC, STAT_ICON.Kind.ATTACK]
+    var kinds := [
+        STAT_ICON.Kind.HEALTH, STAT_ICON.Kind.MOVEMENT, STAT_ICON.Kind.MAGIC,
+        STAT_ICON.Kind.ATTACK, STAT_ICON.Kind.ARMOR,
+    ]
     for index in range(kinds.size()):
         var ink: Color = ATTRIBUTE_COLORS[index]
         var reading := HBoxContainer.new()
@@ -578,7 +578,10 @@ func _build_skins() -> void:
         slot.button_group = group
         if index == 0:
             slot.button_pressed = true
-            skin_portrait = _add_slot_icon(slot)
+            skin_portrait = PORTRAIT.new()
+            skin_portrait.name = "Icon"
+            slot.add_child(skin_portrait)
+            skin_portrait.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         else:
             slot.disabled = true
             slot.accessibility_name = "Future skin slot %d" % (index + 1)
@@ -629,9 +632,9 @@ func _build_popup() -> void:
     backdrop.mouse_filter = Control.MOUSE_FILTER_STOP
     var shader := Shader.new()
     shader.code = "shader_type canvas_item; uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap; void fragment() { vec3 c = textureLod(screen_tex, SCREEN_UV, 3.0).rgb; COLOR = vec4(c * 0.55, 1.0); }"
-    var material := ShaderMaterial.new()
-    material.shader = shader
-    backdrop.material = material
+    var blur_material := ShaderMaterial.new()
+    blur_material.shader = shader
+    backdrop.material = blur_material
     popup_layer.add_child(backdrop)
     backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     backdrop.gui_input.connect(func(event: InputEvent):
@@ -808,14 +811,14 @@ func _toggle_ready() -> void:
     if lan_session != null:
         if lan_snapshot.get("phase") == "selecting" and not ready_button.disabled:
             var player: Dictionary = selection_state.players.get(local_player_id, {})
-            var ready := int(player.get("locked", -1)) == -1
-            lan_session.set_class_ready(CLASS_IDS[selected], ready)
+            var should_lock := int(player.get("locked", -1)) == -1
+            lan_session.set_class_ready(CLASS_IDS[selected], should_lock)
         return
     if not multiplayer and loading_requested.get_connections().is_empty():
         _show_popup("notice", "Open Singleplayer from the main menu to start a stage.")
         return
-    var ready: bool = selection_state.players[local_player_id].locked == -1
-    if not selection_state.set_ready(local_player_id, ready):
+    var should_ready: bool = selection_state.players[local_player_id].locked == -1
+    if not selection_state.set_ready(local_player_id, should_ready):
         _show_popup("notice", "That class is already locked by another player.")
 
 func _refresh_selection() -> void:
@@ -997,7 +1000,6 @@ func _apply_layout(available: Rect2) -> void:
     var usable := width - margin * 2.0 - 20.0
     var left_width := clampf(width * 0.255, 310.0, 400.0)
     var portrait_size := minf(145.0, (left_width - 54.0) / 3.0)
-    portrait_mask.set_shader_parameter("card_size", Vector2.ONE * portrait_size)
     var right_width := clampf(usable * 0.28, 415.0, 445.0)
     var middle_width := usable - left_width - right_width
     var middle_x := margin + left_width + 10.0
@@ -1042,15 +1044,13 @@ func _apply_layout(available: Rect2) -> void:
     for index in portraits.size():
         var portrait_button := portraits[index]
         portrait_button.custom_minimum_size = Vector2.ONE * portrait_size
-        var portrait: TextureRect = portrait_button.get_node("Portrait")
-        portrait.position = Vector2.ZERO
-        portrait.size = portrait_button.custom_minimum_size
         portrait_button.get_node("PortraitBorder").position = Vector2.ZERO
         portrait_button.get_node("PortraitBorder").size = portrait_button.custom_minimum_size
         for badge in badge_groups[index]:
             badge.size.x = portrait_size * 0.75
             badge.position.x = (portrait_size - badge.size.x) * 0.5
     forest.size = preview_stage.size - Vector2(4, 4)
+    (forest.material as ShaderMaterial).set_shader_parameter("card_size", forest.size)
     preview.position.x = preview_stage.size.x / 2.0
     background.position = -content.position / factor
     background.size = size / factor
@@ -1078,9 +1078,23 @@ func _panel(rect: Rect2, color: Color) -> Panel:
     style.border_color = Color("ae7945")
     style.set_border_width_all(2)
     style.set_corner_radius_all(4)
-    panel.add_theme_stylebox_override("panel", leather_panel if color == Color("2b1918") else style)
+    var panel_style: StyleBox = style
+    if color == Color("2b1918"):
+        panel_style = leather_panel
+    panel.add_theme_stylebox_override("panel", panel_style)
     content.add_child(panel)
     return panel
+
+func _add_panel_frame(panel: Panel) -> void:
+    var fill := panel.get_theme_stylebox("panel") as StyleBoxFlat
+    fill.set_border_width_all(0)
+    fill.set_corner_radius_all(int(PANEL_FRAME_STEPS.y))
+    var frame := Panel.new()
+    frame.name = "BronzeFrame"
+    frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    frame.add_theme_stylebox_override("panel", panel_frame_skin)
+    panel.add_child(frame)
+    frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 func _label(rect: Rect2, value: String, font_size: int, align := HORIZONTAL_ALIGNMENT_LEFT, parent: Control = null) -> Label:
     var label := Label.new()
@@ -1130,7 +1144,7 @@ func _select(index: int) -> void:
     skin_button.accessibility_name = skin_button.tooltip_text
     var stats := [
         BASE_STATS.HEALTH[index], BASE_STATS.MOVE_SPEED,
-        BASE_STATS.MAGIC_DAMAGE[index], BASE_STATS.PHYSICAL_DAMAGE[index],
+        BASE_STATS.MAGIC_DAMAGE[index], BASE_STATS.PHYSICAL_DAMAGE[index], BASE_STATS.armor(index),
     ]
     for stat in range(attribute_values.size()):
         var value := attribute_values[stat]
@@ -1157,8 +1171,8 @@ func _inspect(index: int) -> void:
     if popup_kind == "skill_details":
         _dismiss_popup()
     inspected = index
-    var name: String = LOADOUTS[selected][index]
-    detail_name.text = name
+    var skill_name: String = LOADOUTS[selected][index]
+    detail_name.text = skill_name
     var card := SKILL_DETAILS.for_slot(CLASS_IDS[selected], index)
     for container in [detail_categories, detail_grid]:
         for child in container.get_children():
@@ -1176,6 +1190,11 @@ func _inspect(index: int) -> void:
     var usable_width := detail_scroll.size.x - detail_scroll.get_v_scroll_bar().get_combined_minimum_size().x
     if detail_grid.get_combined_minimum_size().x > usable_width:
         detail_grid.columns = 2
+    var dense_readings := detail_grid.get_child_count() > detail_grid.columns * 3
+    detail_grid.add_theme_constant_override("v_separation", 2 if dense_readings else 5)
+    if dense_readings:
+        for reading: Control in detail_grid.get_children():
+            reading.custom_minimum_size.y = 25
     _layout_skill_header()
     detail_scroll.scroll_vertical = 0
     detail_icon.texture = rows[index].get_node("Icon").texture

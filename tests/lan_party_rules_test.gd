@@ -1,6 +1,6 @@
 extends SceneTree
 
-const STAGE := preload("res://scenes/stages/ancient_forest/Stage1QA.tscn")
+const STAGE := preload("res://scenes/stages/Stage1/Stage1QA.tscn")
 const MATCH := preload("res://scripts/multiplayer/lan_match.gd")
 const STATUS := preload("res://scripts/player_status_icons.gd")
 
@@ -80,7 +80,7 @@ func _run() -> void:
     game.encounter.boss.retarget(archer)
     game.encounter.wave = game.encounter.waves.size() - 1
     game.encounter.state = game.State.ACTIVE
-    game.encounter.wave_time_left = 240.0
+    game.encounter.wave_time_left = game.encounter.REGULAR_WAVE_SECONDS
     game.encounter.undefeated[regular.monster_owner.get_instance_id()] = regular.monster_owner
     var current_wave: int = game.encounter.wave
     regular.monster_owner.set_physics_process(false)
@@ -201,8 +201,8 @@ func _check_support_skills(game: Node, warrior: Node, priest: Node, archer: Node
     await create_timer(0.42).timeout
     var hp: float = warrior.test_health
     warrior.receive_stage_damage(10.0)
-    if not _require(is_equal_approx(hp - warrior.test_health, 8.0) and is_equal_approx(warrior._oath_damage(10.0), 11.0),
-        "Oath must give the selected ally both damage modifiers"): return false
+    if not _require(is_equal_approx(hp - warrior.test_health, 6.0) and is_equal_approx(warrior._oath_damage(10.0), 11.0),
+        "Oath must modify both damage directions while Armor applies after incoming mitigation"): return false
     paladin._drop_hammer(warrior.body)
     await create_timer(0.42).timeout
     if not _require(warrior.body.oath_left > 7.7 and is_equal_approx(warrior._oath_damage(10.0), 11.0),
@@ -227,24 +227,24 @@ func _check_support_skills(game: Node, warrior: Node, priest: Node, archer: Node
     paladin.test_health = 50.0
     priest.active_slot = 2
     priest._deliver_cast()
-    if not _require(is_equal_approx(warrior.test_health, 68.0) and is_equal_approx(archer.test_health, 65.0) and paladin.test_health == 50.0,
-        "Circle heals 15% of max HP per ally within range"): return false
-    if not _require(game.local_status_effects(warrior).has("healing_focus") and not game.local_status_effects(archer).has("healing_focus"),
-        "One Circle pulse must honor the Priest's shared Healing Focus gate"): return false
-    priest.focus_gate = 0.0
+    if not _require(is_equal_approx(warrior.test_health, 68.9) and is_equal_approx(archer.test_health, 65.75) and paladin.test_health == 50.0,
+        "Circle boosts the heal based on each eligible ally's maximum HP"): return false
+    var priest_status: Dictionary = game.local_status_effects(priest)
+    if not _require(priest_status.get("healing_focus", [0.0, 0])[1] == 1 and not game.local_status_effects(warrior).has("healing_focus")
+        and not game.local_status_effects(archer).has("healing_focus"), "A Circle cast grants one Focus stack to the Priest alone"): return false
     priest.active_slot = 0
     priest.locked_recipient = warrior.body
     hp = warrior.test_health
     priest._deliver_cast()
-    if not _require(is_equal_approx(warrior.test_health - hp, 11.0) and game.local_status_effects(warrior).healing_focus[1] == 2,
-        "Radiant must use and then add an eligible Healing Focus stack"): return false
-    priest.focus_gate = 0.0
-    var focus_time: float = priest._state(warrior.body).focus_left
+    if not _require(is_equal_approx(warrior.test_health - hp, 11.0) and game.local_status_effects(priest).get("healing_focus", [0.0, 0])[1] == 2,
+        "Radiant Burst adds a stack and uses it immediately"): return false
+    priest._step_healing_focus(0.5)
     warrior.test_health = warrior.max_health
     priest._deliver_cast()
-    if not _require(priest._state(warrior.body).focus_left == focus_time and priest._state(warrior.body).focus == 2,
-        "An overheal must leave Healing Focus unchanged"): return false
+    if not _require(priest.healing_focus_left == 8.0 and priest.healing_focus_stacks == 3,
+        "A valid cast at full HP still grants a stack and refreshes Focus"): return false
     priest.grant_absorption(warrior.body, 5.0)
+    if not _require(is_equal_approx(game.party_shield(1), 5.75), "Allies receive shield absorption boosted by the Priest's Focus"): return false
     priest._start_barrier()
     warrior.body.global_position.x = priest.barrier_center.x + priest.BARRIER_RADIUS - 1.0
     var shield: float = game.party_shield(1)
@@ -256,12 +256,14 @@ func _check_support_skills(game: Node, warrior: Node, priest: Node, archer: Node
     poison.apply_poison()
     poison._physics_process(1.0)
     if not _require(warrior.test_health == hp - 1.0 and game.party_shield(1) == shield,
-        "Poison ticks retain their existing Barrier and Penance bypass"): return false
+        "Poison bypasses Armor and retains its Barrier and Penance bypass"): return false
     poison.stacks.clear()
     warrior.body.global_position.x = priest.barrier_center.x + priest.BARRIER_RADIUS + 1.0
     warrior.receive_stage_damage(2.0)
+    if not _require(is_equal_approx(game.party_shield(1), shield), "A fully armored hit must not spend Penance"): return false
+    warrior.receive_stage_damage(4.0)
     if not _require(not game.local_status_effects(warrior).has("barrier") and is_equal_approx(game.party_shield(1), shield - 2.0),
-        "Leaving Barrier must expose the remaining Penance shield"): return false
+        "Leaving Barrier must expose Penance to the portion of the hit remaining after Armor"): return false
     priest.barrier_left = 0.01
     await physics_frame
     await physics_frame
@@ -274,8 +276,9 @@ func _check_support_skills(game: Node, warrior: Node, priest: Node, archer: Node
         "A downed Priest must not leave a projectile-blocking Barrier after protection ended"): return false
     priest.mode = "alive"
     priest._step_recipient_states(8.1)
-    if not _require(game.party_shield(1) == 0.0 and not game.local_status_effects(warrior).has("healing_focus"),
-        "Expired Penance and Focus must clear from the recipient HUD"): return false
+    priest._step_healing_focus(8.1)
+    if not _require(game.party_shield(1) == 0.0 and not game.local_status_effects(priest).has("healing_focus"),
+        "Expired Penance and Focus must clear from their owners' HUDs"): return false
     warrior.body.global_position = Vector2(960, 1280)
     var archer_position: Vector2 = archer.body.global_position
     var paladin_position: Vector2 = paladin.body.global_position
@@ -292,12 +295,12 @@ func _check_support_skills(game: Node, warrior: Node, priest: Node, archer: Node
     archer.mode = "alive"
     paladin.mode = "alive"
     priest.penance_impact(archer.body.global_position + Vector2(0, -40), archer.body)
-    if not _require(game.party_shield(42) == 4.0 and game.party_shield(1) == 0.0,
+    if not _require(is_equal_approx(game.party_shield(42), 4.2) and game.party_shield(1) == 0.0,
         "Penance can shield the bystander when aimed at them, independently of the previous target"): return false
     priest._step_recipient_states(8.1)
     archer.body.global_position = archer_position
     paladin.body.global_position = paladin_position
-    priest.focus_gate = 0.0
+    priest._step_healing_focus(8.1)
     game.encounter.defer_start = false
     return true
 

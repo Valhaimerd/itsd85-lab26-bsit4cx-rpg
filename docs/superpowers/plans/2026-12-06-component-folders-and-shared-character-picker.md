@@ -24,8 +24,8 @@ scenes/
     results/StageClearedPreview.tscn
     results/StageFailedPreview.tscn
   stages/
-    ancient_forest/Stage1Entry.tscn
-    ancient_forest/Stage1QA.tscn
+    Stage1/Stage1Entry.tscn
+    Stage1/Stage1QA.tscn
   qa/
     characters/ClassSkillQA.tscn
     characters/ClassTerrainQA.tscn
@@ -97,7 +97,7 @@ The first picker migration covers Class Skill, Class Terrain, and Game Terrain Q
 - [x] Record each moved resource's old path, destination, and Godot UID where present. Search path and UID references across scenes, scripts, manifests, tests, presets, and configuration. Check function-built paths, `FileAccess` JSON inputs, preload sites, and behavior that compares `get_script().resource_path`. Character load paths and the standalone Warrior controller have such dependencies.
 - [x] Run a baseline Smoke check and the focused UI and QA launch fixtures. Snapshot only the files being changed if this folder still has no Git metadata.
 - [x] Move the seven UI scenes and update their callers in one UI batch. Keep their existing scripts, node paths, input, and appearance. Use the root options fixture to verify settings. Check character selection, popups, map selection, and pause menu through their normal routes.
-- [x] Move Stage1Entry and Stage1QA into `scenes/stages/ancient_forest/`. Keep `Main.tscn` at its current boot path. Update the biome descriptor, loading inputs, and affected tests together. Verify Solo load, retry, and return to map or menu. Check rendered LAN host and guest before treating the new paths as stable.
+- [x] Move Stage1Entry and Stage1QA into a dedicated stage folder, now `scenes/stages/Stage1/`. Keep `Main.tscn` at its current boot path. Update the biome descriptor, loading inputs, and affected tests together. Verify Solo load, retry, and return to map or menu. Check rendered LAN host and guest before treating the new paths as stable.
 - [x] Move the five QA entry scenes into their three folders. Keep existing fixtures under `tests/fixtures` and retain node names, input, collisions, and scene purposes for this move. Make sure all five open directly in Godot. Close all affected editor tabs before moving files on disk. Verify that the old paths are absent from the open tab list before saving or running.
 - [x] Run import and validate the new paths and UIDs after each batch. Update the scene map and the launch links in the testing guide as the paths land. Leave each batch independently reversible.
 
@@ -106,7 +106,7 @@ The first picker migration covers Class Skill, Class Terrain, and Game Terrain Q
 - 6 December 2026, baseline. Smoke and focused character availability, map selection, options, Stage 1 menu, class switching, and monster map switching passed. The project has no Git metadata. Each move has a local temporary snapshot and a move manifest.
 - 6 December 2026, UI. Moved all seven screens to the feature folders shown above and updated their runtime, root options, and test callers. Character Selection preserved scene UID `uid://b0y253j7yq5qd`; the six other scenes had no scene UID in their headers. Smoke with import, menu flow, adaptive menu, map selection, class availability, options, Stage 1 menu, and UI sounds passed. Resource warnings appeared at shutdown. The snapshot is `%TEMP%/dark-bebu-ui-l5ujtfrj`.
 
-- 6 December 2026, stage scenes. Moved `Stage1Entry.tscn` and `Stage1QA.tscn` to `scenes/stages/ancient_forest/` and updated their biome catalog and fixture callers. Neither scene had a scene UID in its header. Smoke with import, Solo character selection and loading handoff, Stage 1 menu, stage camera, Gameplay, and rendered LAN passed. The snapshot is `%TEMP%/dark-bebu-stage-scenes-iwgmn816`.
+- 6 December 2026, stage scenes. Moved `Stage1Entry.tscn` and `Stage1QA.tscn` into a dedicated stage folder and updated their biome catalog and fixture callers. Their current folder is `scenes/stages/Stage1/`. Neither scene had a scene UID in its header. Smoke with import, Solo character selection and loading handoff, Stage 1 menu, stage camera, Gameplay, and rendered LAN passed. The snapshot is `%TEMP%/dark-bebu-stage-scenes-iwgmn816`.
 
 - 6 December 2026, QA scenes. Moved the five QA entries as listed above. Godot resolved the preserved Class Terrain `uid://dkw5uf06h6fcd`, Game Terrain `uid://dbtsewrblguvi`, Leshen `uid://bwdchggphb2id`, and Character Selection UIDs from their new paths. Class Skill and Monster AI had no scene UID in their headers. Smoke with import, all five direct launches, class switch and terrain parity, live HUD settings, stage projectile perception, Game Terrain perception, monster map switching, and Leshen controls passed. Fixed four fixture paths assembled from scene names and checked the standalone class fixtures for projectile pass-through and dash cooldown. Game Terrain perception logged resource and RID diagnostics at shutdown after its success marker. Backups are `%TEMP%/dark-bebu-qa-scenes-urivo9yj` and `%TEMP%/dark-bebu-fixture-paths-3pa_2_ed`.
 

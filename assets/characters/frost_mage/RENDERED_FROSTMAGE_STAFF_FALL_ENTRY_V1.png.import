@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://debkv4xci285n"
-path="res://.godot/imported/RENDERED_FIREMAGE_STAFF_MOVE_V4.png-5b835ed71cfdf0433b434a137023ab00.ctex"
+uid="uid://dn4i2dfkrtw25"
+path="res://.godot/imported/RENDERED_FROSTMAGE_STAFF_FALL_ENTRY_V1.png-06e7781997a81b2f1d7bb62fe65fd51a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/fire_mage/RENDERED_FIREMAGE_STAFF_MOVE_V4.png"
-dest_files=["res://.godot/imported/RENDERED_FIREMAGE_STAFF_MOVE_V4.png-5b835ed71cfdf0433b434a137023ab00.ctex"]
+source_file="res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_FALL_ENTRY_V1.png"
+dest_files=["res://.godot/imported/RENDERED_FROSTMAGE_STAFF_FALL_ENTRY_V1.png-06e7781997a81b2f1d7bb62fe65fd51a.ctex"]
 
 [params]
 

@@ -10,7 +10,7 @@ func run() -> void:
         [1, Vector2(420,512), Vector2(1100,384), true]
     ]
     for c in cases:
-        var a = load("res://scenes/qa/monsters/LeshenControlArena.tscn").instantiate()
+        var a = load("res://scenes/qa/monsters/boss/set1/set1boss.tscn").instantiate()
         root.add_child(a)
         if c[0] == 1: a._switch_map()
         a.leshen.global_position = c[1]

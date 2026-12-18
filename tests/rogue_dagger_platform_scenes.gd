@@ -38,7 +38,7 @@ func run() -> void:
         return
     print("GAMETERRAIN_DAGGER_PLATFORM_OK")
     arena.free()
-    var stage = load("res://scenes/stages/ancient_forest/Stage1QA.tscn").instantiate()
+    var stage = load("res://scenes/stages/Stage1/Stage1QA.tscn").instantiate()
     root.add_child(stage)
     await process_frame
     assert(stage.activate_character(1))

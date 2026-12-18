@@ -66,6 +66,12 @@ func run() -> void:
         if not check(fallback != null and fallback.atlas == idle.atlas and fallback.region.size == Vector2(32, 32),
                 "Missing default portrait must fall back to the idle crop for %s." % CLASSES.IDS[index]):
             return
+        var class_key: String = CLASSES.NODE_NAMES[index]
+        var idle_only := {"classes": {class_key: {"actions": body.classes[class_key].actions}}}
+        var hud_fallback := CLASSES.default_portrait(index, idle_only) as AtlasTexture
+        if not check(hud_fallback != null and hud_fallback.atlas == idle.atlas and hud_fallback.region == fallback.region,
+                "HUD and selection must share the idle fallback for %s." % CLASSES.IDS[index]):
+            return
         for row in CLASSES.SKILL_NAMES[index].size():
             var shown: Texture2D = selection.rows[row].get_node("Icon").texture
             if not check(shown != null and shown.resource_path == CLASSES.icon_path(index, row, icons),

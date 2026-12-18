@@ -1,7 +1,7 @@
 extends SceneTree
 func _initialize(): run.call_deferred()
 func run():
- var a=load("res://scenes/qa/monsters/MonsterAIArena.tscn").instantiate()
+ var a=load("res://tests/fixtures/set1_mobs_mechanics.tscn").instantiate()
  root.add_child(a)
  current_scene=a
  await process_frame
@@ -19,6 +19,10 @@ func run():
   for child in a.get_children():
    if child.get_script()==preload("res://scripts/monster_spider_web.gd"):
     if not launched and (child.remaining > 6.0 or child.remaining < 5.8): push_error("Wisp spark lifetime incorrect"); quit(1); return
+    if not launched and not is_equal_approx(child.velocity.length(), 691.2):
+     push_error("Wisp spark launched at %.1f units/s instead of 691.2" % child.velocity.length())
+     quit(1)
+     return
     if absf(child.visual_scale - w.WISP_BASE_SCALE * 1.5 * 1.3)>0.001 or absf(child.visual_scale * child.impact_scale_multiplier - w.WISP_BASE_SCALE * 1.5 * 1.7)>0.001:
      push_error("Wisp projectile or impact scale incorrect"); quit(1); return
     launched=true

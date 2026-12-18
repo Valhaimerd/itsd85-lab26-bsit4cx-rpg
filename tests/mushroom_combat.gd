@@ -2,7 +2,7 @@ extends SceneTree
 func _initialize(): run.call_deferred()
 func fail(s): push_error(s); quit(1)
 func run():
- var a=load("res://scenes/qa/monsters/MonsterAIArena.tscn").instantiate()
+ var a=load("res://tests/fixtures/set1_mobs_mechanics.tscn").instantiate()
  root.add_child(a)
  current_scene=a
  await process_frame
@@ -30,7 +30,7 @@ func run():
  if m.state != "attack": fail("contact failed %s" % m.state); return
  if not m.sprite.is_playing(): fail("attack animation did not resume"); return
  for i in range(85): await physics_frame
- if p.test_health != 91.0 or m.cooldown < 7.0: fail("damage/cooldown hp %s cd %s" % [p.test_health,m.cooldown]); return
+ if p.test_health != 91.0 or m.cooldown < 7.0: fail("spore hit/cooldown hp %s cd %s" % [p.test_health,m.cooldown]); return
  p.body.position.x += 250
  for i in range(200): await physics_frame
  if p.test_health != 88.0: fail("poison ticks hp %s" % p.test_health); return

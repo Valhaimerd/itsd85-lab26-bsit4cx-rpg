@@ -97,10 +97,10 @@ func stop_discovery() -> void:
 func discovered_rooms() -> Array[Dictionary]:
 	return _discovery.rooms()
 
-func configure_identity(name: String, progress_path := PROGRESS.PATH) -> void:
+func configure_identity(player_name: String, progress_path := PROGRESS.PATH) -> void:
 	if _peer != null:
 		return
-	_name = sanitize_player_name(name)
+	_name = sanitize_player_name(player_name)
 	_progress_path = progress_path
 
 func local_addresses() -> PackedStringArray:
@@ -221,8 +221,8 @@ func confirm_map() -> void:
 func set_hovered_class(class_id: StringName) -> void:
 	_command("hover", CLASS_IDS.find(class_id))
 
-func set_class_ready(class_id: StringName, ready: bool) -> void:
-	_command("ready" if ready else "unready", CLASS_IDS.find(class_id))
+func set_class_ready(class_id: StringName, is_ready: bool) -> void:
+	_command("ready" if is_ready else "unready", CLASS_IDS.find(class_id))
 
 func report_loaded(attempt_id: int) -> void:
 	_command("loaded", attempt_id)
@@ -300,9 +300,9 @@ func _process(_delta: float) -> void:
 			if now >= _load_until:
 				_open_lobby("Loading timed out. The party can try again.")
 
-func _new_player(id: int, seat: int, name: String) -> Dictionary:
+func _new_player(id: int, seat: int, player_name: String) -> Dictionary:
 	return {
-		"peer_id": id, "seat": seat, "name": sanitize_player_name(name),
+		"peer_id": id, "seat": seat, "name": sanitize_player_name(player_name),
 		"preview": -1, "locked": -1, "load": "Waiting",
 	}
 
@@ -615,8 +615,8 @@ func _flush_departures() -> void:
 	if not _hosting or departed.is_empty():
 		return
 	var playing_now := _phase == "playing" and seconds_remaining() == 0.0
-	for name in departed:
-		_broadcast_chat("system", "", "%s left the game" % name if playing_now else "%s left the lobby" % name)
+	for player_name in departed:
+		_broadcast_chat("system", "", "%s left the game" % player_name if playing_now else "%s left the lobby" % player_name)
 	var committed := _phase in ["countdown", "loading", "revealing"] or (_phase == "playing" and not playing_now)
 	if committed or (_phase in ["map_list", "map_details", "selecting"] and _players.size() < 2):
 		_open_lobby("%s left the party." % ", ".join(departed))
@@ -626,7 +626,7 @@ func _flush_departures() -> void:
 		_publish()
 
 @rpc("any_peer", "call_remote", "reliable")
-func _hello(protocol: int, build: String, name: String, sent: int) -> void:
+func _hello(protocol: int, build: String, player_name: String, sent: int) -> void:
 	var sender := multiplayer.get_remote_sender_id()
 	if not _hosting or not _pending_admission.has(sender):
 		return
@@ -644,7 +644,7 @@ func _hello(protocol: int, build: String, name: String, sent: int) -> void:
 		_pending_admission[sender] = Time.get_ticks_msec() + 2000
 		return
 	_pending_admission.erase(sender)
-	_players[sender] = _new_player(sender, seat, name)
+	_players[sender] = _new_player(sender, seat, player_name)
 	_clock_reply.rpc_id(sender, sent, Time.get_ticks_msec())
 	_publish()
 

@@ -51,7 +51,7 @@ static func _paladin(test: SceneTree, runtime: Node, caster: Node, recipient: No
         # Set the same damage-check checkpoint for all three HUDs.
         recipient.test_health = 54.0
         recipient.receive_stage_damage(10.0)
-    if not test.check(await test.until(func(): return _shows_health(runtime, recipient, 46.0), 6), "Divine Oath failed the incoming damage check"): return false
+    if not test.check(await test.until(func(): return _shows_health(runtime, recipient, 48.0), 6), "Divine Oath failed the incoming damage check"): return false
     if not test.check(await test.until(func(): return _has_status(runtime.player, "divine_oath") == (runtime.player == recipient)) and observer.test_health == 50.0,
         "Only the selected ally may show Divine Oath"): return false
     return test.check(await test.until(func(): return _has_oath_glint(runtime, recipient), 4),
@@ -59,27 +59,27 @@ static func _paladin(test: SceneTree, runtime: Node, caster: Node, recipient: No
 
 static func _priest(test: SceneTree, runtime: Node, caster: Node, recipient: Node, observer: Node) -> bool:
     if not await _cast(test, runtime, caster, "qa_skill_weapon", "rogue_priest_hold", 0): return false
-    if not test.check(await test.until(func(): return _shows_health(runtime, recipient, 60.0), 7), "Targeted Radiant Burst missed the injured teammate"): return false
-    if not test.check(await test.until(func(): return _has_status(runtime.player, "healing_focus") == (runtime.player == recipient)),
-        "Radiant Burst's Focus icon must appear only on the healed ally"): return false
+    if not test.check(await test.until(func(): return _shows_health(runtime, recipient, 60.5), 7), "Targeted Radiant Burst missed the injured teammate or its first Focus bonus"): return false
+    if not test.check(await test.until(func(): return _has_status(runtime.player, "healing_focus") == (runtime.player == caster)),
+        "Radiant Burst's Focus icon must appear only on the Priest"): return false
     if not await _cast(test, runtime, caster, "qa_skill_2", "rogue_priest_hold"): return false
-    if not test.check(await test.until(func(): return _shows_health(runtime, recipient, 79.8), 7), "Circle failed to account for max HP and Healing Focus"): return false
-    if runtime.player == recipient and not test.check(await test.until(func():
-        return recipient.get_node("SkillHUD").active_status_effects.any(func(effect: Dictionary):
+    if not test.check(await test.until(func(): return _shows_health(runtime, recipient, 80.3), 7), "Circle failed to account for max HP and Healing Focus"): return false
+    if runtime.player == caster and not test.check(await test.until(func():
+        return caster.get_node("SkillHUD").active_status_effects.any(func(effect: Dictionary):
             return effect.id == "healing_focus" and effect.stacks == 2 and effect.seconds > 0.0), 4),
-        "The focused ally did not see both stacks"): return false
+        "The Priest did not see both Focus stacks"): return false
     if not await _cast(test, runtime, caster, "qa_skill_3", "rogue_priest_hold"): return false
     if runtime.host:
         if not test.check(await test.until(func(): return caster.barrier_left > 0.0), "Barrier cast failed"): return false
         recipient.receive_stage_damage(10.0)
-        if not test.check(is_equal_approx(recipient.test_health, 79.8), "Barrier failed to block the hit"): return false
+        if not test.check(is_equal_approx(recipient.test_health, 80.3), "Barrier failed to block the hit"): return false
     if not test.check(await test.until(func(): return _has_status(runtime.player, "barrier") == (runtime.player != observer), 6),
         "Barrier did not reach an ally inside its boundary"): return false
     if runtime.host:
         await test.create_timer(0.5).timeout
         recipient.body.global_position.x = 1430.0
         recipient.receive_stage_damage(10.0)
-    if not test.check(await test.until(func(): return (_shows_health(runtime, recipient, 69.8) and
+    if not test.check(await test.until(func(): return (_shows_health(runtime, recipient, 72.3) and
         _has_status(runtime.player, "barrier") == (runtime.player == caster)), 6),
         "Leaving Barrier did not restore damage and remove the ally's icon"): return false
     return test.check(observer.test_health == 50.0, "The outside ally gained healing or protection")

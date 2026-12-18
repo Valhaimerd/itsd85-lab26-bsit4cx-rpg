@@ -18,13 +18,13 @@ func run() -> void:
     var center := Vector2(795, 560)
     for direction in [-1, 0, 1]:
         for sample in range(20):
-            scene.rain_jobs.append({"elapsed": 0.0, "delay": 0.0, "count": 4, "target": center, "surface": scene.get_node("Floor"), "direction": direction})
+            scene.rain_jobs.append({"elapsed": 0.0, "delay": 0.0, "count": 4, "target": center, "direction": direction})
             scene._advance_rain_jobs(1.0)
             for child in scene.get_children():
                 if child.get_script() != null and child.get_script().resource_path == "res://scripts/archer_test_projectile.gd" and child.kind == "rain" and not child.is_queued_for_deletion():
                     var velocity: Vector2 = child.launch_velocity
                     var destination: Vector2 = child.global_position + velocity * ((center.y - child.global_position.y) / velocity.y)
-                    check(absf(destination.x - center.x) <= scene.RAIN_RADIUS, "Rain must land inside the selected circle")
+                    check(absf(destination.x - center.x) <= scene.RAIN_HALF_WIDTH + 0.01, "Rain must land inside the horizontal landing span")
                     check(signf(velocity.x) == direction, "Rain must tilt toward its target from Archer's side")
                     check(absf(velocity.length() - scene.ARROW_MAX_SPEED) < 0.01, "Rain must retain full-shot speed")
                     child.queue_free()

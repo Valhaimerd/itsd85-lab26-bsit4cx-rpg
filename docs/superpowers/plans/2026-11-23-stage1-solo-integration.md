@@ -8,7 +8,7 @@
 
 **Tech:** Current Godot project, GDScript and existing assets. No new dependencies.
 
-**Design:** `docs/superpowers/specs/2026-11-23-ancient-forest-stage-flow-design.md`; accepted points and existing-code provenance: `C:/Users/Valhaimerd/Desktop/resources/arena-platformer-foundation/ANCIENT-FOREST-SPAWN-DESIGN.md`; consult project and resources `AGENTS.md`, character integration guides and registries, monster integration/AI playbook and relevant species/boss records before implementation.
+**Design:** `docs/superpowers/specs/2026-11-23-ancient-forest-stage-flow-design.md`; accepted points and existing-code provenance: [Ancient Forest spawn design](<C:/Users/Valhaimerd/Desktop/resources/stages/Stage 1 - Ancient Forest/ANCIENT-FOREST-SPAWN-DESIGN.md>); consult project and resources `AGENTS.md`, character integration guides and registries, monster integration/AI playbook and relevant species/boss records before implementation.
 
 ## Non-negotiable boundaries
 

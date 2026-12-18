@@ -227,7 +227,7 @@ func run() -> void:
     assert(selection.selected == 2 and badge.visible)
     selection.rows[1].pressed.emit()
     assert(selection.detail_name.text == "Barrage")
-    assert(selection.detail_grid.get_child(0).get_node("Value").text == "12 / arrow")
+    assert(selection.detail_grid.get_child(0).get_node("Value").text == "12 / hit")
     selection.ready_button.pressed.emit()
     assert(room.requests.pop_back() == ["ready", &"archer", true])
     selection.details_button.pressed.emit()

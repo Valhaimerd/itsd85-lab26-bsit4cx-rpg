@@ -31,4 +31,4 @@ func refresh_presentation() -> void:
     if window_track.visible:
         window_fill.size = Vector2(window_track.size.x * clampf(1.0 - qa.wall_window / 6.0, 0.0, 1.0), 6)
         wall_count.text = str(qa.wall_remaining)
-        slots[3].timer.text = "%.1fs" % qa.wall_window
+        slots[3].timer.text = "%ds" % ceili(qa.wall_window)

@@ -34,8 +34,9 @@ func _initialize() -> void:
 
 func _run() -> void:
     var expected_health := [120.0, 90.0, 100.0, 130.0, 100.0, 100.0, 100.0, 100.0]
+    var expected_armor := [2, 1, 0, 2, 0, 0, 0, 0]
     for index in range(expected_health.size()):
-        var stage = load("res://scenes/stages/ancient_forest/Stage1QA.tscn").instantiate()
+        var stage = load("res://scenes/stages/Stage1/Stage1QA.tscn").instantiate()
         root.add_child(stage)
         assert(stage.activate_character(index), "Class activation failed")
         for frame in range(8):
@@ -43,6 +44,7 @@ func _run() -> void:
         var actor = stage.player
         assert(is_equal_approx(actor.test_health, expected_health[index]), "Incorrect opening HP for class %d" % index)
         assert(is_equal_approx(actor.max_health, expected_health[index]), "Incorrect HP cap for class %d" % index)
+        _check_armor(actor, expected_armor[index])
         if index != 2:
             assert(is_equal_approx(actor.current.sprite_frames.get_animation_speed("attack"), 12.0))
         var target := Target.new()
@@ -62,6 +64,25 @@ func _run() -> void:
     print("STAGE1_CHARACTER_BALANCE_OK")
     quit()
 
+func _check_armor(actor, armor: int) -> void:
+    var opening_health: float = actor.test_health
+    actor.test_health -= 10.0
+    var injured_health: float = actor.test_health
+    actor.receive_stage_damage(maxf(0.0, armor - 0.5))
+    actor.receive_stage_damage(float(armor))
+    assert(is_equal_approx(actor.test_health, injured_health), "Hits at or below Armor neither hurt nor heal")
+    actor.receive_stage_damage(5.5)
+    actor.receive_stage_damage(5.5, true)
+    var after_hits := injured_health - 2.0 * (5.5 - armor)
+    assert(is_equal_approx(actor.test_health, after_hits), "Armor subtracts a flat amount from each hit")
+    var poison: Node = actor.get_node("MonsterQAPoison")
+    poison.apply_poison()
+    poison.apply_poison()
+    poison._physics_process(1.0)
+    assert(is_equal_approx(actor.test_health, after_hits - 2.0), "Each poison stack bypasses Armor")
+    poison.stacks.clear()
+    actor.test_health = opening_health
+
 func _warrior(actor, target: Target) -> void:
     actor.test_health = 100.0
     var second := Target.new()
@@ -80,21 +101,27 @@ func _warrior(actor, target: Target) -> void:
     assert(is_equal_approx(target.health, 162.0), "Maximum throw charge deals 16 damage")
     assert(is_equal_approx(actor.test_health, 102.0) and actor.passive_stacks == 1)
     actor._begin_skill(3)
-    assert(is_equal_approx(actor.preparation_total, 1.5), "Berserker wind-up is 1.5 seconds")
+    assert(is_equal_approx(actor.preparation_total, 2.0), "Berserker wind-up is two seconds")
     actor.cancel_skill()
     assert(is_zero_approx(actor.berserk_left))
     actor._begin_skill(3)
-    await create_timer(1.4).timeout
-    assert(is_zero_approx(actor.berserk_left), "Berserker remains in wind-up at 1.4 seconds")
+    await create_timer(1.9).timeout
+    assert(is_zero_approx(actor.berserk_left), "Berserker remains in wind-up at 1.9 seconds")
     await create_timer(0.22).timeout
-    assert(actor.berserk_left > 9.7, "Berserker completes around 1.5 seconds")
+    assert(actor.berserk_left > 9.7, "Berserker completes around two seconds")
+    assert(is_zero_approx(actor.skill_cooldowns[3]) and not actor._skill_eligible(3))
+    var buff_health: float = actor.test_health
+    actor.receive_stage_damage(10.0)
+    assert(is_equal_approx(actor.test_health, buff_health - 11.0), "Berserker amplifies hits before Armor")
+    actor.test_health = buff_health
     actor.projectile_hit(target, 0.0)
     assert(is_equal_approx(actor.test_health, 104.0), "Berserker adds 1 HP to the normal 1 HP heal")
     actor._update_timers(0.101)
     actor.test_health = actor.max_health - 1.0
     actor.projectile_hit(target, 0.0)
     assert(is_equal_approx(actor.test_health, actor.max_health))
-    actor.berserk_left = 0.0
+    actor._update_timers(actor.berserk_left)
+    assert(is_equal_approx(actor.skill_cooldowns[3], 16.0))
     actor.test_health = 102.0
     actor.passive_stacks = 0
     actor._update_timers(0.101)
@@ -116,7 +143,7 @@ func _warrior(actor, target: Target) -> void:
     assert(is_equal_approx(actor.whirlwind_left, 5.25))
     assert(is_zero_approx(actor.skill_cooldowns[0]))
     actor.take_test_damage(10.0)
-    assert(is_equal_approx(actor.test_health, 93.0))
+    assert(is_equal_approx(actor.test_health, 95.0), "Armor applies after Whirlwind reduces the hit")
     var before_spin := target.health
     actor._handle_skills(0.001)
     assert(is_equal_approx(target.health, before_spin - 5.0), "Whirlwind deals 5 base damage per tick")
@@ -172,7 +199,7 @@ func _rogue(actor, target: Target) -> void:
     assert(not preload("res://scripts/monster_wolf_ai.gd").can_detect_actor(actor))
     actor.mutilate_immunity_left = 0.0
     actor.take_test_damage(5.0)
-    assert(is_equal_approx(actor.test_health, 83.0))
+    assert(is_equal_approx(actor.test_health, 84.0), "Armor reduces the hit after Swipe immunity ends")
     actor.test_health = 89.0
     _mutilate_kill(actor, target)
     assert(is_equal_approx(actor.test_health, 90.0), "Mutilate respects Rogue's new max HP")
@@ -216,7 +243,7 @@ func _archer(actor, target: Target) -> void:
     Input.action_release("qa_attack")
     await physics_frame
     actor._activate_power_shot()
-    assert(actor.prepared_arrows == 5 and is_equal_approx(actor.skill_cooldowns[1], 10.0))
+    assert(actor.prepared_arrows == 5 and is_zero_approx(actor.skill_cooldowns[1]) and not actor._power_shot_ready())
     for hit in range(6):
         actor.archer_arrow_hit(target, "power")
     assert(is_equal_approx(target.health, 132.5))
@@ -285,6 +312,8 @@ func _paladin(actor, target: Target) -> void:
     actor.self_oath_remaining = 8.0
     actor._release_daggers(Vector2.RIGHT)
     assert(is_equal_approx(target.health, 173.2), "Self Oath increases the 8-damage mace hit by 10 percent")
+    actor.receive_stage_damage(10.0)
+    assert(is_equal_approx(actor.test_health, 99.0), "Self Oath reduces damage before Paladin Armor")
     actor.self_oath_remaining = 0.0
     actor._begin_paladin(2)
     Input.action_press("qa_skill_weapon")
@@ -319,10 +348,19 @@ func _priest(actor, target: Target) -> void:
     actor._step_skill(0.7)
     actor._release_cast(0)
     actor._step_skill(0.25)
-    assert(is_equal_approx(actor.test_health, 70.0))
+    assert(is_equal_approx(actor.test_health, 70.5), "The first weapon cast heals with its own Focus stack")
     assert(is_zero_approx(actor.skill_cooldowns[0]))
     actor._step_skill(0.351)
     assert(is_equal_approx(actor.skill_cooldowns[0], 2.0))
+    actor._begin_cast(1)
+    actor.cancel_skill()
+    assert(is_zero_approx(actor.skill_cooldowns[1]), "Canceling Penance preparation spends no cooldown")
+    actor._begin_cast(1)
+    actor._step_skill(actor.skill_duration)
+    assert(actor.transition == "rogue_priest_channel" and is_zero_approx(actor.skill_cooldowns[1]))
+    actor._step_skill(actor.CHANNEL_LIMIT * 0.5)
+    actor.cancel_skill()
+    assert(is_equal_approx(actor.skill_cooldowns[1], 10.0), "Canceling Penance starts its proportional cooldown")
     actor._start_barrier()
     assert(is_equal_approx(actor.barrier_left, 8.0) and is_zero_approx(actor.skill_cooldowns[3]))
     assert(not actor._eligible(3))
@@ -333,18 +371,49 @@ func _priest(actor, target: Target) -> void:
 
 func _fire(actor, target: Target) -> void:
     actor._release_daggers(Vector2.RIGHT)
-    assert(is_equal_approx(target.health, 194.0))
+    assert(is_equal_approx(target.health, 194.0) and actor.fire_status.is_empty(), "The staff deals base damage to an unlit enemy")
     actor._fireball_impact(target.global_position + Vector2(0, -30))
-    assert(is_equal_approx(target.health, 180.0))
-    actor.fire_status.clear()
-    actor._fire_hit(target, 4.0, true)
+    assert(is_equal_approx(target.health, 180.0), "The Fireball that starts Burning deals base damage")
+    var target_id := target.get_instance_id()
+    assert(actor.fire_status[target_id].burn_left == 8.0, "The equipped passive extends Burning to eight seconds")
     actor._advance_fire_status(0.5)
-    actor._fire_hit(target, 4.0, true)
+    actor._release_daggers(Vector2.RIGHT)
+    assert(is_equal_approx(target.health, 174.0) and is_equal_approx(actor.fire_status[target_id].burn_left, 7.5),
+        "A staff hit deals normal damage to a burning enemy and leaves its timer unchanged")
+    actor._fire_skill_hit(target, 4.0)
+    assert(is_equal_approx(target.health, 169.4) and actor.fire_status[target_id].burn_left == 8.0,
+        "The next Fire skill hit receives the flat bonus and refreshes Burning")
     var before := target.health
     actor._advance_fire_status(0.5)
-    assert(is_equal_approx(target.health, before - 1.0), "Burn keeps its tick cadence on refresh")
+    assert(is_equal_approx(target.health, before - 1.0), "Burn keeps its one-damage ticks and cadence on refresh")
     actor._advance_fire_status(7.5)
-    assert(is_equal_approx(target.health, before - 8.0), "Burn has eight one-HP ticks")
+    assert(is_equal_approx(target.health, before - 8.0) and actor.fire_status.is_empty(), "Eight one-damage ticks finish the extended burn")
+    before = target.health
+    actor._fire_skill_hit(target, 4.0)
+    assert(is_equal_approx(target.health, before - 4.0), "A skill receives no bonus when the previous burn has expired")
+    actor._clear_burning()
+
+    var stage: Node = actor.get_parent()
+    var base_mage: Node = stage.create_party_actor(5, false, null, 2)
+    base_mage.scorching_flames_equipped = false
+    before = target.health
+    base_mage._fire_skill_hit(target, 4.0)
+    base_mage._fire_skill_hit(target, 4.0)
+    assert(is_equal_approx(target.health, before - 8.0) and base_mage.fire_status[target_id].burn_left == 6.0,
+        "Without Scorching Flames, hits deal base damage and refresh a six-second burn")
+    before = target.health
+    actor._fire_skill_hit(target, 4.0)
+    assert(is_equal_approx(target.health, before - 4.6), "A Fire Mage skill benefits from another caster's active Burning")
+    var rogue: Node = stage.create_party_actor(1, false, null, 3)
+    before = target.health
+    rogue._combat_hit(target, 4.0)
+    assert(is_equal_approx(target.health, before - 4.0), "Other classes deal their normal damage to a burning enemy")
+    before = target.health
+    base_mage._advance_fire_status(6.0)
+    assert(is_equal_approx(target.health, before - 6.0) and base_mage.fire_status.is_empty(), "Base Burning deals six one-damage ticks")
+    base_mage.queue_free()
+    rogue.queue_free()
+
     actor._begin_fire(1)
     var formation: AudioStreamPlayer
     for player in actor.class_audio.get_children():
@@ -357,14 +426,18 @@ func _fire(actor, target: Target) -> void:
     assert(is_zero_approx(actor.skill_cooldowns[1]))
     actor.cancel_skill()
     assert(is_equal_approx(actor.skill_cooldowns[1], 6.0))
-    actor.wall_window = 0.001
-    actor._advance_wall_window(0.001)
+    assert(actor._place_wall(actor.body.global_position + Vector2(-400, 0)))
+    actor._advance_wall_window(actor.wall_window)
+    assert(actor.wall_cast_active and is_zero_approx(actor.skill_cooldowns[3]))
+    var wall = actor.walls[0]
+    wall._physics_process(wall.remaining)
+    actor._advance_wall_window(0.0)
     assert(is_equal_approx(actor.skill_cooldowns[3], 12.0))
 
 func _frost(actor, target: Target) -> void:
     actor._release_daggers(Vector2.RIGHT)
     assert(is_equal_approx(target.health, 194.0))
-    actor._frost_projectile_hit("icicle", target.global_position, target)
+    actor._frost_projectile_hit(0, "icicle", target.global_position, target)
     assert(is_equal_approx(target.health, 181.0))
     actor._blizzard_shard_hit(target)
     assert(not target.frozen)
@@ -397,7 +470,19 @@ func _arcane(actor, target: Target) -> void:
     assert(is_zero_approx(actor.skill_cooldowns[0]))
     actor._step_skill(0.46)
     assert(is_equal_approx(actor.skill_cooldowns[0], 2.0))
-    assert(is_equal_approx(actor.target_range_for_skill(1), 896.0))
+    assert(is_equal_approx(actor.target_range_for_skill(0), 650.0))
+    assert(is_equal_approx(actor.target_range_for_skill(1), 715.0))
+    assert(is_equal_approx(actor.target_range_for_skill(2), 760.0))
+    actor._begin_arcane(1)
+    actor.cancel_skill()
+    assert(is_zero_approx(actor.skill_cooldowns[1]), "Canceling Arcane Missiles preparation spends no cooldown")
+    actor._begin_arcane(1)
+    actor._step_skill(actor.skill_duration)
+    actor.arcane_target = target
+    actor._release_arcane(1)
+    assert(actor.transition == "rogue_arcane_volley" and is_zero_approx(actor.skill_cooldowns[1]))
+    actor.cancel_skill()
+    assert(is_equal_approx(actor.skill_cooldowns[1], 8.0), "Canceling the active missile volley starts its full cooldown")
     actor._begin_arcane(2)
     actor._step_skill(0.81)
     assert(is_zero_approx(actor.skill_cooldowns[2]))

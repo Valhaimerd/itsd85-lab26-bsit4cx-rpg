@@ -34,7 +34,19 @@ func run() -> void:
     assert(down.visible and not up.visible)
     assert(down.mouse_filter == Control.MOUSE_FILTER_IGNORE and up.mouse_filter == Control.MOUSE_FILTER_IGNORE)
     assert(screen.content.find_children("*", "Button", true, false).size() == 2)
-    assert(selector.get_node("ProgressionArrow") is TextureRect)
+    var progression := selector.get_node("ProgressionArrow") as TextureRect
+    assert(progression.texture.resource_path.ends_with("/RENDERED_MAP_DIRECTION_TRIANGLE_V1.png"))
+    var back_icon := back_button.icon
+    var left_triangle := progression.texture.get_image().duplicate() as Image
+    left_triangle.flip_x()
+    assert(back_icon.get_image().get_data() == left_triangle.get_data())
+    var back_frame := back_button.get_theme_stylebox("normal") as StyleBoxTexture
+    assert(back_frame.texture.get_height() < screen.button_skin.texture.get_height())
+    var indicator := progression.texture.get_image().duplicate() as Image
+    indicator.rotate_90(CLOCKWISE)
+    assert(down.texture.get_image().get_data() == indicator.get_data())
+    indicator.rotate_180()
+    assert(up.texture.get_image().get_data() == indicator.get_data())
 
     var active_card := selector.get_node("AncientForestCard") as Panel
     var border := active_card.get_theme_stylebox("panel") as StyleBoxTexture
@@ -100,6 +112,9 @@ func run() -> void:
     var details := screen.content.get_node("MapDetailsCard") as Control
     assert(screen.content.get_child_count() == 1)
     assert(details.has_node("Back") and details.has_node("Select"))
+    var details_back := details.get_node("Back") as Button
+    var details_back_frame := details_back.get_theme_stylebox("normal") as StyleBoxTexture
+    assert(details_back.icon == back_icon and details_back_frame.texture == back_frame.texture)
     assert(Rect2(Vector2.ZERO, screen.content.size).encloses(details.get_rect()))
     assert(details.position.y <= 16.0 and screen.content.size.y - details.get_rect().end.y <= 16.0)
     assert((details.get_node("WaveCount") as Label).text == "8 waves")
@@ -162,6 +177,9 @@ func run() -> void:
     portraits.append(sections[2].get_node("Leshen"))
     for index in range(portraits.size()):
         var portrait = portraits[index]
+        var frame := portrait.get_node("PortraitFrame") as Panel
+        assert(frame.size.x == frame.size.y and frame.get_theme_stylebox("panel") == border)
+        assert(frame.mouse_filter == Control.MOUSE_FILTER_IGNORE)
         portrait.grab_focus()
         portrait.pressed.emit()
         var modal := screen.canvas.get_node("MonsterDetailsOverlay") as Control
@@ -263,8 +281,8 @@ func run() -> void:
     future.monsters = STAGE_DETAILS.forest_roster([range(10)])
     var balance := [
         [35, 120, 8, 3], [60, 90, 10, 3], [50, 110, 10, 3], [30, 80, 6, 6],
-        [25, 95, 8, 5], [25, 150, 9, 8], [90, 80, 22, 3], [70, 85, 18, 1],
-        [75, 85, 14, 3], [25, 160, 6, 1],
+        [25, 95, 8, 5], [25, 150, 9, 8], [180, 80, 22, 3], [140, 85, 18, 1],
+        [160, 85, 14, 3], [25, 160, 6, 1],
     ]
     for index in range(balance.size()):
         var profile: Dictionary = future.monsters[index]
@@ -395,6 +413,17 @@ func check_scenario_unlocks(screen: Control, progress_path: String) -> void:
             var caption := moss.find_children("*", "Label", false, false)[0] as Label
             assert(roster_scroll.get_global_rect().grow(1.0).encloses(caption.get_global_rect()),
                 "The roster scrollbar must reveal the full last caption")
+            var updated_hp := {"Wisp": "25 HP", "Golem": "180 HP", "Troll": "140 HP", "MossMonster": "160 HP"}
+            for monster: String in updated_hp:
+                roster_scroll.find_child(monster, true, false).pressed.emit()
+                var monster_stats := screen.canvas.find_child("Stats", true, false) as VBoxContainer
+                var health_row := monster_stats.find_children("*", "HBoxContainer", false, false)[0]
+                assert(health_row.get_node("Value").text == updated_hp[monster], "%s preview has outdated HP" % monster)
+                if monster == "Wisp":
+                    var mechanics := monster_stats.get_node_or_null("Mechanics") as Label
+                    assert(mechanics != null and mechanics.text == "Projectile speed · 691.2 units/s",
+                        "Wisp's preview must show its current projectile speed")
+                screen._close_detail_popup()
         details.get_node("Boss/Leshen").pressed.emit()
         var stats := screen.canvas.find_child("Stats", true, false) as VBoxContainer
         var rows := stats.find_children("*", "HBoxContainer", false, false)

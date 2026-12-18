@@ -79,6 +79,7 @@
       "frames": 8,
       "fps": 10,
       "loop": true,
+      "mace_head_pixels": [[49.5, 15.5], [49.5, 15.5], [49.5, 16], [49.5, 16], [50, 16], [50, 15.5], [49.5, 15.5], [49.5, 15.5]],
       "review": "approved source; native and runtime review required"
     },
     "mace_recover": {
@@ -97,6 +98,7 @@
       "frames": 8,
       "fps": 10,
       "loop": true,
+      "mace_formation": { "pivot_pixels": [32, 31.4375], "scale": 0.6 },
       "review": "approved source; native and runtime review required"
     },
     "purge_strike": {
@@ -124,6 +126,7 @@
       "frames": 8,
       "fps": 10,
       "loop": true,
+      "mace_formation": { "pivot_pixels": [32, 33], "scale": 1.0 },
       "review": "approved source; native and runtime review required"
     },
     "oath_hammer": {

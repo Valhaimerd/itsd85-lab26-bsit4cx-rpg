@@ -6,7 +6,7 @@ Snapshot: 13 November 2026. Workspace paths below are relative to this class dir
 
 ## Phase 2 planning handoff
 
-See the [Frost Mage Phase 2 integration draft](<../../arena-platformer-foundation/FROST-MAGE-PHASE2-INTEGRATION-DRAFT.md>) and [Godot QA handoff](<../../../../../../Dev/ITSD85-Game/itsd-85-game/docs/frost-mage-phase2-qa.md>) for the isolated QA scene, current controls, range guidance, proportional effect sizing, Blizzard's terrain rules, delayed Ice Lance freeze, Winter's Chill and outstanding limitations. Production balance and enemy status integration remain open.
+See the [Frost Mage Phase 2 integration draft](<C:/Users/Valhaimerd/Desktop/resources/docs/Integrations/FROST-MAGE-PHASE2-INTEGRATION-DRAFT.md>) and [Godot QA handoff](<../../../../../../Dev/ITSD85-Game/itsd-85-game/docs/frost-mage-phase2-qa.md>) for the isolated QA scene, current controls, range guidance, proportional effect sizing, Blizzard's terrain rules, delayed Ice Lance freeze, Winter's Chill and outstanding limitations. Production balance and enemy status integration remain open.
 
 ## Character body actions
 
@@ -65,7 +65,7 @@ Design: [Frost Mage Attack Effect.md](<Skills/Basic Staff Attack/Frost Mage Atta
 
 ### Icicle
 
-Formation once -> hold loop at the caster emitter -> independent aimed projectile -> one-shot impact on actual contact. Early release before required formation cancels. A successful eligible hit can apply slow; Winter's Chill can empower an eligible Icicle hit to freeze, consuming readiness only on that hit.
+Formation once -> hold loop at the caster emitter -> independent aimed projectile -> one-shot impact on actual contact. Early release before required formation cancels. A successful eligible hit can apply slow. Icicle can also deliver the charged Winter's Chill freeze as the current weapon skill.
 
 Design: [Icicle Skill.md](<Skills/Icicle/Icicle Skill.md>).
 
@@ -117,7 +117,7 @@ Artwork registry: [frost_mage_staff_blizzard_animations.json](<Skills/Blizzard/f
 
 | Component | Native sheet | Frame grid | Decoded GIF preview | Recorded status |
 | --- | --- | --- | --- | --- |
-| `mini_formation` | [RENDERED_FROSTMAGE_STAFF_BLIZZARD_MINI_FORMATION.png](<Skills/Blizzard/Mini Formation/RENDERED_FROSTMAGE_STAFF_BLIZZARD_MINI_FORMATION.png>) | 8 x 64x64 | 100 ms/frame, once | source approved exported review required |
+| `mini_formation` | [Frost Mage runtime manifest](../../frost-mage-phase2-manifest.json) | 12 x 64x64 | 800 ms, once | approved V3 |
 | `mini_hold` | [RENDERED_FROSTMAGE_STAFF_BLIZZARD_MINI_HOLD.png](<Skills/Blizzard/Mini Hold/RENDERED_FROSTMAGE_STAFF_BLIZZARD_MINI_HOLD.png>) | 8 x 64x64 | 100 ms/frame, loop | source approved exported review required |
 | `cloud_creation` | [RENDERED_FROSTMAGE_STAFF_BLIZZARD_CLOUD_CREATION.png](<Skills/Blizzard/Cloud Creation/RENDERED_FROSTMAGE_STAFF_BLIZZARD_CLOUD_CREATION.png>) | 8 x 64x64 | 100 ms/frame, once | source approved exported review required |
 | `cloud_loop` | [RENDERED_FROSTMAGE_STAFF_BLIZZARD_CLOUD_LOOP.png](<Skills/Blizzard/Cloud Loop/RENDERED_FROSTMAGE_STAFF_BLIZZARD_CLOUD_LOOP.png>) | 8 x 64x64 | 100 ms/frame, loop | source approved exported review required |
@@ -154,7 +154,7 @@ Artwork registry: [frost_mage_staff_frozen_animations.json](<Skills/Frozen/frost
 
 ### Winter's Chill
 
-Readiness belongs to gameplay and is consumed only by an eligible Icicle hit; ordinary Icicle can slow. Use the separately documented slow/frozen status visuals only when the corresponding status is actually applied.
+Successful tier skill delivery readies Winter's Chill when it is off cooldown. An eligible weapon-skill hit consumes readiness, applies Frozen, and starts the cooldown. Carry the originating slot through delayed impacts so this rule works across loadouts. Use the separately documented slow/frozen status visuals only when the corresponding status is actually applied.
 
 No dedicated skill folder/registry was found in this workspace snapshot; use the class skill overview and decide whether a separate visual is needed.
 

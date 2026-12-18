@@ -1,7 +1,7 @@
 extends SceneTree
 func _initialize() -> void: run.call_deferred()
 func run() -> void:
-    var a = load("res://scenes/qa/monsters/LeshenControlArena.tscn").instantiate()
+    var a = load("res://scenes/qa/monsters/boss/set1/set1boss.tscn").instantiate()
     root.add_child(a)
     a.leshen.global_position = Vector2(1200, 512)
     a.player.body.global_position = Vector2(300, 512)
@@ -18,7 +18,7 @@ func run() -> void:
     if not a.navigation_map.prepare_profile(ai.navigator.profile):
         push_error("Leshen navigation profile did not become ready"); quit(1); return
     var hit_position: Vector2 = a.player.body.global_position
-    a.player._fire_hit(boss, 5.0, false)
+    a.player._combat_hit(boss, 5.0)
     if not ai.encountered or ai.last_seen != hit_position or ai.memory != 10.0 or not ai.encounter_scream_pending:
         push_error("Unseen direct hit failed to alert Leshen and start an encounter"); quit(1); return
     a.player.body.global_position = Vector2(200, 512)
@@ -51,7 +51,7 @@ func run() -> void:
     boss.action = ""
     ai.charge_remaining = 0.0
     ai.previous_action = ""
-    boss.health = 401.0
+    boss.health = boss.max_health * 0.5 + 1.0
     boss.receive_damage_from(a.player, 1.0)
     ai._physics_process(0.016)
     if ai.phase != 2 or ai.scream_timer > 60.0 or ai.scream_timer < 59.9:

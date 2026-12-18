@@ -3,7 +3,7 @@ func _initialize() -> void: run.call_deferred()
 func run() -> void:
     for map in [0, 1]:
         for offset in [-50.0, 50.0]:
-            var a = load("res://scenes/qa/monsters/LeshenControlArena.tscn").instantiate()
+            var a = load("res://scenes/qa/monsters/boss/set1/set1boss.tscn").instantiate()
             root.add_child(a)
             if map == 1:
                 a._switch_map()

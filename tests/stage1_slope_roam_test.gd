@@ -1,6 +1,6 @@
 extends SceneTree
 
-const STAGE := preload("res://scenes/stages/ancient_forest/Stage1QA.tscn")
+const STAGE := preload("res://scenes/stages/Stage1/Stage1QA.tscn")
 const MANAGER := preload("res://scripts/game_terrain_monsters.gd")
 const NAVIGATION := preload("res://scripts/monster_navigation_map.gd")
 const ROUTES := preload("res://scripts/stages/ancient_forest/stage1_monster_routes.gd")

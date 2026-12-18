@@ -55,14 +55,14 @@ func run() -> void:
             impact = child
     check(is_instance_valid(impact) and impact.global_position.distance_to(target) < 2.0, "Fireball impact matches the predicted contact")
     qa.cancel_skill()
-    qa._fire_hit(enemy, 4.0, true)
+    qa._fire_skill_hit(enemy, 4.0)
     var status: Dictionary = qa.fire_status[enemy.get_instance_id()]
     var emitter: Node2D = status.fx
     await create_timer(0.8).timeout
     check(is_instance_valid(emitter) and emitter.get_child_count() > 0, "Burning emits individual particles")
     for child in emitter.get_children():
         check(child is AnimatedSprite2D and child.animation == "burn_particle", "Burning uses the approved single particle")
-    qa._fire_hit(enemy, 4.0, true)
+    qa._fire_skill_hit(enemy, 4.0)
     check(qa.fire_status[enemy.get_instance_id()].fx == emitter, "Refreshing burn reuses one emitter")
     check(qa.fire_status[enemy.get_instance_id()].burn_left == 8.0, "Refreshing burn resets its duration")
     qa.fire_status[enemy.get_instance_id()].burn_left = 0.01

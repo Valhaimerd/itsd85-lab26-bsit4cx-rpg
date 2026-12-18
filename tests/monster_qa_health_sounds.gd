@@ -1,11 +1,11 @@
 extends SceneTree
 func _initialize(): run.call_deferred()
 func run():
- var a=load("res://scenes/qa/monsters/MonsterAIArena.tscn").instantiate()
+ var a=load("res://tests/fixtures/set1_mobs_mechanics.tscn").instantiate()
  root.add_child(a)
  current_scene=a
  await process_frame
- var expected_hp := [35.0, 60.0, 50.0, 30.0, 25.0, 25.0, 90.0, 70.0, 75.0, 25.0]
+ var expected_hp := [35.0, 60.0, 50.0, 30.0, 25.0, 25.0, 180.0, 140.0, 160.0, 25.0]
  var expected_speed := [120.0, 90.0, 110.0, 80.0, 95.0, 150.0, 80.0, 85.0, 85.0, 160.0]
  for index in range(expected_hp.size()):
   a._select_monster(index)

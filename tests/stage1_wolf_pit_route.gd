@@ -9,7 +9,7 @@ func run() -> void:
     quit(0 if left and right else 1)
 
 func climb(label: String, start: Vector2, goal: Vector2) -> bool:
-    var stage = load("res://scenes/stages/ancient_forest/Stage1QA.tscn").instantiate()
+    var stage = load("res://scenes/stages/Stage1/Stage1QA.tscn").instantiate()
     root.add_child(stage)
     if not stage.activate_character(0):
         stage.free()

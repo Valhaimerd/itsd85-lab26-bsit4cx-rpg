@@ -1,11 +1,11 @@
 extends SceneTree
 
 func _initialize() -> void:
-	if not ResourceLoader.exists("res://scenes/stages/ancient_forest/Stage1QA.tscn"):
+	if not ResourceLoader.exists("res://scenes/stages/Stage1/Stage1QA.tscn"):
 		push_error("Ancient Forest map scene missing")
 		quit(1)
 		return
-	var map = load("res://scenes/stages/ancient_forest/Stage1QA.tscn").instantiate()
+	var map = load("res://scenes/stages/Stage1/Stage1QA.tscn").instantiate()
 	root.add_child(map)
 	await process_frame
 	assert(map.GRID.size() == 16)

@@ -119,8 +119,9 @@ func run() -> void:
         Input.action_release("qa_attack")
     if not check(guest_attacked, "Guest attack did not synchronize"): return
     if host:
+        var old_health: float = guest_actor.test_health
         guest_actor.receive_stage_damage(6.0)
-        if not check(guest_actor.test_health < guest_actor.max_health, "The Priest needs missing HP for the self-heal cast"): return
+        if not check(is_equal_approx(guest_actor.test_health, old_health - 6.0), "The host must apply the full hit to a Priest with zero Armor before synchronizing HP"): return
     else:
         if not check(await until(func(): return guest_actor.transition == "" and guest_actor.test_health < guest_actor.max_health), "The guest did not finish attacking or receive damage"): return
         Input.action_press("qa_skill_weapon")
@@ -241,7 +242,7 @@ func verify_wave_opening(runtime: Node) -> bool:
     if not check(await until(func(): return audio.opened_wave == 1 and audio.wave_start.playing and not audio.wave_growl.playing), "Wave Start did not play before Growl"): return false
     if not check(await until(func(): return audio.wave_start.playing and audio.wave_growl.playing, 3), "Wave Growl did not follow Wave Start"): return false
     var panel = runtime.player.get_node("EncounterQA")
-    if not check(await until(func(): return panel.get("pursuit_label") != null and panel.pursuit_label.text.begins_with("Pursuit in") and " • 03:" in panel.title.text), "The active wave countdown did not reach the HUD"): return false
+    if not check(await until(func(): return panel.get("pursuit_label") != null and panel.pursuit_label.text.begins_with("Pursuit in") and " • 02:" in panel.title.text), "The active wave countdown did not reach the HUD"): return false
     if host:
         runtime.encounter.active_wave_time_left = 0.5
     return check(await until(func(): return audio.pursuit_wave == 1 and audio.wave_active.playing and panel.pursuit_label.text == "Pursuit active" and panel.hp.get_theme_stylebox("fill") == panel.pursuit_fill, 5), "The pursuit cue and HUD did not sync on expiry")
@@ -282,12 +283,14 @@ func verify_recipient_status_and_revive(runtime: Node) -> bool:
         await create_timer(0.35).timeout
         var health: float = leader.test_health
         leader.receive_stage_damage(2.0)
+        if not check(is_equal_approx(runtime.party_shield(1), 4.0), "A fully armored hit depleted Penance"): return false
+        leader.receive_stage_damage(4.0)
         if not check(is_equal_approx(leader.test_health, health), "Penance damage leaked into HP"): return false
     if not check(await until(func(): return leader_row.shield.visible and leader_row.value.text.ends_with(" + 2"), 4),
         "Shield consumption did not update both players' health bars"): return false
     if host:
         await create_timer(0.35).timeout
-        leader.receive_stage_damage(2.0)
+        leader.receive_stage_damage(4.0)
     if not check(await until(func(): return not leader_row.shield.visible, 4),
         "An exhausted Penance shield stayed on the health bar"): return false
     if host:

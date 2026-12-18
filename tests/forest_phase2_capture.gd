@@ -5,7 +5,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var is_stage := OS.get_environment("FOREST_STAGE_CAPTURE") == "1"
-	var scene_path := "res://scenes/stages/ancient_forest/Stage1QA.tscn" if is_stage else "res://scenes/qa/combat/GameTerrainQA.tscn"
+	var scene_path := "res://scenes/stages/Stage1/Stage1QA.tscn" if is_stage else "res://scenes/qa/combat/GameTerrainQA.tscn"
 	var scene = load(scene_path).instantiate()
 	if not is_stage:
 		scene.initial_class = 0

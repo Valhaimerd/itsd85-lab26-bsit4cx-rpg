@@ -4,6 +4,7 @@ signal impacted(at: Vector2)
 
 const ARROW_GRAVITY := 500.0
 const FLIGHT_LIFETIME := 3.0
+const LANDING_TERRAIN := preload("res://scripts/area_projectile_terrain.gd")
 
 var qa: Node
 var velocity := Vector2.ZERO
@@ -13,26 +14,15 @@ var damage_scale := 1.0
 var lifetime := FLIGHT_LIFETIME
 var hit_ids: Dictionary = {}
 var visual: AnimatedSprite2D
-var rain_limited := false
-var rain_center := Vector2.ZERO
-var rain_radius := 0.0
-var rain_surface: CollisionObject2D
+var rain_minimum_y := -INF
 
-func configure_rain(center: Vector2, radius: float, surface: CollisionObject2D) -> void:
-    rain_limited = true
-    rain_center = center
-    rain_radius = radius
-    rain_surface = surface
-
-func launch(owner_qa: Node, origin: Vector2, initial_velocity: Vector2, projectile_kind: String) -> void:
+func launch(owner_qa: Node, origin: Vector2, initial_velocity: Vector2, projectile_kind: String, rain_ground_y := -INF) -> void:
     qa = owner_qa
     global_position = origin
     velocity = initial_velocity
     launch_velocity = initial_velocity
     kind = projectile_kind
-    if kind == "rain" and (not rain_limited or rain_radius <= 0.0 or not is_instance_valid(rain_surface)):
-        queue_free()
-        return
+    rain_minimum_y = rain_ground_y - LANDING_TERRAIN.LANDING_CLEARANCE
     var action := "power_flight" if kind == "power" else ("rain_arrow" if kind == "rain" else ("bundle_flight" if kind == "bundle" else "arrow_flight"))
     visual = qa._make_effect(action)
     add_child(visual)
@@ -80,12 +70,9 @@ func _physics_process(delta: float) -> void:
             return
         var collider: Object = hit.collider
         var enemy := preload("res://scripts/projectile_enemy_target.gd").enemy_from_collider(collider)
-        if kind == "rain" and rain_limited:
-            var inside_area := rain_center.distance_to(hit.position) <= rain_radius + 0.05
-            var floor_contact: bool = hit.normal.y < -0.1 and hit.position.y >= rain_center.y - 0.05
-            if not inside_area or (not enemy and not floor_contact):
-                excluded.append(collider.get_rid())
-                continue
+        if kind == "rain" and not enemy and (hit.normal.y >= -0.1 or hit.position.y < rain_minimum_y):
+            excluded.append(collider.get_rid())
+            continue
         if kind != "rain":
             impacted.emit(hit.position)
         qa.archer_impact_sound(hit.position)

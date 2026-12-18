@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dotnseafnlwwo"
-path="res://.godot/imported/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_CHANNEL_START.png-848b8b2dddad6a4def59c4d3f7325c7a.ctex"
+uid="uid://pw4tef52d8l"
+path="res://.godot/imported/RENDERED_ARCHER_BOW_BOW_DRAW_LIGHTING_V2.png-64608470ec85193af47559eecf61f9a4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_CHANNEL_START.png"
-dest_files=["res://.godot/imported/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_CHANNEL_START.png-848b8b2dddad6a4def59c4d3f7325c7a.ctex"]
+source_file="res://assets/characters/archer/RENDERED_ARCHER_BOW_BOW_DRAW_LIGHTING_V2.png"
+dest_files=["res://.godot/imported/RENDERED_ARCHER_BOW_BOW_DRAW_LIGHTING_V2.png-64608470ec85193af47559eecf61f9a4.ctex"]
 
 [params]
 

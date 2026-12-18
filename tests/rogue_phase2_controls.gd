@@ -34,7 +34,7 @@ func run() -> void:
     scene.body.global_position = Vector2(430, 560)
     scene.body.velocity = Vector2.ZERO
     await delay(0.1)
-    var point: Vector2 = hud.buttons.skill0.frame.position + Vector2(39, 39)
+    var point: Vector2 = hud.right_controls.position + hud.buttons.skill0.frame.get_rect().get_center()
     hud.begin_pointer(1, point)
     await delay(0.04)
     hud.move_pointer(1, point + Vector2(70, 0))
@@ -67,11 +67,12 @@ func run() -> void:
     await delay(0.04)
     Input.action_release("qa_skill_weapon")
     await delay(0.1)
+    var swipe_health: float = scene.test_health
     scene.take_test_damage(20.0)
-    check(scene.test_health == 100.0, "Swipe's early invulnerability must prevent eligible damage")
+    check(scene.test_health == swipe_health, "Swipe's early invulnerability must prevent eligible damage")
     await delay(0.25)
     scene.take_test_damage(20.0)
-    check(scene.test_health == 80.0, "Test damage must apply after Swipe ends")
+    check(scene.test_health == swipe_health - 19.0, "Armor mitigates the hit after Swipe ends")
 
     scene.qa_poison_chance = 1.0
     scene.poison_gate.clear()

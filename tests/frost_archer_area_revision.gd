@@ -28,7 +28,7 @@ func run() -> void:
     await physics_frame
     var lance = preload("res://scripts/frost_projectile.gd").new()
     qa.add_child(lance)
-    lance.launch(qa, "lance", Vector2(1250, 520), Vector2.RIGHT, 0.0)
+    lance.launch(qa, "lance", 2, Vector2(1250, 520), Vector2.RIGHT, 0.0)
     await create_timer(0.7).timeout
     check(enemies[0].hits == 1 and enemies[1].hits == 1 and enemies[2].hits == 1 and enemies[3].hits == 0, "Lance must hit three distinct enemies and stop before the fourth")
     check(qa.delayed_freezes.size() == 3, "Lance must schedule one freeze for each hit")
@@ -104,17 +104,15 @@ func run() -> void:
     await physics_frame
     var arrow = preload("res://scripts/archer_test_projectile.gd").new()
     archer.add_child(arrow)
-    arrow.configure_rain(Vector2(1450, 560), archer.RAIN_RADIUS, archer.get_node("Floor"))
-    arrow.launch(archer, Vector2(1450, 380), Vector2(0, 900), "rain")
+    arrow.launch(archer, Vector2(1450, 380), Vector2(0, 900), "rain", 560.0)
     await create_timer(0.3).timeout
     check(archer_enemy.hits == 1 and not is_instance_valid(arrow), "Rain must pass overhead hard terrain and hit the enemy on the selected floor")
-    var outside = preload("res://scripts/archer_test_projectile.gd").new()
-    archer.add_child(outside)
+    var flank_arrow = preload("res://scripts/archer_test_projectile.gd").new()
+    archer.add_child(flank_arrow)
     archer_enemy.global_position = Vector2(1560, 466)
-    outside.configure_rain(Vector2(1450, 560), archer.RAIN_RADIUS, archer.get_node("Floor"))
-    outside.launch(archer, Vector2(1560, 350), Vector2(0, 900), "rain")
+    flank_arrow.launch(archer, Vector2(1560, 350), Vector2(0, 900), "rain", 560.0)
     await create_timer(0.25).timeout
-    check(archer_enemy.hits == 1, "Rain must ignore an enemy outside the circle but within the former rectangle")
+    check(archer_enemy.hits == 2, "Rain arrows must hit enemies along their physical path regardless of their distance from the cast point")
     archer.queue_free()
     await process_frame
     print("FROST_ARCHER_AREA_REVISION failures: ", failures)

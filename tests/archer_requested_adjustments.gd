@@ -40,7 +40,7 @@ func run() -> void:
             barrage_speed_ok = absf(child.launch_velocity.length() - scene.ARROW_MAX_SPEED) < 0.01
             child.queue_free()
     check(barrage_speed_ok, "Actual Barrage projectile must match fully charged bow speed")
-    scene.rain_jobs.append({"elapsed": 0.0, "delay": 0.0, "count": 0, "target": Vector2(410, 560), "surface": scene.get_node("Floor"), "direction": 1})
+    scene.rain_jobs.append({"elapsed": 0.0, "delay": 0.0, "count": 0, "target": Vector2(410, 560), "direction": 1})
     scene._advance_rain_jobs(0.01)
     var rain_speed_ok := false
     for child in scene.get_children():
@@ -57,8 +57,11 @@ func run() -> void:
     check(scene.active_fx == buff_effect and scene.prepared_arrows == 5, "Starting or cancelling Barrage must not remove the active Power Shot indicator")
     scene._advance_power(14.99)
     check(scene.prepared_arrows == 5 and scene.power_remaining > 0.0, "Power Shot must remain active until fifteen seconds")
+    scene._activate_power_shot()
+    check(scene.power_remaining < 0.02 and is_zero_approx(scene.skill_cooldowns[1]), "Active Power Shot blocks recasting and holds the cooldown at zero")
     scene._advance_power(0.02)
     check(scene.prepared_arrows == 0 and not is_instance_valid(scene.active_fx), "Power Shot must expire and remove its active effect")
+    check(is_equal_approx(scene.skill_cooldowns[1], 10.0), "Power Shot starts its full cooldown on expiration")
     scene._begin_aim(2)
     check(not is_instance_valid(scene.active_fx), "Barrage alone must not create the Power Shot buff effect")
     scene.cancel_skill()

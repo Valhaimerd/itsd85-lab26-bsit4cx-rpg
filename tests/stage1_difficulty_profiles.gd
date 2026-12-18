@@ -12,7 +12,7 @@ func run() -> void:
     var progress = load("res://scripts/solo_stage_progress.gd")
     var path := OS.get_environment("TEMP").path_join("stage1-difficulty-%d.cfg" % OS.get_process_id())
     assert(progress.highest_unlocked_ancient_forest_tier(path) == 0)
-    var direct_entry = load("res://scenes/stages/ancient_forest/Stage1Entry.tscn").instantiate()
+    var direct_entry = load("res://scenes/stages/Stage1/Stage1Entry.tscn").instantiate()
     direct_entry.progress_path = path
     direct_entry.difficulty_tier = 2
     root.add_child(direct_entry)

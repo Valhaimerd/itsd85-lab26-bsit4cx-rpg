@@ -3,6 +3,8 @@ extends Control
 # Preview only: atlas regions trim transparent padding without changing source PNGs.
 const WORKSPACE := "C:/Users/Valhaimerd/Desktop/resources/"
 const HUD_ART := "res://assets/ui/hud/"
+const CATALOG := preload("res://scripts/character_catalog.gd")
+const PORTRAIT := preload("res://scripts/ui/character_portrait.gd")
 const CANVAS := Vector2(1280, 720)
 const HUD_OPACITY := 0.70
 const ACTION_SIZE := Vector2(78, 78)
@@ -19,7 +21,7 @@ const ART := {
     "menu": ["Menu Button Source.png", Rect2(130, 166, 1513, 553)],
     "cancel": ["Cancel Skill X Source.png", Rect2(444, 202, 647, 625)]
 }
-const ICONS := "icons and layouts/Skills/Icons/"
+const ICONS := "icons and layouts/Icons/Skills/"
 var art: Dictionary = {}
 var canvas: Control
 var hud: Control
@@ -191,21 +193,18 @@ func layout_preview() -> void:
     canvas.position = (view - CANVAS * factor) * 0.5
 
 func make_party() -> void:
-    var portrait_paths := [
-        "character definitions/Fire Mage/Idle/RENDERED_FIREMAGE_STAFF_IDLE_COLOR_V2.png",
-        "character definitions/Frost Mage/Idle/RENDERED_FROSTMAGE_STAFF_IDLE.png",
-        "character definitions/Arcane Mage/Idle/RENDERED_ARCANEMAGE_STAFF_IDLE_V18.png",
-        "character definitions/Warrior/Idle/RENDERED_WARRIOR_DOUBLEAXE_IDLE.png"
-    ]
+    var body: Dictionary = CATALOG.MANIFEST.read(CATALOG.BODY_MANIFEST)
+    var classes := [&"fire_mage", &"frost_mage", &"arcane_mage", &"warrior"]
     var names := ["P1  Fire", "P2  Frost", "P3  Arcane", "P4  Warrior"]
     var values := ["312.0 / 386.0", "298.0 / 298.0", "DOWN 8s", "340.0 / 340.0"]
     var ratios := [0.81, 1.0, 0.0, 1.0]
     for i in range(4):
         var pos := Vector2(10, 10 + i * 94)
         picture(hud, art["party"], pos, Vector2(220, 85))
-        # Illustrative head crop from the first frame of each approved idle.
-        var portrait := load_texture(WORKSPACE + portrait_paths[i], Rect2(10, 10, 43, 34))
-        var face := picture(hud, portrait, pos + Vector2(13, 11), Vector2(59, 51))
+        var face := PORTRAIT.new()
+        face.texture = CATALOG.default_portrait(CATALOG.IDS.find(classes[i]), body)
+        hud.add_child(face)
+        face.fit_party_panel(pos)
         if i == 2:
             face.modulate = Color(0.55, 0.55, 0.55)
         text_label(hud, names[i], pos + Vector2(84, 7), Vector2(128, 22), 17)

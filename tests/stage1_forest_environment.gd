@@ -4,7 +4,7 @@ func _initialize() -> void:
 	run.call_deferred()
 
 func run() -> void:
-	var map = load("res://scenes/stages/ancient_forest/Stage1QA.tscn").instantiate()
+	var map = load("res://scenes/stages/Stage1/Stage1QA.tscn").instantiate()
 	root.add_child(map)
 	await process_frame
 	if not map.has_node("FarForest") or not map.has_node("ForestTrees"):

@@ -62,21 +62,68 @@ func run() -> void:
     scene.wild_left = 3.0
     check(is_equal_approx(scene._get_move_speed(), 240.0), "Wild Charge must remove the basic attack movement penalty")
     scene.wild_left = 0.0
+    scene.berserk_left = 10.0
+    check(is_equal_approx(scene._get_move_speed(), scene.MOVE_SPEED * 2.0), "Berserker must double movement speed when the buff starts")
     scene.berserk_left = 3.0
-    check(is_equal_approx(scene._get_move_speed(), 240.0), "Berserker must remove the basic attack movement penalty")
+    check(is_equal_approx(scene._get_move_speed(), scene.MOVE_SPEED * 0.5), "The Berserker speed boost must expire before the rest of the buff")
     scene.berserk_left = 0.0
     check(is_equal_approx(scene._get_move_speed(), scene.MOVE_SPEED * 0.5), "Basic attacks without buffs still use half speed")
     scene.transition = ""
     scene.current.play("idle")
     scene.skill_cooldowns[3] = 0.0
+    await check_berserker(scene)
+    print("WARRIOR_JUMP_BERSERK_CORRECTIONS failures: ", failures)
+    quit(1 if failures else 0)
+
+func check_berserker(scene: Node) -> void:
+    var finishes: Array[bool] = []
+    scene.skill_progress_finished.connect(func(_progress: float, completed: bool): finishes.append(completed))
     await pause(0.1)
+    scene.facing = -1
+    scene.current.flip_h = true
     Input.action_press("qa_skill_3")
     await pause(0.05)
     Input.action_release("qa_skill_3")
     check(is_equal_approx(scene.preparation_total, 2.0), "Berserker's entire cast must be two seconds")
-    await pause(1.75)
-    check(scene.berserk_left == 0.0 and scene.transition in ["skill_berserk_start", "skill_berserk_loop"], "Berserker must not activate before two seconds")
+    check(scene.current.animation == &"berserk_stomp" and scene.current.flip_h, "The stomp must start facing left")
+    check(scene.current.get_instance_shader_parameter(&"material_offsets") == Vector3.ZERO, "Berserker must keep the idle palette")
+    await pause(0.5)
+    check(scene.current.animation == &"berserk_breathe" and scene.current.flip_h, "The planted breath must follow the stomp in the same direction")
+    await pause(1.25)
+    check(scene.current.animation == &"berserk_rise" and scene.current.flip_h, "The rise must play before completion and keep facing left")
+    check(scene.berserk_left == 0.0 and not scene.effect_nodes.has("aura") and finishes.is_empty(), "Berserker must not activate during the rise")
     await pause(0.3)
-    check(scene.berserk_left > 0.0 and scene.transition == "", "Berserker must activate after the two-second cast")
-    print("WARRIOR_JUMP_BERSERK_CORRECTIONS failures: ", failures)
-    quit(1 if failures else 0)
+    check(scene.berserk_left > 9.7 and scene.transition == "" and scene.current.animation == &"idle", "The full cast returns to idle and starts the buff")
+    check(scene.effect_nodes.has("aura") and finishes == [true], "The full cast must signal completion once and start the red aura")
+
+    scene._update_timers(scene.berserk_left)
+    scene.skill_cooldowns[3] = 0.0
+    scene.facing = 1
+    scene.current.flip_h = false
+    await pause(0.1)
+    Input.action_press("qa_skill_3")
+    await pause(0.05)
+    Input.action_release("qa_skill_3")
+    await pause(1.6)
+    check(scene.current.animation == &"berserk_rise" and not scene.current.flip_h and scene.can_cancel_skill(), "The right-facing rise must remain cancelable")
+    Input.action_press("qa_cancel_skill")
+    await pause(0.05)
+    Input.action_release("qa_cancel_skill")
+    await pause(0.4)
+    check(scene.transition == "" and scene.berserk_left == 0.0 and not scene.effect_nodes.has("aura"), "Canceling the rise must prevent activation")
+    check(finishes == [true, false], "Canceling during the rise must signal only partial progress")
+
+    scene.set_physics_process(false)
+    scene._set_animation_rate(1.25)
+    scene._begin_skill(3)
+    scene._update_timers(0.4)
+    # At 1.25× speed each 125 ms breath frame lasts 100 ms.
+    for frame in range(8):
+        check(scene.current.animation == &"berserk_breathe" and scene.current.frame == frame, "The scaled cast must play breath frame %d exactly once" % frame)
+        scene._update_timers(0.1)
+    check(scene.current.animation == &"berserk_rise" and scene.current.frame == 0, "Scaled time must start the rise at its first frame")
+    scene._update_timers(0.39)
+    check(scene.current.frame == 7 and is_zero_approx(scene.berserk_left), "The scaled rise reaches its last frame before activation")
+    scene._update_timers(0.01)
+    check(scene.transition == "" and is_equal_approx(scene.berserk_left, 10.0), "A 25 percent action speed buff finishes the cast in 1.6 seconds")
+    check(finishes == [true, false, true], "The scaled cast must signal completion once")

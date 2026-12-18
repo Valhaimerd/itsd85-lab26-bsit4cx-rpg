@@ -160,7 +160,7 @@ func _charge_hits(from: Vector2, to: Vector2) -> void:
         var size: Vector2 = c.shape.size * c.global_scale.abs()
         if not sweep.intersects(Rect2(c.global_position - size * 0.5, size)) or not _clear_line(c.global_position): continue
         charge_hits[actor.get_instance_id()] = true
-        preload("res://scripts/stage_damage.gd").apply(actor, 10.0, true)
+        if not preload("res://scripts/stage_damage.gd").try_hit(actor, 10.0, true): continue
         actor.body.velocity.x = facing * 180.0
         audio.play_cue("1_impact", actor.body)
 

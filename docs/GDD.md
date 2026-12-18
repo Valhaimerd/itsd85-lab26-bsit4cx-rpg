@@ -6,7 +6,7 @@
 
 **Player and controls.** The game targets players who enjoy cooperative action and experimenting with class roles. Move, jump, attack, aim, and use the class’s skills with landscape touch controls. HUD opacity and control size can be adjusted.
 
-**Core loop.** Choose a scenario and class, ready up, fight each wave, and defeat the boss and final threats. Ordinary waves allow four minutes and the final wave sixteen. A separate thirty-second pursuit cycle changes enemy behavior. A wave clear restores a portion of player health. The result offers a retry or exit.
+**Core loop.** Choose a scenario and class, ready up, fight each wave, and defeat the boss and final threats. Ordinary waves allow 2 minutes 30 seconds and the final wave allows 16 minutes. A separate thirty-second pursuit cycle changes enemy behavior. A wave clear restores a portion of player health. The result offers a retry or exit.
 
 | Scenario | Waves | Regular enemy types | Regular live cap | Boss HP |
 |---|---:|---:|---:|---:|

@@ -26,7 +26,7 @@ func run() -> void:
     check(absf(hud._world_point(point + Vector2.LEFT * radius, 3, 11).distance_to(origin) - scene.RAIN_RANGE) < 0.01, "Rain wheel edge must reach its actual range")
     hud.move_pointer(11, point + Vector2(-35, 0))
     await create_timer(0.9).timeout
-    check(scene.rain_valid and scene.rain_target.x < scene.body.global_position.x and scene.facing == -1, "Mouse or touch drag must place a valid area marker and face left")
+    check(scene.rain_valid and scene.rain_target.x < scene.body.global_position.x and scene.facing == -1, "Mouse or touch drag must place a valid landing marker and face left")
     hud.end_pointer(11, point + Vector2(-35, 0))
     await create_timer(0.9).timeout
     check(scene.shot_count == 3 and scene.facing == -1, "Rain must launch all three packs toward the selected side")

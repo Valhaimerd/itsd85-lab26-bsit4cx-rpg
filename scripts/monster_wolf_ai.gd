@@ -146,10 +146,10 @@ func _navigate_body(delta: float, destination: Vector2, gait := 1.0) -> void:
         sprite.flip_h = facing < 0.0
     _animation("move" if not command.is_zero_approx() or navigator.committed() else "idle")
 
-func _animation(name: String) -> void:
-    if sprite.animation != name or not sprite.is_playing(): sprite.play(name)
-    var factor := 0.85 if name == "move" else (0.88 if name == "attack" else (0.80 if name == "death" else 1.0))
-    var y := 395.7 if name == "move" else (395.4 if name == "attack" else (392.8 if name == "death" else 392.0))
+func _animation(clip: String) -> void:
+    if sprite.animation != clip or not sprite.is_playing(): sprite.play(clip)
+    var factor := 0.85 if clip == "move" else (0.88 if clip == "attack" else (0.80 if clip == "death" else 1.0))
+    var y := 395.7 if clip == "move" else (395.4 if clip == "attack" else (392.8 if clip == "death" else 392.0))
     var base := 2.0 * 34.5 / 55.5
     sprite.scale = Vector2.ONE * base * factor
     sprite.position.y = (y - 428.0) * base
@@ -296,9 +296,9 @@ func _advance_attack(delta: float) -> void:
     if elapsed >= 0.2 and elapsed < 0.4 and not hit and can_detect_actor(target):
         if _bite_overlaps_target() and _clear_line(target.collision.global_position):
             hit = true
-            preload("res://scripts/stage_damage.gd").apply(target, 8.0, true)
-            target.body.velocity.x = facing * 180.0
-            _bite_impact()
+            if preload("res://scripts/stage_damage.gd").try_hit(target, 8.0, true):
+                target.body.velocity.x = facing * 180.0
+                _bite_impact()
     if elapsed >= 0.8:
         state = "idle"
         cooldown = 3.0
@@ -322,8 +322,8 @@ static func can_detect_actor(actor) -> bool:
 func _sees_actor(actor) -> bool:
     if not can_detect_actor(actor):
         return false
-    var position: Vector2 = actor.body.global_position
-    return global_position.distance_squared_to(position) <= DETECTION_RADIUS * DETECTION_RADIUS and _clear_line(position + Vector2(0, -30))
+    var actor_position: Vector2 = actor.body.global_position
+    return global_position.distance_squared_to(actor_position) <= DETECTION_RADIUS * DETECTION_RADIUS and _clear_line(actor_position + Vector2(0, -30))
 
 func _attack_committed() -> bool:
     return state in ["warning", "attack"]
@@ -370,7 +370,7 @@ func _can_engage_challenger(actor: Node) -> bool:
     return result in ["ready", "arrived"]
 
 func _pick_visible_challenger() -> Node:
-    var best: Node
+    var best: Node = null
     var best_score := -INF
     for actor in get_tree().get_nodes_in_group("wolf_target_actors"):
         if actor == target or not _sees_actor(actor):
@@ -379,7 +379,7 @@ func _pick_visible_challenger() -> Node:
         if not rejected.is_empty() and rejected[1] > aggro_time and actor.body.global_position.distance_to(rejected[0]) < 64.0:
             continue
         var score := _threat_score(actor)
-        if score > best_score or (is_equal_approx(score, best_score) and TARGETING.target_order(actor) < TARGETING.target_order(best)):
+        if best == null or score > best_score or (is_equal_approx(score, best_score) and TARGETING.target_order(actor) < TARGETING.target_order(best)):
             best = actor
             best_score = score
     return best
@@ -396,29 +396,29 @@ func _update_perception(delta: float) -> bool:
             threat.erase(id)
         else:
             threat[id] = remaining
-    var visible := _sees_actor(target)
+    var target_visible := _sees_actor(target)
     if _attack_committed():
-        if visible and target_chosen:
+        if target_visible and target_chosen:
             _remember_contact(target.body.global_position)
-        return visible
+        return target_visible
     if target_chosen and not TARGETING.can_remember_actor(target):
         _change_target(null, "unavailable")
-    if target_chosen and not visible and has_last_seen:
+    if target_chosen and not target_visible and has_last_seen:
         lost_time += delta
         if lost_time >= CONTACT_MEMORY_SECONDS:
             has_last_seen = false
     var unreachable: bool = (
-        visible and _has_generated_navigation() and not _can_shoot_at(target)
+        target_visible and _has_generated_navigation() and not _can_shoot_at(target)
         and navigator.route_status == "no_route"
         and navigator.requested_goal.distance_to(target.body.global_position) < 80.0
     )
     target_blocked_time = target_blocked_time + delta if unreachable else 0.0
     if is_instance_valid(navigator) and navigator.committed():
-        if visible and target_chosen:
+        if target_visible and target_chosen:
             _remember_contact(target.body.global_position)
-        return visible and target_chosen
+        return target_visible and target_chosen
 
-    if not target_chosen and visible:
+    if not target_chosen and target_visible:
         # The encounter's seed is a candidate only after passing perception.
         var alternative := _pick_visible_challenger()
         if is_instance_valid(alternative):
@@ -427,31 +427,31 @@ func _update_perception(delta: float) -> bool:
                 target = alternative
         _change_target(target, "visible")
     elif target_scan <= 0.0:
-        if not target_chosen or (not visible and not has_last_seen):
+        if not target_chosen or (not target_visible and not has_last_seen):
             var acquired := _pick_visible_challenger()
             if is_instance_valid(acquired):
                 _change_target(acquired, "visible")
-                visible = true
+                target_visible = true
             elif target_chosen:
                 _change_target(null, "lost contact")
-        elif target_hold <= 0.0 and (visible or lost_time >= LOST_SIGHT_GRACE):
+        elif target_hold <= 0.0 and (target_visible or lost_time >= LOST_SIGHT_GRACE):
             var challenger := _pick_visible_challenger()
             if is_instance_valid(challenger):
                 var blocked := target_blocked_time >= LOST_SIGHT_GRACE
-                if (not visible or blocked or _threat_score(challenger) > _threat_score(target) + TARGET_SWITCH_MARGIN) and _can_engage_challenger(challenger):
-                    _change_target(challenger, "reachable alternative" if blocked or not visible else "higher threat")
-                    visible = true
+                if (not target_visible or blocked or _threat_score(challenger) > _threat_score(target) + TARGET_SWITCH_MARGIN) and _can_engage_challenger(challenger):
+                    _change_target(challenger, "reachable alternative" if blocked or not target_visible else "higher threat")
+                    target_visible = true
             if target_blocked_time >= CONTACT_MEMORY_SECONDS:
                 route_rejections[target.get_instance_id()] = [target.body.global_position, aggro_time + 3.0]
                 _change_target(null, "unreachable")
-                visible = false
+                target_visible = false
         target_scan = TARGET_SCAN_INTERVAL
-    if visible and target_chosen:
+    if target_visible and target_chosen:
         _remember_contact(target.body.global_position)
-    return visible and target_chosen
+    return target_visible and target_chosen
 
-func _remember_contact(position: Vector2) -> void:
-    last_seen = position
+func _remember_contact(contact_position: Vector2) -> void:
+    last_seen = contact_position
     has_last_seen = true
     lost_time = 0.0
     search_time = 3.0
@@ -614,8 +614,8 @@ func _follow_route_unchecked(delta: float, destination: Vector2) -> bool:
         route_target = destination
         route_clock = 0.6
     while not route.is_empty():
-        var position: Vector2 = route[0].position
-        if absf(position.x - global_position.x) > 40.0 or absf(position.y - global_position.y) > 32.0: break
+        var step_position: Vector2 = route[0].position
+        if absf(step_position.x - global_position.x) > 40.0 or absf(step_position.y - global_position.y) > 32.0: break
         route.pop_front()
     if route.is_empty(): return false
     var step: Dictionary = route[0]
@@ -805,12 +805,12 @@ func _ground_ahead(direction: float) -> bool:
 
 func _roam_hint() -> Vector2:
     var closest := INF
-    var member: Node
+    var member: Node = null
     for actor in get_tree().get_nodes_in_group("wolf_target_actors"):
         if not can_detect_actor(actor):
             continue
         var distance := global_position.distance_squared_to(actor.body.global_position)
-        if distance > closest or (distance == closest and TARGETING.target_order(actor) >= TARGETING.target_order(member)):
+        if member != null and (distance > closest or (distance == closest and TARGETING.target_order(actor) >= TARGETING.target_order(member))):
             continue
         closest = distance
         member = actor

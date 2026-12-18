@@ -22,6 +22,7 @@ func _physics_process(delta: float) -> void:
     _advance_wall_window(delta)
     _advance_meteors(delta)
     _advance_fire_status(delta)
+    _advance_skill_cooldowns(delta)
     body.velocity.x = 0.0
     if not body.is_on_floor():
         body.velocity.y += GRAVITY * delta

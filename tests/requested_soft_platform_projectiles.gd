@@ -24,7 +24,7 @@ func run() -> void:
         await physics_frame
         var origin := Vector2(795, 390)
         if kind == "arcane":
-            var endpoint: Vector2 = qa._beam_endpoint(origin, Vector2.DOWN)
+            var endpoint: Vector2 = qa._beam_endpoint(origin, Vector2.DOWN, qa._beam_trace(origin, Vector2.DOWN))
             check(endpoint.y > 500.0, "Arcane Beam must pass through the soft platform")
         else:
             var script_paths := {"warrior": "warrior_test_projectile.gd", "fire": "fire_test_effect.gd", "frost": "frost_projectile.gd", "archer": "archer_test_projectile.gd", "rogue": "rogue_test_projectile.gd"}
@@ -36,7 +36,7 @@ func run() -> void:
             match kind:
                 "warrior": shot.launch(qa, origin, Vector2.DOWN * 600.0, 0.5)
                 "fire": shot.launch(qa, "fireball", origin, Vector2.DOWN)
-                "frost": shot.launch(qa, "icicle", origin, Vector2.DOWN, 0.0)
+                "frost": shot.launch(qa, "icicle", 0, origin, Vector2.DOWN, 0.0)
                 "archer": shot.launch(qa, origin, Vector2.DOWN * 900.0, "basic")
                 "rogue": shot.launch(qa, origin, Vector2.DOWN * 600.0, "sack")
             await create_timer(0.12).timeout

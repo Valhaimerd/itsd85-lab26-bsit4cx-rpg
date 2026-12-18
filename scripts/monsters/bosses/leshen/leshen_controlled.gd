@@ -57,6 +57,50 @@ const THORN_PROJECTILE := preload("res://scripts/monsters/bosses/leshen/leshen_a
 const TARGETING := preload("res://scripts/monster_targeting.gd")
 const THORN_DAMAGE := THORN_PROJECTILE.BASE_DAMAGE
 const ROOT_DAMAGE := 20
+# Native 64 x 64 frame coordinates. Trace the woody spikes and leave dirt and open air outside.
+const ROOT_PEAK_HITBOX := [
+    Vector2(36, 16), Vector2(35, 23), Vector2(31, 27), Vector2(37, 35),
+    Vector2(38, 41), Vector2(35, 49), Vector2(40, 44), Vector2(43, 33),
+    Vector2(46, 39), Vector2(44, 47), Vector2(40, 53), Vector2(46, 55),
+    Vector2(18, 56), Vector2(26, 51), Vector2(24, 47), Vector2(18, 41),
+    Vector2(18, 37), Vector2(21, 33), Vector2(22, 40), Vector2(31, 46),
+    Vector2(33, 43), Vector2(30, 35), Vector2(26, 27), Vector2(30, 23),
+]
+const ROOT_HITBOXES := [
+    [
+        Vector2(34, 46), Vector2(36, 48), Vector2(34, 52), Vector2(40, 54),
+        Vector2(22, 55), Vector2(28, 51), Vector2(33, 50),
+    ],
+    [
+        Vector2(35, 37), Vector2(36, 40), Vector2(31, 45), Vector2(36, 53),
+        Vector2(42, 48), Vector2(44, 48), Vector2(41, 54), Vector2(46, 55),
+        Vector2(16, 55), Vector2(23, 51), Vector2(20, 46), Vector2(23, 46),
+        Vector2(29, 53), Vector2(29, 43),
+    ],
+    [
+        Vector2(35, 26), Vector2(36, 30), Vector2(31, 35), Vector2(37, 49),
+        Vector2(41, 45), Vector2(44, 39), Vector2(46, 41), Vector2(42, 53),
+        Vector2(48, 55), Vector2(15, 55), Vector2(26, 51), Vector2(19, 45),
+        Vector2(20, 40), Vector2(23, 39), Vector2(24, 45), Vector2(32, 50),
+        Vector2(28, 40), Vector2(27, 34),
+    ],
+    ROOT_PEAK_HITBOX,
+    ROOT_PEAK_HITBOX,
+    [
+        Vector2(35, 22), Vector2(37, 25), Vector2(30, 33), Vector2(36, 40),
+        Vector2(36, 49), Vector2(40, 46), Vector2(43, 39), Vector2(46, 43),
+        Vector2(42, 53), Vector2(47, 55), Vector2(17, 56), Vector2(24, 51),
+        Vector2(19, 45), Vector2(20, 38), Vector2(23, 38), Vector2(23, 43),
+        Vector2(30, 50), Vector2(32, 47), Vector2(27, 35), Vector2(28, 30),
+    ],
+    [
+        Vector2(33, 37), Vector2(35, 39), Vector2(31, 45), Vector2(34, 53),
+        Vector2(41, 47), Vector2(44, 48), Vector2(40, 54), Vector2(45, 55),
+        Vector2(16, 55), Vector2(24, 52), Vector2(20, 49), Vector2(22, 46),
+        Vector2(30, 53), Vector2(27, 45), Vector2(28, 42),
+    ],
+    [],
+]
 const SCENARIOS := preload("res://scripts/stages/ancient_forest/stage1_scenarios.gd")
 var max_health := MAX_HEALTH
 var health := MAX_HEALTH
@@ -70,6 +114,8 @@ var event_done := false
 var root_points: Array[Vector2] = []
 var root_cast_origin := Vector2.ZERO
 var warnings: Array[Node] = []
+var root_eruptions: Array[AnimatedSprite2D] = []
+var root_hit_players: Dictionary = {}
 var scream_loop_remaining := 0.0
 var scream_origin_y := 0.0
 var charge_debris_timer := 0.0
@@ -218,10 +264,20 @@ func _input(event: InputEvent) -> void:
         KEY_L: _start("root")
         KEY_I: _start("scream_rise")
         KEY_G: _start("ground_scream")
-        KEY_B: _start("awaken")
+        KEY_B:
+            appearance_locked = true
+            damage_area.collision_layer = 0
+            entrance_finished.connect(_end_manual_entrance, CONNECT_ONE_SHOT)
+            _start("awaken")
         KEY_H: _defeat()
 
+func _end_manual_entrance() -> void:
+    appearance_locked = false
+    damage_area.collision_layer = 4
+
 func _physics_process(delta: float) -> void:
+    if alive and not appearance_locked and action == "root" and not root_eruptions.is_empty():
+        _hit_root_contacts()
     if alive and statuses and not statuses.can_attack():
         if sprite.is_playing():
             sprite.pause()
@@ -351,7 +407,8 @@ func _on_frame() -> void:
         for victim in contact_candidates():
             if not _claw_hits_target(victim):
                 continue
-            preload("res://scripts/stage_damage.gd").apply(victim, claw_damage, false)
+            if not preload("res://scripts/stage_damage.gd").try_hit(victim, claw_damage, false):
+                continue
             var knockback = victim.get_node_or_null("TrollKnockback")
             if knockback: knockback.apply_push(facing, 64.0)
             _impact_sound(victim.body.global_position)
@@ -359,7 +416,7 @@ func _on_frame() -> void:
         event_done = true
         var shot := THORN_PROJECTILE.new()
         var aim_target := target
-        if ai_active and not TARGETING.can_detect_actor(aim_target):
+        if not TARGETING.can_detect_actor(aim_target):
             aim_target = null
         shot.target = aim_target
         shot.source = self
@@ -474,33 +531,52 @@ func _roots() -> void:
     if not is_inside_tree() or action != "root": return
     for warning in warnings:
         if is_instance_valid(warning): warning.queue_free()
-    var damaged := false
-    if ai_active:
-        var cast_rect := Rect2(root_cast_origin + Vector2(-320, -384), Vector2(640, 512))
-        for victim in contact_candidates():
-            if not is_instance_valid(victim.collision): continue
-            var target_half: Vector2 = victim.collision.shape.size * victim.collision.global_scale.abs() * 0.5
-            var target_rect := Rect2(victim.collision.global_position - target_half, target_half * 2.0)
-            if not cast_rect.intersects(target_rect, true): continue
-            preload("res://scripts/stage_damage.gd").apply(victim, root_damage, false)
-            var status = victim.get_node_or_null("MossRoot")
-            if status and victim.mode == "alive": status.apply_root(2.0)
-            _impact_sound(victim.body.global_position)
+    root_eruptions.clear()
+    root_hit_players.clear()
     for point in root_points:
-        var eruption := _effect("RENDERED_LESHEN_ROOT_ERUPTION_V1.png", 8, point + Vector2(0, -36), false, 13.0)
+        var eruption := _effect("RENDERED_LESHEN_ROOT_ERUPTION_V1.png", ROOT_HITBOXES.size(), point + Vector2(0, -36), false, 13.0)
         eruption.scale *= 0.72
-        var spike_area := Rect2(point + Vector2(-29, -61), Vector2(58, 63))
-        if not ai_active and not damaged and is_instance_valid(target) and is_instance_valid(target.collision):
-            var half: Vector2 = target.collision.shape.size * target.collision.global_scale.abs() * 0.5
-            var target_area := Rect2(target.collision.global_position - half, half * 2.0)
-            if not spike_area.intersects(target_area): continue
-            preload("res://scripts/stage_damage.gd").apply(target, root_damage, false)
-            var root_status = target.get_node_or_null("MossRoot")
-            if root_status and target.mode == "alive": root_status.apply_root(2.0)
-            _impact_sound(target.body.global_position)
-            damaged = true
+        root_eruptions.append(eruption)
     await get_tree().create_timer(0.8 / (ANIMATION_RATE * 1.3)).timeout
+    root_eruptions.clear()
+    root_hit_players.clear()
     if is_inside_tree() and action == "root": sprite.play()
+
+func _hit_root_contacts() -> void:
+    for victim in contact_candidates():
+        if not TARGETING.can_detect_actor(victim): continue
+        var victim_id: int = victim.get_instance_id()
+        if root_hit_players.has(victim_id): continue
+        var collision: CollisionShape2D = victim.collision
+        if collision.disabled or not collision.shape is RectangleShape2D: continue
+        var size: Vector2 = collision.shape.size * collision.global_scale.abs()
+        var target_rect := Rect2(collision.global_position - size * 0.5, size)
+        for eruption in root_eruptions:
+            if not is_instance_valid(eruption) or not _root_spike_intersects(eruption, target_rect): continue
+            root_hit_players[victim_id] = true
+            _apply_root_hit(victim)
+            break
+
+func _root_spike_intersects(eruption: AnimatedSprite2D, target_rect: Rect2) -> bool:
+    var hitbox: Array = ROOT_HITBOXES[eruption.frame]
+    if hitbox.is_empty(): return false
+    var local_rect := Rect2(eruption.to_local(target_rect.position) + Vector2(32, 32),
+        target_rect.size / eruption.global_scale.abs())
+    if eruption.flip_h:
+        local_rect.position.x = 64.0 - local_rect.end.x
+    if not local_rect.intersects(Rect2(12, 15, 40, 43)): return false
+    var target_polygon := PackedVector2Array([
+        local_rect.position, Vector2(local_rect.end.x, local_rect.position.y),
+        local_rect.end, Vector2(local_rect.position.x, local_rect.end.y),
+    ])
+    return not Geometry2D.intersect_polygons(PackedVector2Array(hitbox), target_polygon).is_empty()
+
+func _apply_root_hit(victim: Node) -> void:
+    if not preload("res://scripts/stage_damage.gd").try_hit(victim, root_damage, false):
+        return
+    var status = victim.get_node_or_null("MossRoot")
+    if status and victim.mode == "alive": status.apply_root(2.0)
+    _impact_sound(victim.body.global_position)
 
 func _effect(file: String, count: int, at: Vector2, hold: bool, fps: float, fade := false) -> AnimatedSprite2D:
     var fx := AnimatedSprite2D.new()

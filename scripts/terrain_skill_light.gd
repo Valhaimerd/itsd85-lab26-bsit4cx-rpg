@@ -3,7 +3,10 @@ extends RefCounted
 static var light_texture: GradientTexture2D
 
 const LIGHT_RADIUS_FACTOR := 1.3
+const LIGHT_LAYERS := preload("res://scripts/world_light_layers.gd")
 const DEFAULT_SKILL_RADIUS := 36.0 * 2.0
+const PALADIN_MACE_FORMATIONS := ["purge_glow", "oath_pulse"]
+const PALADIN_MACE_LIGHT_RADIUS := 12.0
 # Flight's widest visible native frame is 107 pixels; its sprite is scaled 2x.
 const METEOR_FLIGHT_RADIUS := 107.0
 
@@ -33,14 +36,16 @@ static func attach(effect: Node2D, action: String, class_id: String, qa: Node2D)
     var color := Color.TRANSPARENT
     match class_id:
         "warrior":
-            if action.begins_with("berserk_") or action.begins_with("wind_"): color = Color("ffb276")
+            if action.begins_with("berserk_"): color = Color("ff5252")
+            elif action.begins_with("wind_"): color = Color("ffb276")
         "rogue":
             if action == "powder_burst": color = Color.WHITE
             elif action in ["shadow_departure", "shadow_arrival", "mutilate_x", "poison"]: color = Color("b77cf0")
         "archer":
             if action in ["power_mark", "power_flight"]: color = Color("ed9a4c")
         "paladin":
-            if action.begins_with("purge_") or action.begins_with("oath_") or action.begins_with("banner_"): color = Color("ffd983")
+            if action in PALADIN_MACE_FORMATIONS: color = Color("e5ecff")
+            elif action.begins_with("purge_") or action.begins_with("oath_") or action.begins_with("banner_"): color = Color("ffd983")
         "priest":
             if action.begins_with("radiant_") or action.begins_with("penance_") or action.begins_with("circle_") or action.begins_with("barrier_"): color = Color("ffe2a0")
         "fire-mage":
@@ -69,6 +74,7 @@ static func _install(source: WeakRef, action: String, class_id: String, caster: 
     if is_instance_valid(match_node) and match_node.finished:
         return
     var flash := class_id == "rogue" and action == "powder_burst"
+    var mace_formation := class_id == "paladin" and action in PALADIN_MACE_FORMATIONS
     var banner_particle := class_id == "paladin" and action.begins_with("banner_particle_")
     var barrier := class_id == "priest" and action == "barrier_field"
     var meteor_flight := class_id == "fire-mage" and action == "meteor_flight"
@@ -99,8 +105,13 @@ static func _install(source: WeakRef, action: String, class_id: String, caster: 
         if is_instance_valid(observer):
             light.world_observer = weakref(observer)
     light.source = weakref(effect)
-    light.pulse_enabled = burn_status
-    if class_id == "paladin" and (action.begins_with("oath_") or action.begins_with("purge_")):
+    if class_id == "warrior" and action == "berserk_aura":
+        light.pulse_depth = 0.28
+    elif burn_status:
+        light.pulse_depth = 0.08
+    if mace_formation:
+        light.base_energy = 0.35
+    elif class_id == "paladin" and (action.begins_with("oath_") or action.begins_with("purge_")):
         light.base_energy = 0.65
     if class_id == "priest" and action == "barrier_field":
         light.base_energy = 0.9
@@ -116,12 +127,19 @@ static func _install(source: WeakRef, action: String, class_id: String, caster: 
         radius = qa.BARRIER_RADIUS
     elif meteor_flight:
         radius = METEOR_FLIGHT_RADIUS
-    light.texture_scale = (radius if radius > 0.0 else DEFAULT_SKILL_RADIUS) * LIGHT_RADIUS_FACTOR / 64.0
+    var light_radius := (radius if radius > 0.0 else DEFAULT_SKILL_RADIUS) * LIGHT_RADIUS_FACTOR
+    light.texture_scale = (PALADIN_MACE_LIGHT_RADIUS if mace_formation else light_radius) / 64.0
     if flash:
         light.flash_duration = 0.25
         light.flash_peak = 1.5
     light.texture = light_texture
     light.color = color
+    light.range_item_cull_mask = LIGHT_LAYERS.ALL
+    # Fire and Wild Charge illuminate the scene. Personal status lights retain their full reach.
+    if class_id == "fire-mage" and not burn_status:
+        light.range_item_cull_mask &= ~LIGHT_LAYERS.FIRE_MAGE_BODY
+    elif class_id == "warrior" and action.begins_with("wind_"):
+        light.range_item_cull_mask &= ~LIGHT_LAYERS.WARRIOR_BODY
     light.energy = 0.0
     light.shadow_enabled = true
     light.add_to_group(group)

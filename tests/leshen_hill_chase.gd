@@ -1,13 +1,14 @@
 extends SceneTree
 func _initialize() -> void: run.call_deferred()
 func run() -> void:
-    var arena = load("res://scenes/qa/monsters/LeshenControlArena.tscn").instantiate()
+    var arena = load("res://scenes/qa/monsters/boss/set1/set1boss.tscn").instantiate()
     root.add_child(arena)
     arena._set_ai(true)
     arena.leshen.global_position = Vector2(1984, 384)
     arena.leshen.facing = -1
-    arena.leshen.health = 320
-    arena.player.body.global_position = Vector2(1600, 384)
+    arena.leshen.health = arena.leshen.max_health * 0.4
+    # Start above the downhill slope, below the boss's starting ledge after landing.
+    arena.player.body.global_position = Vector2(1760, 448)
     var ai = arena.boss_ai
     ai.encountered = true
     ai.memory = 10.0

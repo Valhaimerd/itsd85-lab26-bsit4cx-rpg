@@ -114,7 +114,7 @@ func _advance_attack(delta: float) -> void:
 			var nearest := Vector2(clampf(0.0, rel.x - half.x, rel.x + half.x), clampf(0.0, rel.y - half.y, rel.y + half.y))
 			if nearest.length_squared() > BURST_RADIUS * BURST_RADIUS or not _burst_clear(center, center + nearest): continue
 			burst_hits[actor.get_instance_id()] = true
-			preload("res://scripts/stage_damage.gd").apply(actor, 9.0, true)
+			if not preload("res://scripts/stage_damage.gd").try_hit(actor, 9.0, true): continue
 			if actor.mode == "alive":
 				var poison := actor.get_node_or_null("MonsterQAPoison")
 				if poison: poison.apply_poison()

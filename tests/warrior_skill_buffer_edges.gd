@@ -62,7 +62,7 @@ func run() -> void:
     await delay(0.04)
     check(scene.pending_skill.is_empty() and starts == 1, "Holding before the window must not start or queue early")
     await delay(0.4)
-    check(scene.transition == "skill_berserk_start" or scene.transition == "skill_berserk_loop", "An early held skill should queue upon entering the window")
+    check(scene.transition == "skill_berserk", "An early held skill should queue upon entering the window")
     Input.action_release("qa_skill_3")
 
     await setup()
@@ -73,21 +73,20 @@ func run() -> void:
     await delay(0.04)
     hud.end_pointer(42, Vector2(900, 200))
     await delay(0.2)
-    check(scene.wild_left > 0.0 and scene.transition != "skill_berserk_start", "Dragging a pending touch gesture to Cancel must leave the active skill intact")
+    check(scene.wild_left > 0.0 and scene.transition != "skill_berserk", "Dragging a pending touch gesture to Cancel must leave the active skill intact")
 
     await setup()
     scene._begin_skill(0)
     scene._end_whirlwind()
     await tap("qa_skill_3")
     await delay(0.2)
-    check(scene.transition == "skill_berserk_start", "A late tap during Whirlwind recovery should start at its end")
+    check(scene.transition == "skill_berserk", "A late tap during Whirlwind recovery should start at its end")
 
     await setup()
     scene._begin_skill(3)
-    while scene.transition != "skill_berserk_loop":
+    while scene.transition == "skill_berserk" and scene._skill_remaining() > 0.14:
         await physics_frame
-    while scene.transition == "skill_berserk_loop" and scene.channel_left > 0.14:
-        await physics_frame
+    check(scene.current.animation == &"berserk_rise", "Berserker buffering opens near the end of the rise")
     await tap("qa_skill_2")
     await delay(0.2)
     check(scene.berserk_left > 0.0 and scene.transition == "skill_wild", "A queued skill must wait until Berserker's channel and buff complete")
@@ -129,7 +128,7 @@ func run() -> void:
     await delay(0.04)
     scene.cancel_skill_gesture(3)
     await delay(0.2)
-    check(scene.wild_left > 0.0 and scene.transition != "skill_berserk_start" and scene.transition != "skill_berserk_loop", "Canceling a queued gesture must preserve the active skill and suppress the held input")
+    check(scene.wild_left > 0.0 and scene.transition != "skill_berserk", "Canceling a queued gesture must preserve the active skill and suppress the held input")
     Input.action_release("qa_skill_3")
 
     await setup()
@@ -149,14 +148,14 @@ func run() -> void:
     await tap("qa_skill_3")
     scene.skill_cooldowns[3] = 10.0
     await delay(0.2)
-    check(scene.wild_left > 0.0 and scene.transition != "skill_berserk_start", "Eligibility must be rechecked when the queued skill would start")
+    check(scene.wild_left > 0.0 and scene.transition != "skill_berserk", "Eligibility must be rechecked when the queued skill would start")
 
     await setup()
     await late_wild()
     await tap("qa_skill_3")
     Input.action_press("qa_crouch")
     await delay(0.2)
-    check(scene.transition != "skill_berserk_start", "A queued grounded skill must not start while crouch is held")
+    check(scene.transition != "skill_berserk", "A queued grounded skill must not start while crouch is held")
     Input.action_release("qa_crouch")
 
     await setup()
@@ -165,7 +164,7 @@ func run() -> void:
     await delay(0.04)
     Input.action_press("qa_dash")
     await delay(0.2)
-    check(scene.pending_skill.is_empty() and scene.transition != "skill_berserk_start", "Dash must clear the queued skill and suppress a still-held request")
+    check(scene.pending_skill.is_empty() and scene.transition != "skill_berserk", "Dash must clear the queued skill and suppress a still-held request")
     Input.action_release("qa_dash")
     Input.action_release("qa_skill_3")
 
@@ -175,7 +174,7 @@ func run() -> void:
     await delay(0.04)
     scene.cancel_skill()
     await delay(0.2)
-    check(scene.pending_skill.is_empty() and scene.transition != "skill_berserk_start" and scene.wild_left == 0.0, "Global cancel must clear both actions without reviving a held request")
+    check(scene.pending_skill.is_empty() and scene.transition != "skill_berserk" and scene.wild_left == 0.0, "Global cancel must clear both actions without reviving a held request")
     Input.action_release("qa_skill_3")
 
     print("WARRIOR_SKILL_BUFFER_EDGES failures: ", failures)

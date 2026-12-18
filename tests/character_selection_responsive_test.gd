@@ -47,37 +47,69 @@ func run() -> void:
         push_error("The character preview needs the attribute row above the lore panel")
         quit(1)
         return
-    assert(attribute_card.get_theme_stylebox("panel") == scene.leather_panel)
+    var attribute_skin := attribute_card.get_theme_stylebox("panel") as StyleBoxTexture
+    assert(attribute_skin != null)
+    assert(attribute_skin.texture_margin_left < scene.leather_panel.texture_margin_left)
+    assert(attribute_skin.texture_margin_top < scene.leather_panel.texture_margin_top)
     assert(skins.get_theme_stylebox("panel") == scene.leather_panel)
     var skin_slots := skins.get_node("Slots") as HBoxContainer
     assert(skin_slots.get_child_count() == 3)
     var default_skin := skin_slots.get_child(0) as Button
     var skin_portrait := default_skin.get_node("Icon") as TextureRect
+    assert(skin_portrait.position == Vector2.ZERO and skin_portrait.size == default_skin.size)
+    assert(skin_portrait.material is ShaderMaterial and skin_portrait.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST)
     assert(default_skin.button_group.get_pressed_button() == default_skin)
     for i in [1, 2]:
         var future := skin_slots.get_child(i) as Button
         assert(future.disabled and future.get_node_or_null("Icon") == null)
         assert(future.get_node("SlotFrame").get_theme_stylebox("panel") == scene.slot_frame_skin)
     var expected_stats := [
-        ["120", "180", "0", "14"], ["90", "180", "0", "6"],
-        ["100", "180", "0", "18"], ["130", "180", "10", "8"],
-        ["100", "180", "10", "6"], ["100", "180", "14", "6"],
-        ["100", "180", "13", "6"], ["100", "180", "14", "6"],
+        ["120", "180", "0", "14", "2"], ["90", "180", "0", "6", "1"],
+        ["100", "180", "0", "18", "0"], ["130", "180", "10", "8", "2"],
+        ["100", "180", "10", "6", "0"], ["100", "180", "14", "6", "0"],
+        ["100", "180", "13", "6", "0"], ["100", "180", "14", "6", "0"],
     ]
     var digits := RegEx.create_from_string("[0-9]")
-    var stat_names := ["HP", "Movement Speed", "Magic Damage", "Physical Damage"]
+    var decimal := RegEx.create_from_string("[0-9][.][0-9]")
+    var full_stack_word := RegEx.create_from_string("(?i)\\bstacks?\\b")
+    var stat_names := ["HP", "Movement Speed", "Magic Damage", "Physical Damage", "Armor"]
     var expected_readings := {
-        "Wild Charge": ["240 • 6 s"], "Whirlwind": ["5 / 0.35 s"], "Throw Weapon": ["8–16", "300–600", "2 s"],
-        "Berserker": ["1.5 s", "+1 HP / hit"], "Killing Spree": ["1 HP / hit", "0.1 s"],
-        "Power Shot": ["5 stacks"], "Barrage": ["12 / arrow", "8 s"],
-        "Rain of Arrows": ["720 units", "130 units"], "Rhythm": ["−10% / stack"],
+        "Swipe": ["14", "130 p", "0.17 s", "3 s"],
+        "Wild Charge": ["240 • 6 s", "+6 • 6 s"], "Whirlwind": ["5 / 0.35 s", "5.25 s"], "Throw Weapon": ["8–16", "300–600 p", "2 s"],
+        "Berserker": ["2 s", "+1 HP / hit"], "Killing Spree": ["+5% / stk", "5 stks", "1 HP / hit", "0.1 s"],
+        "Power Shot": ["5 n", "15 s", "+5% / stk", "5 stks", "5 s", "10 s"], "Barrage": ["12 / hit", "3 n", "8 s"],
+        "Rain of Arrows": ["10 / hit", "15 n", "720 p", "260 p"], "Rhythm": ["−10% / stk"],
         "Kick": ["4 s / arrow"], "Purge Heal": ["10", "5 HP", "0.5 s", "0.3 s", "4 s"],
-        "Divine Oath": ["14", "+10% • 8 s", "−20% • 8 s", "1 s", "0.4 s"],
+        "Divine Oath": ["14", "+10% • 8 s", "−20% • 8 s", "1 s", "0.4 s", "0.35 s"],
         "Battle Banner": ["+20%", "+25%", "4 HP / 2 s", "16 s"],
-        "Penance": ["5", "+4", "12", "3 s", "8–12 s"],
-        "Burst Blink": ["12", "330 units", "86.6 units", "5 s"],
-        "Fireball": ["14", "1 / s • 8 s"], "Icicle": ["13", "50% • 3 s"],
-        "Arcane Blast": ["14", "2 s"],
+        "Penance": ["5 / hit", "+4", "12", "87 p", "9 n", "0.8 s", "3.2 s", "8–12 s"],
+        "Healing Focus": ["+5% / stk", "5 stks", "8 s"],
+        "Burst Blink": ["12 / hit", "330 p", "87 p", "5 s"],
+        "Fireball": ["14", "1 / s • 6 s"], "Icicle": ["13", "50% • 3 s"],
+        "Scorching Flames": ["+15%", "8 s"],
+        "Winter's Chill": ["2 s", "10 s"],
+        "Frost Nova": ["18", "240 p", "0.8 s"],
+        "Ice Lance": ["14–28", "0.8 s + 0.8 s", "8 s"],
+        "Arcane Blast": ["14", "650 p", "2 s"],
+        "Arcane Missiles": ["4 / hit", "12 n", "715 p"], "Arcane Beam": ["760 p"],
+        "Fire Breath": ["1 / s • 6 s"], "Meteor": ["16 / hit", "3 n", "1 / s • 6 s"],
+        "Blizzard": ["4 / hit"], "Wall of Flames": ["4 n • 6 s", "1 / s • 6 s"],
+    }
+    var expected_active_cooldowns := {
+        "Wild Charge": "Cooldown after buff: 10 s",
+        "Berserker": "Cooldown begins after the buff ends: 16 s",
+        "Whirlwind": "Cooldown after spin: 6 s",
+        "Power Shot": "Cooldown when arrows run out or expire: 10 s",
+        "Barrage": "Cooldown after volley: 8 s",
+        "Divine Oath": "Cooldown after blessing: 12 s",
+        "Battle Banner": "Cooldown after aura: 16 s",
+        "Penance": "Cooldown after channel: 8–12 s",
+        "Barrier": "Cooldown after field: 20 s",
+        "Fire Breath": "Cooldown after fan: 6 s",
+        "Wall of Flames": "Cooldown after placement window and walls end: 12 s",
+        "Blizzard": "Cooldown after storm: 12 s",
+        "Arcane Missiles": "Cooldown after volley: 8 s",
+        "Arcane Beam": "Cooldown after beam: 12 s",
     }
     var lore_seen: Array[String] = []
     assert(attributes.get_child_count() == stat_names.size())
@@ -104,6 +136,9 @@ func run() -> void:
                 assert(cell.tooltip_text == stat_names[stat])
             var ink: Color = scene.ATTRIBUTE_COLORS[stat]
             assert(cell.get_node("Icon").ink == ink and value.get_theme_color("font_color") == ink)
+            if stat_names[stat] == "Armor":
+                assert(cell.get_node("Icon").kind == scene.STAT_ICON.Kind.ARMOR)
+                assert(is_equal_approx(ink.r, ink.g) and is_equal_approx(ink.g, ink.b))
             assert(cell.get_node("Icon").custom_minimum_size.x <= 18.0)
             assert(value.get_theme_font_size("font_size") <= 16)
             assert(value.text == expected_stats[index][stat])
@@ -119,6 +154,7 @@ func run() -> void:
     assert(first_slot.get_node("SlotFrame").modulate.r > 1.0)
     var original_portrait: Texture2D = scene.portraits[0].get_node("Portrait").texture
     assert(scene.background.texture != null and scene.background.material is ShaderMaterial)
+    var framed_panels: Array[Panel] = [scene.left_column, scene.center_column, scene.right_column, scene.preview_stage]
     var previous_card_width := 0.0
     for bounds in [Rect2(0, 0, 1280, 720), Rect2(0, 0, 1584, 720), Rect2(0, 0, 960, 720), Rect2(0, 0, 960, 540), Rect2(45, 10, 1494, 700)]:
         scene._apply_layout(bounds)
@@ -132,11 +168,21 @@ func run() -> void:
         assert(scene.forest.size.x == scene.preview_stage.size.x - 4.0)
         assert(is_equal_approx(scene.preview.position.x, scene.preview_stage.size.x / 2.0))
         await process_frame
+        for panel in framed_panels:
+            var frame := panel.get_node("BronzeFrame") as Panel
+            assert(frame.position.is_zero_approx() and frame.size.is_equal_approx(panel.size))
+            assert(frame.mouse_filter == Control.MOUSE_FILTER_IGNORE)
+            var trim := frame.get_theme_stylebox("panel") as StyleBoxTexture
+            assert(trim == scene.panel_frame_skin and not trim.draw_center)
+            assert(trim.texture.get_width() < scene.portrait_frame_skin.texture.get_width())
+        assert(scene.forest.material.get_shader_parameter("card_size") == scene.forest.size)
         var preview_bounds := Rect2(Vector2.ZERO, scene.preview_stage.size)
         assert(preview_bounds.encloses(attribute_card.get_rect()))
         assert(attribute_card.position.y >= scene.preview.position.y + 32.0 * scene.preview.scale.y)
         var first := attributes.get_child(0) as Control
         var last := attributes.get_child(attributes.get_child_count() - 1) as Control
+        var row_bounds := Rect2(Vector2.ZERO, attributes.size)
+        assert(row_bounds.encloses(first.get_rect()) and row_bounds.encloses(last.get_rect()))
         var center_x := attribute_card.position.x + attributes.position.x + (first.position.x + last.get_rect().end.x) / 2.0
         assert(absf(center_x - preview_bounds.get_center().x) <= 1.0)
         var details_bounds := Rect2(Vector2.ZERO, scene.character_details.size)
@@ -174,7 +220,19 @@ func run() -> void:
                     var reading: Label = tile.get_node("Value")
                     assert(tile.get_child_count() == 2 and not reading.text.is_empty(), skill_name)
                     assert(not reading.accessibility_name.is_empty() and not tile.tooltip_text.is_empty(), skill_name)
+                    var full_value: String = detail_data[2][i][3]
+                    assert(" units" not in reading.text and " count" not in reading.text, skill_name)
+                    if full_value.ends_with(" units"):
+                        assert(decimal.search(full_value) == null and reading.text.ends_with(" p"), skill_name)
+                    assert(tile.tooltip_text.ends_with(": " + reading.text), skill_name)
+                    assert(full_stack_word.search(tile.tooltip_text) == null, skill_name)
+                    assert(reading.accessibility_name.ends_with(": " + full_value), skill_name)
                     assert(tile.get_node("Icon").ink == reading.get_theme_color("font_color"), skill_name)
+                    var reading_caption: String = detail_data[2][i][2]
+                    if reading_caption.ends_with(" radius"):
+                        assert(tile.get_node("Icon").kind == scene.STAT_ICON.Kind.RADIUS, skill_name)
+                    elif reading_caption == "Target range" or reading_caption.ends_with("travel limit"):
+                        assert(tile.get_node("Icon").kind == scene.STAT_ICON.Kind.RANGE, skill_name)
                     assert(scene.detail_grid.get_rect().size.x + 0.1 >= tile.get_rect().end.x, skill_name)
                     if i > 0 and i % columns != 0:
                         assert(tile.position.x > tiles[i - 1].position.x, skill_name)
@@ -190,6 +248,33 @@ func run() -> void:
                     assert(tiles[-1].get_node("Icon").ink == Color("f4d5a0"), skill_name)
                 for value in expected_readings.get(skill_name, []):
                     assert(value in values, skill_name + " missing " + value)
+                if skill_name == "Swipe":
+                    assert(tiles[2].tooltip_text == "Dodge hits and effects · Self: 0.17 s")
+                    assert("Projectiles pass through" in scene.detail_description.text)
+                if skill_name == "Wild Charge":
+                    assert(tiles[1].get_node("Icon").kind == scene.STAT_ICON.Kind.ARMOR)
+                    assert(tiles[1].tooltip_text == "Self armor: +6 • 6 s")
+                if skill_name == "Power Shot":
+                    assert(detail_data[0] == ["Buff", "Debuff"])
+                    assert(tiles[0].get_node("Icon").kind == scene.STAT_ICON.Kind.STACKS)
+                    assert(tiles[0].tooltip_text == "Self prepared arrows: 5 n")
+                    assert(tiles[1].get_node("Icon").kind == scene.STAT_ICON.Kind.COOLDOWN)
+                    assert(tiles[1].tooltip_text == "Self buff duration: 15 s")
+                    assert(not tiles.any(func(tile): return "arrow damage" in tile.tooltip_text))
+                if skill_name == "Penance":
+                    assert(tiles[5].tooltip_text == "Impact radius: 87 p")
+                    assert(tiles[6].tooltip_text == "Max bolt count: 9 n")
+                    assert(tiles[7].tooltip_text == "Cast time: 0.8 s")
+                    assert(tiles[8].tooltip_text == "Max channel: 3.2 s")
+                if skill_name == "Blizzard":
+                    assert(not detail_data[2].any(func(row): return " count" in row[3]))
+                if skill_name == "Berserker":
+                    assert(tiles.any(func(tile): return tile.tooltip_text == "Cast time: 2 s"), "Berserker cast tooltip shows two seconds")
+                var active_cooldown: String = expected_active_cooldowns.get(skill_name, "")
+                if not active_cooldown.is_empty() and not tiles.any(func(tile): return tile.tooltip_text == active_cooldown):
+                    push_error("%s compact readings must show %s" % [skill_name, active_cooldown])
+                    quit(1)
+                    return
                 assert(not scene.detail_name.get_rect().intersects(scene.details_button.get_rect()), skill_name)
                 assert(not scene.detail_categories.get_rect().intersects(scene.details_button.get_rect()), skill_name)
                 assert(scene.detail_card.get_rect().size.x >= scene.details_button.get_rect().end.x, skill_name)
@@ -199,12 +284,17 @@ func run() -> void:
                     assert(scene.skill_popup_title.text == skill_name, skill_name)
                     assert(scene.skill_popup_rows.get_child_count() == tiles.size(), skill_name)
                     await process_frame
+                    if not active_cooldown.is_empty() and not scene.skill_popup_rows.get_children().any(func(row): return row.tooltip_text == active_cooldown):
+                        push_error("%s Details must show %s" % [skill_name, active_cooldown])
+                        quit(1)
+                        return
                     for i in range(tiles.size()):
                         var row: HBoxContainer = scene.skill_popup_rows.get_child(i)
                         var caption: Label = row.get_node("Caption")
                         assert(caption.get_line_count() == 1 and row.get_node("Value").get_line_count() == 1, skill_name)
                         assert(row.get_combined_minimum_size().x <= scene.skill_popup_scroll.size.x, skill_name)
-                        assert(row.get_node("Value").text == values[i], skill_name)
+                        assert(row.get_node("Value").text == detail_data[2][i][3], skill_name)
+                        assert(row.tooltip_text == tiles[i].get_node("Value").accessibility_name, skill_name)
                         assert(not row.get_node("Caption").text.is_empty(), skill_name)
                         assert(row.get_node("Icon").kind == tiles[i].get_node("Icon").kind, skill_name)
                         assert(row.get_node("Icon").ink == tiles[i].get_node("Icon").ink, skill_name)
@@ -216,6 +306,10 @@ func run() -> void:
                     assert(scene.detail_name.text == skill_name and not scene.popup_layer.visible)
                     assert(root.gui_get_focus_owner() == scene.details_button)
                 var description: Label = scene.detail_description
+                if skill_name in ["Shadowstep", "Mutilate"] and "Grounded only." not in description.text:
+                    push_error("%s must show its grounded requirement" % skill_name)
+                    quit(1)
+                    return
                 assert(not description.text.strip_edges().is_empty() and digits.search(description.text) == null, skill_name + " needs a plain-language description")
                 assert(description.get_line_height() * description.get_line_count() <= description.size.y + 1, skill_name)
         if bounds.size.x == 1280:

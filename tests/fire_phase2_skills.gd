@@ -35,6 +35,8 @@ func run() -> void:
     await wait_time(0.9)
     check(qa.skill_cooldowns[0] > 0.0, "Valid Fireball commits once")
     check(enemy.hits == hits + 1, "Fireball must hit the enemy in its path exactly once")
+    var fireball_status: Dictionary = qa.fire_status.get(enemy.get_instance_id(), {})
+    check(float(fireball_status.get("burn_left", 0.0)) > 0.0, "A weapon skill hit applies Burning")
     Input.action_press("qa_skill_1")
     await wait_time(0.9)
     Input.action_release("qa_skill_1")
@@ -81,12 +83,12 @@ func run() -> void:
     await wait_time(0.7)
     check(qa.blocked_test_projectiles == 1, "Wall must stop hostile test projectiles")
     check(is_instance_valid(friendly) and friendly.global_position.x < wall_position.x, "Friendly test projectile must pass through the wall")
-    qa._fire_hit(enemy, 4.0, true)
+    qa._fire_skill_hit(enemy, 4.0)
     var status: Dictionary = qa.fire_status[enemy.get_instance_id()]
     check(status.burn_left == 8.0 and is_instance_valid(status.fx), "Wall damage applies a visible burn")
     await wait_time(0.2)
     var previous_fx = status.fx
-    qa._fire_hit(enemy, 4.0, true)
+    qa._fire_skill_hit(enemy, 4.0)
     check(status.burn_left == 8.0 and status.fx == previous_fx, "Burn application refreshes one status without duplicating its effect")
     await wait_time(0.4)
     qa._begin_fire(0)

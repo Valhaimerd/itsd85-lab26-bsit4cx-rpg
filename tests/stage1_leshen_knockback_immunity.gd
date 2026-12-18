@@ -13,7 +13,7 @@ func check(ok: bool, message: String) -> bool:
     return ok
 
 func stage_with_player(index: int) -> Node2D:
-    var stage := load("res://scenes/stages/ancient_forest/Stage1QA.tscn").instantiate() as Node2D
+    var stage := load("res://scenes/stages/Stage1/Stage1QA.tscn").instantiate() as Node2D
     root.add_child(stage)
     stage.activate_character(index)
     return stage

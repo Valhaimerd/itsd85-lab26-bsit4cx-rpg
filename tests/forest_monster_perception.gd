@@ -1,6 +1,6 @@
 extends SceneTree
 
-const ARENA := preload("res://scenes/qa/monsters/MonsterAIArena.tscn")
+const ARENA := preload("res://tests/fixtures/set1_mobs_mechanics.tscn")
 const ARCHER := preload("res://tests/fixtures/class_qa/ArcherSkillQA.tscn")
 
 func _initialize() -> void:

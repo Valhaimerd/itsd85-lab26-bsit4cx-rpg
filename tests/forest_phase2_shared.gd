@@ -9,7 +9,7 @@ func _initialize() -> void:
 	for feature in ["depth_shader", "upper_shader", "edge_shader"]:
 		var shader: Shader = shared.call(feature)
 		assert(shader.code.contains("world_pos"))
-	var scene = load("res://scenes/stages/ancient_forest/Stage1QA.tscn").instantiate()
+	var scene = load("res://scenes/stages/Stage1/Stage1QA.tscn").instantiate()
 	root.add_child(scene)
 	await process_frame
 	assert(scene.get_node("Terrain").material.shader.code.contains("world_pos"))

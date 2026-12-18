@@ -21,8 +21,7 @@ func run() -> void:
     second.global_position = Vector2(900, 555)
     var arrow = preload("res://scripts/archer_test_projectile.gd").new()
     scene.add_child(arrow)
-    arrow.configure_rain(Vector2(900, 560), scene.RAIN_RADIUS, scene.get_node("Floor"))
-    arrow.launch(scene, Vector2(900, 250), Vector2(0, 600), "rain")
+    arrow.launch(scene, Vector2(900, 250), Vector2(0, 600), "rain", 560.0)
     await create_timer(0.7).timeout
     check(first.hits == 1 and second.hits == 1, "One falling arrow must penetrate both enemies exactly once")
     check(not is_instance_valid(arrow), "Falling arrow must terminate on ground contact")

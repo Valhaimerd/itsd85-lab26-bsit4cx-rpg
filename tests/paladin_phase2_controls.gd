@@ -26,7 +26,7 @@ func run() -> void:
     check(scene.guard_active and scene.facing == -1 and scene.body.position.x > before and scene.current.animation == "guard_hold", "Guard must move backward without changing shield facing")
     var hp: float = scene.test_health
     scene.take_directional_damage(20.0, 1)
-    check(absf(scene.test_health - (hp - 20.0)) < 0.1, "Guard must not reduce rear damage")
+    check(absf(scene.test_health - (hp - 18.0)) < 0.1, "Rear hits bypass Guard and still receive Armor reduction")
     Input.action_release("qa_skill_weapon")
     await delay(1.0)
     scene.body.global_position = Vector2(660, 560)

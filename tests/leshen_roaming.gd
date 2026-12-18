@@ -8,7 +8,7 @@ func run() -> void:
     if not PERCEPTION.overlaps(origin, 1, Rect2(Vector2(800, 0), Vector2(1, 1))):
         push_error("Forward detection rectangle changed"); quit(1); return
     for map in [0, 1]:
-        var arena = load("res://scenes/qa/monsters/LeshenControlArena.tscn").instantiate()
+        var arena = load("res://scenes/qa/monsters/boss/set1/set1boss.tscn").instantiate()
         root.add_child(arena)
         if map == 1: arena._switch_map()
         arena.leshen.global_position = Vector2(500, 512)

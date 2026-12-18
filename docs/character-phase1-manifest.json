@@ -47,7 +47,8 @@
           "fps": 10,
           "loop": true,
           "status": "source_approved_export_review_required",
-          "source_record": "review_candidates.walk_body_motion_2026_11_15 (user-selected latest for QA; visual review remains required)"
+          "source_record": "review_candidates.walk_body_motion_2026_11_15 (user-selected latest for QA; visual review remains required)",
+          "draw_offset_y_native": -1.5
         },
         "jump": {
           "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_JUMP.png",
@@ -62,7 +63,9 @@
           "fps": 10,
           "loop": false,
           "status": "review_required",
-          "source_record": "animations.jump"
+          "source_record": "animations.jump",
+          "draw_scale": 1.07,
+          "draw_offset_y_native": -1.766355
         },
         "fall": {
           "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_FALL.png",
@@ -77,7 +80,9 @@
           "fps": 8,
           "loop": true,
           "status": "review_required",
-          "source_record": "animations.fall"
+          "source_record": "animations.fall",
+          "draw_scale": 1.07,
+          "draw_offset_y_native": -1.766355
         },
         "sneak": {
           "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_SNEAK_COLOR_V1.png",
@@ -134,8 +139,8 @@
         },
         "attack": {
           "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_ATTACK.png",
-          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Attack\\RENDERED_WARRIOR_DOUBLEAXE_ATTACK.png",
-          "sha256": "247ba4c3d287bbfeb1153286e26a5d495060e98d0f8660b351da7328eb223e1d",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Warrior\\Attack\\RENDERED_WARRIOR_DOUBLEAXE_ATTACK_COLOR_V1.png",
+          "sha256": "06ede8bd20113d27a8b22dd9be4966f3254449ffcdcd3add43ad4b10196eb34f",
           "frames": [
             0,
             1,
@@ -148,8 +153,15 @@
           ],
           "fps": 10,
           "loop": false,
-          "status": "review_required",
-          "source_record": "animations.attack"
+          "status": "approved color revision; runtime pose calibration",
+          "source_record": "stationary_attack_idle_match_2026_12_16",
+          "draw_scale": 1.04,
+          "qa_grounding": {
+            "reference_row": 58,
+            "alpha_threshold": 128,
+            "visible_bottom_rows": [58, 57, 57, 57, 56, 57, 57, 57],
+            "offset_y_native": [-1.03846, -0.03846, -0.03846, -0.03846, 0.96154, -0.03846, -0.03846, -0.03846]
+          }
         },
         "attack_move_forward": {
           "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_ATTACK_MOVE_FORWARD.png",
@@ -168,7 +180,14 @@
           "fps": 10,
           "loop": false,
           "status": "review_required",
-          "source_record": "Character Action Runtime Corrections.json clips.Warrior.attack_move_forward"
+          "source_record": "Character Action Runtime Corrections.json clips.Warrior.attack_move_forward",
+          "draw_scale": 1.04,
+          "qa_grounding": {
+            "reference_row": 58,
+            "alpha_threshold": 128,
+            "visible_bottom_rows": [58, 57, 57, 57, 57, 57, 57, 57],
+            "offset_y_native": [-1.03846, -0.03846, -0.03846, -0.03846, -0.03846, -0.03846, -0.03846, -0.03846]
+          }
         },
         "attack_move_backward": {
           "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_ATTACK_MOVE_BACKWARD.png",
@@ -187,7 +206,14 @@
           "fps": 10,
           "loop": false,
           "status": "review_required",
-          "source_record": "animations.attack_move_backward"
+          "source_record": "animations.attack_move_backward",
+          "draw_scale": 1.04,
+          "qa_grounding": {
+            "reference_row": 58,
+            "alpha_threshold": 128,
+            "visible_bottom_rows": [58, 58, 58, 57, 57, 57, 57, 57],
+            "offset_y_native": [-1.03846, -1.03846, -1.03846, -0.03846, -0.03846, -0.03846, -0.03846, -0.03846]
+          }
         },
         "attack_airborne": {
           "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_ATTACK_AIRBORNE.png",
@@ -206,7 +232,9 @@
           "fps": 10,
           "loop": false,
           "status": "review_required",
-          "source_record": "animations.attack_airborne"
+          "source_record": "animations.attack_airborne",
+          "draw_scale": 1.04,
+          "draw_offset_y_native": -1.038462
         },
         "down": {
           "path": "res://assets/characters/warrior/RENDERED_WARRIOR_DOUBLEAXE_DOWN.png",
@@ -678,9 +706,9 @@
           "source_record": "actions.idle"
         },
         "move": {
-          "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_MOVE_V3.png",
-          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Move\\RENDERED_ARCHER_BOW_MOVE_V3.png",
-          "sha256": "0b253b9305f52a0698d834c328ab1062c79a03be4b1e66bcca57c95b0e44c043",
+          "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_MOVE_V6.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Move\\RENDERED_ARCHER_BOW_MOVE_V6.png",
+          "sha256": "b5d954103c9041602232be3d5c943b265c0fbba335efd16f905eb37f59295142",
           "frames": [
             0,
             1,
@@ -693,8 +721,8 @@
           ],
           "fps": 10,
           "loop": true,
-          "status": "source_approved_export_review_required",
-          "source_record": "review_candidates.walk_body_motion_2026_11_15 (user-selected latest for QA; visual review remains required)"
+          "status": "exact_native_and_preview_user_approved",
+          "source_record": "selected_revisions.move"
         },
         "jump": {
           "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_JUMP.png",
@@ -811,9 +839,9 @@
           "source_record": "actions.kick"
         },
         "bow_draw": {
-          "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_BOW_DRAW.png",
-          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Bow Draw\\RENDERED_ARCHER_BOW_BOW_DRAW.png",
-          "sha256": "b6d815726aed49ae8f9307883e4f9ea362d15045b3039e6e9fdc1ae0bfbb4f22",
+          "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_BOW_DRAW_LIGHTING_V2.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Archer\\Bow Draw\\RENDERED_ARCHER_BOW_BOW_DRAW_LIGHTING_V2.png",
+          "sha256": "e973327b0cc416f1eed4f0efb77a9aa003e5e059085dc5d586bdb63b39b25f4d",
           "frames": [
             0,
             1,
@@ -826,8 +854,8 @@
           ],
           "fps": 10,
           "loop": false,
-          "status": "approved_source_exported_review_required",
-          "source_record": "actions.bow_draw"
+          "status": "exact_native_and_preview_user_approved",
+          "source_record": "selected_revisions.bow_draw"
         },
         "aim_hold_forward": {
           "path": "res://assets/characters/archer/RENDERED_ARCHER_BOW_AIM_HOLD_FORWARD_V2.png",
@@ -1671,9 +1699,9 @@
           "source_record": "animations.idle"
         },
         "move": {
-          "path": "res://assets/characters/fire_mage/RENDERED_FIREMAGE_STAFF_MOVE_V4.png",
-          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Move\\RENDERED_FIREMAGE_STAFF_MOVE_V4_COLOR_V2.png",
-          "sha256": "9c1ae28a166d5877be12449fc8d664b488fae3bf6602b1fc66fe185952067f21",
+          "path": "res://assets/characters/fire_mage/RENDERED_FIREMAGE_STAFF_MOVE_V5.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Fire Mage\\Move\\RENDERED_FIREMAGE_STAFF_MOVE_V5.png",
+          "sha256": "64905c8449d900682efbc99d5028574a3de9a3c33d006d5c20fc3523f4dc639a",
           "frames": [
             0,
             1,
@@ -1686,8 +1714,8 @@
           ],
           "fps": 10,
           "loop": true,
-          "status": "source_approved_export_review_required",
-          "source_record": "Character Action Runtime Corrections.json clips.FireMage.move",
+          "status": "exact_native_and_preview_user_approved",
+          "source_record": "animations.move",
           "qa_grounding": {
             "reference_row": 58,
             "alpha_threshold": 128,
@@ -2038,9 +2066,9 @@
           "source_record": "animations.idle"
         },
         "move": {
-          "path": "res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_MOVE_V4.png",
-          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Move\\RENDERED_FROSTMAGE_STAFF_MOVE_V4.png",
-          "sha256": "5ba138addbc323349a1722eab50098ab23c694419ddb0216ab77c8f4a877b977",
+          "path": "res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_MOVE_V5.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Move\\RENDERED_FROSTMAGE_STAFF_MOVE_V5.png",
+          "sha256": "688b1dc9dc918fea13dc5428e2c0deee5b4b9c44e93eb815ca1ebf58c2428c65",
           "frames": [
             0,
             1,
@@ -2053,8 +2081,8 @@
           ],
           "fps": 10,
           "loop": true,
-          "status": "source_approved_export_review_required",
-          "source_record": "review_candidates.walk_body_motion_2026_11_15 (user-selected latest for QA; visual review remains required)"
+          "status": "approved",
+          "source_record": "selected_revisions.move"
         },
         "jump": {
           "path": "res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_JUMP_V3.png",
@@ -2070,6 +2098,19 @@
           "loop": false,
           "status": "recorded; runtime review required",
           "source_record": "animations.jump"
+        },
+        "fall_entry": {
+          "path": "res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_FALL_ENTRY_V1.png",
+          "workspace_source": "C:\\Users\\Valhaimerd\\Desktop\\resources\\character definitions\\Frost Mage\\Fall\\RENDERED_FROSTMAGE_STAFF_FALL_ENTRY_V1.png",
+          "sha256": "7928f589238ca9d9764fae0c83fd857ccc34a85b808b27a84dd3bc93a00ce70c",
+          "frames": [
+            0,
+            1
+          ],
+          "fps": 12.5,
+          "loop": false,
+          "status": "approved",
+          "source_record": "selected_revisions.fall_entry"
         },
         "fall": {
           "path": "res://assets/characters/frost_mage/RENDERED_FROSTMAGE_STAFF_FALL_V3.png",

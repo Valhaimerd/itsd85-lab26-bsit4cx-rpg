@@ -7,7 +7,7 @@ func count_death_sound(boss: Node) -> int:
             count += 1
     return count
 func run() -> void:
-    var arena = load("res://scenes/qa/monsters/LeshenControlArena.tscn").instantiate()
+    var arena = load("res://scenes/qa/monsters/boss/set1/set1boss.tscn").instantiate()
     root.add_child(arena)
     var boss = arena.leshen
     boss._defeat()

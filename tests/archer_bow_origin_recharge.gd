@@ -19,10 +19,13 @@ func run() -> void:
     scene.arrows = 15
     scene.ammo_recharge_elapsed = 0.0
     hud._process(0.0)
-    check(hud.slots[0].timer.text.begins_with("4.0") and hud.ammo_label.text == "15", "Weapon button must show next recharge and remaining arrows")
+    check(hud.slots[0].timer.text == "4s" and hud.ammo_label.text == "15", "Weapon button must show next recharge and remaining arrows")
     scene.ammo_recharge_elapsed = 1.25
     hud._process(0.0)
-    check(absf(float(hud.slots[0].timer.text) - 2.75) <= 0.051, "Recharge timer must count down from four seconds")
+    check(hud.slots[0].timer.text == "3s", "Recharge should round the remaining time up")
+    scene.ammo_recharge_elapsed = 3.95
+    hud._process(0.0)
+    check(hud.slots[0].timer.text == "1s", "Recharge must keep showing time until the arrow is ready")
     scene.arrows = 16
     hud._process(0.0)
     check(hud.slots[0].timer.text.is_empty() and hud.ammo_label.text == "16", "Recharge timer must hide at capacity")

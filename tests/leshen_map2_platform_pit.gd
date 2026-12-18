@@ -2,7 +2,7 @@ extends SceneTree
 func _initialize() -> void: run.call_deferred()
 func run() -> void:
     for start_x in [1200.0, 1240.0, 1270.0]:
-        var a = load("res://scenes/qa/monsters/LeshenControlArena.tscn").instantiate()
+        var a = load("res://scenes/qa/monsters/boss/set1/set1boss.tscn").instantiate()
         root.add_child(a)
         a._switch_map()
         var profile: Dictionary = a.boss_ai.navigator.profile
@@ -12,7 +12,7 @@ func run() -> void:
             push_error("Map 2 raised-platform to pit graph route is missing"); quit(1); return
         a.leshen.global_position = Vector2(start_x, 384)
         a.leshen.facing = 1
-        a.leshen.health = 632
+        a.leshen.health = a.leshen.max_health * 0.79
         a.player.body.global_position = Vector2(1430, 640)
         for i in range(5): await physics_frame
         a._set_ai(true)

@@ -78,8 +78,7 @@ func run() -> void:
         if player is AudioStreamPlayer and player.get_meta("cue", "") == "berserker":
             check(not player.playing, "Canceling Berserker should stop its sound")
     qa._begin_skill(3)
-    qa.transition = "skill_berserk_loop"
-    qa.channel_left = 0.01
+    qa.preparation_elapsed = qa.preparation_total - 0.01
     qa._update_timers(0.02)
     check(heard.count("berserker") == 2, "Berserker completion must not replay its sound")
     qa.body.global_position = Vector2(410, 560)
@@ -95,16 +94,18 @@ func run() -> void:
     check(heard.count("jump") == 1, "Jump sound should play on takeoff")
     await create_timer(1.2).timeout
     check(heard.count("land") >= 1, "Landing sound should play on ground contact")
+    qa._update_timers(maxf(qa.wild_left, qa.berserk_left))
     var damage_key := InputEventKey.new()
     damage_key.pressed = true
     damage_key.physical_keycode = KEY_H
+    var before_hit: float = qa.test_health
     qa._input(damage_key)
-    check(qa.test_health < 100.0, "H should apply test damage")
+    check(is_equal_approx(qa.test_health, before_hit - 18.0), "H should apply the hit after Warrior Armor")
     var reset_key := InputEventKey.new()
     reset_key.pressed = true
     reset_key.physical_keycode = KEY_R
     qa._input(reset_key)
-    check(is_equal_approx(qa.test_health, 100.0), "R should reset test health")
+    check(is_equal_approx(qa.test_health, qa.max_health), "R should reset test health")
     check(qa.request_down(), "Down test action should succeed while grounded")
     check(heard.count("down") == 1, "Down cue should play once")
     qa.mode = "downed"

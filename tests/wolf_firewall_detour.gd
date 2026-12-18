@@ -4,7 +4,7 @@ func _initialize() -> void:
     run.call_deferred()
 
 func run() -> void:
-    var arena = preload("res://scenes/qa/monsters/MonsterAIArena.tscn").instantiate()
+    var arena = preload("res://tests/fixtures/set1_mobs_mechanics.tscn").instantiate()
     root.add_child(arena)
     current_scene = arena
     arena._block(Vector2(460, 384.5), Vector2(350, 1), true)

@@ -6,7 +6,7 @@ For current production onboarding, use the shared [forest monster catalog](../sc
 
 ## Locate the implementation
 
-- `res://scenes/qa/monsters/MonsterAIArena.tscn` uses `res://scripts/qa/monsters/monster_ai_arena.gd`, which mounts the selected [small map](../scenes/qa/monsters/maps) and creates its Fire Mage and selected monster at runtime. The embedded Fire Mage fixture is `res://tests/fixtures/class_qa/FireMageSkillQA.tscn`; it is not a production player scene.
+- `res://scenes/qa/monsters/mobs/set1/set1mobs.tscn` uses `res://scripts/qa/monsters/monster_ai_arena.gd`, which mounts the selected [small map](../scenes/qa/monsters/maps) and creates its Fire Mage and selected monster at runtime. The embedded Fire Mage fixture is `res://tests/fixtures/class_qa/FireMageSkillQA.tscn`; it is not a production player scene.
 - The [forest monster catalog](../scripts/forest_monster_catalog.gd) reads `res://assets/monsters/forest_qa/lineup.json` for the arena and the live stage. Follow its sprite and clip records to the registered effects and audio.
 - The arena instantiates the ten species-specific scripts `monster_wolf_ai.gd`, `monster_boar_ai.gd`, `monster_treant_ai.gd`, `monster_spider_ai.gd`, `monster_wisp_ai.gd`, `monster_mushroom_ai.gd`, `monster_golem_ai.gd`, `monster_troll_ai.gd`, `monster_moss_ai.gd` and `monster_goblin_ai.gd`. Their existence means each has a QA controller, not that every feature or map has been certified.
 - Inspect `monster_idle_audio.gd`, `warrior_qa_audio.gd`, each selected controller's preloads, `docs/forest-monsters-qa-sounds.json`, and its effects, projectiles and shaders. Follow transitive dependencies and actual dynamic paths; the list here is an entry point, not a complete asset manifest.
@@ -30,7 +30,7 @@ Ancient Forest skill checks use the receiving rectangles from `WolfHurtbox` or L
 
 ## Historical Game Terrain implementation
 
-The phases below record earlier states. Current Game Terrain QA uses the shared practice picker to mount catalog-backed actors and supports combat, AI, and the terrain route graph. Press F3 or use Menu → Change Class to reopen the picker. Stage 1 and Monster AI Arena use the same regular monster factory.
+The phases below record earlier states. Current Game Terrain QA uses the shared practice picker to mount catalog-backed actors and supports combat, AI, and the terrain route graph. Press F3 or use Menu → Change Class to reopen the picker. Stage 1 and Set 1 Mobs use the same regular-monster factory, lifecycle, and pursuit clock.
 
 ### Game Terrain QA, phase 1
 

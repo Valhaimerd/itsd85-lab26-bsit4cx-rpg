@@ -15,7 +15,7 @@ All listed character-registry sheets are horizontal rows of 64 x 64 native cells
 | Action | Native sheet | Frame indices | Recorded timing / playback | Status |
 | --- | --- | --- | --- | --- |
 | `idle` | [RENDERED_FIREMAGE_STAFF_IDLE_COLOR_V2.png](<Idle/RENDERED_FIREMAGE_STAFF_IDLE_COLOR_V2.png>) | 0, 1, 2, 3, 4, 5, 6, 7 | 6 fps, loop | see registry/QA |
-| `move` | [RENDERED_FIREMAGE_STAFF_MOVE_V4.png](<Move/RENDERED_FIREMAGE_STAFF_MOVE_V4.png>) | 0, 1, 2, 3, 4, 5, 6, 7 | 10 fps, loop | user-selected newest; native and runtime review required |
+| `move` | [Move V5 in the body manifest](../../character-phase1-manifest.json) | 0, 1, 2, 3, 4, 5, 6, 7 | 10 fps, loop | approved |
 | `attack_move_backward` | [RENDERED_FIREMAGE_STAFF_ATTACK_MOVE_BACKWARD_COLOR_V2.png](<Attack Move Backward/RENDERED_FIREMAGE_STAFF_ATTACK_MOVE_BACKWARD_COLOR_V2.png>) | 0, 1, 2, 3, 4, 5, 6, 7 | 10 fps, loop | see registry/QA |
 | `attack_move_forward` | [RENDERED_FIREMAGE_STAFF_ATTACK_MOVE_FORWARD_COLOR_V2.png](<Attack Move Forward/RENDERED_FIREMAGE_STAFF_ATTACK_MOVE_FORWARD_COLOR_V2.png>) | 0, 1, 2, 3, 4, 5, 6, 7 | 10 fps, loop | see registry/QA |
 | `cast_enter` | [RENDERED_FIREMAGE_STAFF_CHANNELING_COLOR_V2.png](<Channeling/RENDERED_FIREMAGE_STAFF_CHANNELING_COLOR_V2.png>) | 0, 1 | 8 fps, once | see registry/QA |
@@ -125,7 +125,7 @@ The approved [V3 particle](<Skills/Burning/RENDERED_FIREMAGE_STAFF_BURNING_PARTI
 
 ### Scorching Flames
 
-The passive applies Fire vulnerability on eligible events. No additional dedicated animation is established by the roster; determine whether existing burning feedback accurately communicates the actual status before reuse.
+Accepted tier and weapon skill hits apply the six-second base Burning status. With Scorching Flames equipped, the Fire Mage's burns last eight seconds and their tier and weapon skills deal 15% more damage to enemies currently burning. Query the live burn at hit resolution. Keep the existing Burning particle attached for the damage-over-time status.
 
 No dedicated skill folder/registry was found in this workspace snapshot; use the class skill overview and decide whether a separate visual is needed.
 
@@ -169,4 +169,4 @@ Frame 1 and the final frame must show distinct phases of the same movement cycle
 The 14 November approved walk replacement is review-required. Its gait, eye detail, color and visible scale against idle need playback and native-scale checks.
 
 
-The user approved `FIREMAGE_STAFF_MOVE_V4` on 15 November 2026. Its [export](<Move/FIREMAGE_STAFF_MOVE_V4 Export.md>) is review-required. Visible alpha>=128 bounds bottom at y54 in each pose, compared with idle sole y58; the action may appear elevated. The previously listed move remains in place until the new export passes review; its own review status still applies.
+The [body manifest](../../character-phase1-manifest.json) selects approved Move V5 and records the four-native-pixel grounding offset.

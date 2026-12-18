@@ -16,6 +16,25 @@ const BOLT_INTERVAL := 0.4
 const CHANNEL_LIMIT := 3.2
 const ICON_NAMES := ["Radiant Burst", "Penance", "Circle of Healing", "Barrier"]
 const PREFIXES := ["radiant", "penance", "circle", "barrier"]
+const STAFF_REACH := 80.0
+const STAFF_STREAK_LENGTH := 13.0
+const STAFF_STREAK_TIP := Vector2(5.0, 2.5)
+# Native shaft-tip x and y, followed by the shaft slope, for body frames 2–4.
+const STAFF_STRIKE_POSES := {
+    &"attack": [Vector3(54, 38.5, -0.2), Vector3(58, 40.5, 0), Vector3(59, 41, 0)],
+    &"attack_move_forward": [Vector3(55, 39.5, 0), Vector3(59, 39.5, 0), Vector3(56, 39.5, 0)],
+    &"attack_move_backward": [Vector3(53, 35.5, -0.262), Vector3(59, 40, 0), Vector3(61, 40, 0)],
+}
+const CAST_CROSS_TOP := Vector2(17.0, -17.0)
+const CAST_FORMATION_GAP := Vector2(0.0, -4.0)
+# Visible bottom-center, relative to the cell center. Shared by formation and hold.
+const CAST_FORMATION_PIVOTS := [
+    Vector2(0.0, 6.0), Vector2(-0.5, 2.0), Vector2(0.0, 8.0), Vector2(0.0, 3.0),
+]
+const BARRIER_PHASES := ["barrier_appearance", "barrier_hold", "barrier_disappearance"]
+const BARRIER_MIRROR_EDGE := 88
+const BARRIER_ART_CROWN := 42
+const BARRIER_ART_HALF_WIDTH := 50.0
 
 var living_allies: Array[Node2D] = []
 var recipient_state := {}
@@ -23,6 +42,7 @@ var locked_recipient: Node2D
 var queued_slot := -1
 var queued_order := -1
 var cast_fx: AnimatedSprite2D
+var staff_motion: AnimatedSprite2D
 var channel_elapsed := 0.0
 var bolt_wait := 0.0
 var cast_delivered := false
@@ -30,7 +50,8 @@ var barrier_center := Vector2.ZERO
 var barrier_left := 0.0
 var barrier_visuals: Array[AnimatedSprite2D] = []
 var barrier_body: StaticBody2D
-var focus_gate := 0.0
+var healing_focus_stacks := 0
+var healing_focus_left := 0.0
 var penance_release_played := false
 
 func _ready() -> void:
@@ -46,6 +67,8 @@ func _ready() -> void:
     if stage_character_index < 0 or stage_character_index == 4:
         for action in ["cast_enter", "cast_hold", "cast_release"]:
             _add_skill_animation(current.sprite_frames, action)
+        if _audio_class() == "priest":
+            current.frame_changed.connect(_sync_priest_attachments)
     for pos in ([Vector2(620, 560), Vector2(1080, 560)] if stage_character_index < 0 else []):
         var ally := preload("res://scripts/priest_test_ally.gd").new()
         ally.position = pos
@@ -69,7 +92,7 @@ func _input(event: InputEvent) -> void:
                 add_child(probe)
                 probe.launch(barrier_center if barrier_left > 0.0 else body.global_position + Vector2(0, -40), hostile)
             return
-        if event.physical_keycode == (KEY_L if _audio_class() == "priest" else KEY_F5):
+        if not qa_use_skill_arena_shortcuts and event.physical_keycode == (KEY_L if _audio_class() == "priest" else KEY_F5):
             for ally in living_allies:
                 damage_recipient(ally, 20.0)
             return
@@ -77,13 +100,13 @@ func _input(event: InputEvent) -> void:
             cancel_skill()
             _end_barrier()
             for ally in living_allies:
-                ally.health = 50.0
-                ally.alive = true
+                ally.reset_fixture()
             for state in recipient_state.values():
                 if is_instance_valid(state.get("fx")):
                     state.fx.queue_free()
             recipient_state.clear()
-            focus_gate = 0.0
+            healing_focus_stacks = 0
+            healing_focus_left = 0.0
             skill_cooldowns = [0.0, 0.0, 0.0, 0.0]
             dash_cooldown_timer.stop()
             if has_node("TestEnemy"): $TestEnemy.reset_fixture()
@@ -94,7 +117,7 @@ func _input(event: InputEvent) -> void:
     super._input(event)
 
 func _physics_process(delta: float) -> void:
-    focus_gate = maxf(0.0, focus_gate - delta)
+    _step_healing_focus(delta)
     _step_recipient_states(delta)
     if barrier_left > 0.0:
         barrier_left = maxf(0.0, barrier_left - delta) if mode == "alive" else 0.0
@@ -120,13 +143,38 @@ func _start_attack(direction: float, grounded: bool) -> void:
 
 func _release_daggers(_aim: Vector2) -> void:
     _class_cue("staff_swing")
-    _play_effect_at("basic_motion", body.global_position + Vector2(facing * 40, -54))
+    if _audio_class() == "priest":
+        staff_motion = _make_effect("basic_motion")
+        body.add_child(staff_motion)
+        staff_motion.flip_h = facing < 0
+        staff_motion.offset = Vector2(-facing * STAFF_STREAK_TIP.x, -STAFF_STREAK_TIP.y)
+        _place_staff_motion()
+        staff_motion.animation_finished.connect(staff_motion.queue_free, CONNECT_ONE_SHOT)
+        staff_motion.play("basic_motion")
+    else:
+        _play_effect_at("basic_motion", body.global_position + Vector2(facing * 40, -54))
     for enemy in get_tree().get_nodes_in_group("rogue_test_enemies"):
-        var difference: Vector2 = enemy.global_position - body.global_position
-        if preload("res://scripts/class_hit_knockback.gd").overlaps(body, enemy, facing, 20, 80, -60, 0) and _combat_hit(enemy, BASE_STATS.PHYSICAL_DAMAGE[selected]):
+        if preload("res://scripts/class_hit_knockback.gd").overlaps(body, enemy, facing, 20, STAFF_REACH, -60, 0) and _combat_hit(enemy, BASE_STATS.PHYSICAL_DAMAGE[selected]):
             preload("res://scripts/class_hit_knockback.gd").push(enemy, facing, BASE_STATS.STAFF_STRIKE_KNOCKBACK)
             _class_cue("staff_hit", enemy.global_position)
             _play_effect_at("basic_impact", enemy.global_position + Vector2(0, -40))
+
+func _place_staff_motion() -> void:
+    var poses: Array = STAFF_STRIKE_POSES.get(current.animation, [])
+    var pose: Vector3 = Vector3(58, 40.5, 0) if poses.is_empty() else poses[clampi(current.frame - 2, 0, 2)]
+    var side := -1.0 if staff_motion.flip_h else 1.0
+    var shaft_tip := current.transform * (Vector2((pose.x - 32.0) * side, pose.y - 32.0) + current.offset)
+    var reach := Vector2(side * STAFF_REACH, shaft_tip.y + (STAFF_REACH - shaft_tip.x * side) * pose.z)
+    var span := reach - shaft_tip
+    staff_motion.position = reach
+    staff_motion.rotation = (span * side).angle()
+    staff_motion.scale.x = span.length() / STAFF_STREAK_LENGTH
+
+func _sync_priest_attachments() -> void:
+    if is_instance_valid(staff_motion) and transition == "attack" and current.frame in [2, 3, 4]:
+        _place_staff_motion()
+    if is_instance_valid(cast_fx):
+        _place_cast_formation()
 
 func target_range_for_skill(_slot: int) -> float:
     return CAST_RANGE
@@ -212,13 +260,35 @@ func _start_mini(action: String) -> void:
         cast_fx.queue_free()
     cast_fx = _make_effect(action)
     body.add_child(cast_fx)
-    cast_fx.position = _staff_tip_offset()
-    cast_fx.flip_h = facing < 0
+    _place_cast_formation()
     cast_fx.play(action)
 
+func _place_cast_formation() -> void:
+    var cross_top := Vector2(CAST_CROSS_TOP.x * facing, CAST_CROSS_TOP.y) + current.offset
+    var pivot: Vector2 = CAST_FORMATION_PIVOTS[active_slot]
+    cast_fx.position = current.transform * cross_top + CAST_FORMATION_GAP
+    cast_fx.offset = -Vector2(pivot.x * facing, pivot.y)
+    cast_fx.flip_h = facing < 0
+
 func _staff_tip_offset() -> Vector2:
-    # All eight channel frames have their top cross pixels at x=48..49, y=15.
     return Vector2(facing * 33.0, -86.0)
+
+func _formation_projectile_origin(effect: AnimatedSprite2D, fallback: Vector2) -> Vector2:
+    if not is_instance_valid(effect):
+        return fallback
+    var spec: Dictionary = skill_assets.get(effect.animation, {})
+    var origins: Array = spec.get("aim_origins_native", [])
+    if effect.frame >= origins.size():
+        return fallback
+    # Measured on each 64 px miniature. Ignore detached glints.
+    var point: Array = origins[effect.frame]
+    var local := Vector2(float(point[0]), float(point[1])) - Vector2(32, 32)
+    if effect.flip_h:
+        local.x = -local.x
+    return effect.to_global(local + effect.offset)
+
+func _penance_origin() -> Vector2:
+    return _formation_projectile_origin(cast_fx, body.global_position + _staff_tip_offset())
 
 func _release_cast(slot: int) -> void:
     if transition == "rogue_priest_prepare":
@@ -266,8 +336,7 @@ func _step_skill(delta: float) -> void:
             direction = _priest_input_point() - body.global_position
         _face_aim_direction(direction)
     if is_instance_valid(cast_fx):
-        cast_fx.position = _staff_tip_offset()
-        cast_fx.flip_h = facing < 0
+        _place_cast_formation()
     match transition:
         "rogue_priest_prepare":
             skill_progress_changed.emit(minf(skill_time / skill_duration, 1.0))
@@ -286,6 +355,9 @@ func _step_skill(delta: float) -> void:
             bolt_wait -= delta
             if bolt_wait <= 0.0:
                 bolt_wait += BOLT_INTERVAL
+                if not cast_delivered:
+                    cast_delivered = true
+                    _gain_healing_focus()
                 _launch_bolt()
             if channel_elapsed >= CHANNEL_LIMIT:
                 _finish_channel()
@@ -306,7 +378,7 @@ func _launch_bolt() -> Node2D:
         direction = Vector2(facing, 0)
     var bolt := PENANCE_BOLT.new()
     add_child(bolt)
-    bolt.launch(self, body.global_position + _staff_tip_offset(), direction)
+    bolt.launch(self, _penance_origin(), direction)
     return bolt
 
 func _finish_channel() -> void:
@@ -320,10 +392,13 @@ func _finish_channel() -> void:
     current.play("cast_release")
 
 func _deliver_cast() -> void:
+    if active_slot not in [0, 2, 3]:
+        return
+    if active_slot == 0 and not _recipient_valid(locked_recipient):
+        skill_note = "Recipient moved or became unavailable"
+        return
+    _gain_healing_focus()
     if active_slot == 0:
-        if not _recipient_valid(locked_recipient):
-            skill_note = "Recipient moved or became unavailable"
-            return
         if locked_recipient.is_in_group("rogue_test_enemies"):
             if _combat_hit(locked_recipient, BASE_STATS.RADIANT_BURST_DAMAGE):
                 preload("res://scripts/class_hit_knockback.gd").skill_push_from(locked_recipient, body.global_position, facing, 1.0)
@@ -398,8 +473,20 @@ func _recipient_at(point: Vector2) -> Node2D:
 func _state(recipient: Node2D) -> Dictionary:
     var key := recipient.get_instance_id()
     if not recipient_state.has(key):
-        recipient_state[key] = {"node": recipient, "shield": 0.0, "stacks": 0, "shield_left": 0.0, "focus": 0, "focus_left": 0.0, "fx": null}
+        recipient_state[key] = {"node": recipient, "shield": 0.0, "stacks": 0, "shield_left": 0.0, "fx": null}
     return recipient_state[key]
+
+func _gain_healing_focus() -> void:
+    healing_focus_stacks = mini(healing_focus_stacks + 1, BASE_STATS.HEALING_FOCUS_MAX_STACKS)
+    healing_focus_left = BASE_STATS.HEALING_FOCUS_SECONDS
+
+func _step_healing_focus(delta: float) -> void:
+    healing_focus_left = maxf(0.0, healing_focus_left - delta)
+    if healing_focus_left == 0.0:
+        healing_focus_stacks = 0
+
+func _healing_focus_multiplier() -> float:
+    return 1.0 + BASE_STATS.HEALING_FOCUS_BONUS_PER_STACK * healing_focus_stacks
 
 func _recipient_max_health(recipient: Node2D) -> float:
     if recipient == body:
@@ -409,9 +496,8 @@ func _recipient_max_health(recipient: Node2D) -> float:
 func heal_recipient(recipient: Node2D, amount: float) -> float:
     if not _recipient_alive(recipient):
         return 0.0
-    var state := _state(recipient)
     var current_health: float = test_health if recipient == body else recipient.health
-    var healed := minf(_recipient_max_health(recipient) - current_health, amount * (1.0 + 0.1 * state.focus))
+    var healed := minf(_recipient_max_health(recipient) - current_health, amount * _healing_focus_multiplier())
     if healed <= 0.0:
         return 0.0
     if recipient == body:
@@ -419,10 +505,6 @@ func heal_recipient(recipient: Node2D, amount: float) -> float:
     else:
         recipient.health += healed
     _play_effect_at("radiant_healing_burst", recipient.global_position + Vector2(0, -40))
-    if focus_gate <= 0.0:
-        state.focus = mini(3, state.focus + 1)
-        state.focus_left = 8.0
-        focus_gate = 0.2
     return healed
 
 func grant_absorption(recipient: Node2D, amount: float) -> void:
@@ -431,7 +513,7 @@ func grant_absorption(recipient: Node2D, amount: float) -> void:
     var state := _state(recipient)
     if state.stacks < BASE_STATS.PENANCE_MAX_STACKS:
         state.stacks += 1
-        state.shield = minf(BASE_STATS.PENANCE_MAX_ABSORPTION, state.shield + amount * (1.0 + 0.1 * state.focus))
+        state.shield = minf(BASE_STATS.PENANCE_MAX_ABSORPTION, state.shield + amount * _healing_focus_multiplier())
     state.shield_left = BASE_STATS.PENANCE_ABSORPTION_SECONDS
     if state.shield > 0.0 and not is_instance_valid(state.fx):
         state.fx = _make_effect("penance_absorption_glint")
@@ -441,33 +523,36 @@ func grant_absorption(recipient: Node2D, amount: float) -> void:
         state.fx.play("penance_absorption_glint")
 
 func damage_recipient(recipient: Node2D, amount: float) -> void:
-    if not _recipient_alive(recipient) or (barrier_left > 0.0 and (recipient.global_position + Vector2(0, -40)).distance_to(barrier_center) <= BARRIER_RADIUS):
+    if not _recipient_alive(recipient) or amount <= 0.0:
         return
+    if recipient == body:
+        take_test_damage(amount)
+        return
+    recipient.health = maxf(0.0, recipient.health - _absorb_recipient_damage(recipient, amount))
+    recipient.alive = recipient.health > 0.0
+
+func _personal_damage_multiplier(_source_direction: int) -> float:
+    return 1.0
+
+func _absorb_personal_damage(amount: float) -> float:
+    return _absorb_recipient_damage(body, amount) if _recipient_alive(body) else 0.0
+
+func _absorb_recipient_damage(recipient: Node2D, amount: float) -> float:
+    if amount <= 0.0 or (barrier_left > 0.0 and (recipient.global_position + Vector2(0, -40)).distance_to(barrier_center) <= BARRIER_RADIUS):
+        return 0.0
     var state := _state(recipient)
     var absorbed := minf(state.shield, amount)
     state.shield -= absorbed
-    amount -= absorbed
-    if recipient == body:
-        if amount > 0.0 and test_health > 0.0: _flash_personal_damage()
-        test_health = maxf(0.0, test_health - amount)
-    else:
-        recipient.health = maxf(0.0, recipient.health - amount)
-        recipient.alive = recipient.health > 0.0
     if state.shield <= 0.0 and is_instance_valid(state.fx):
         state.fx.queue_free()
         state.fx = null
-
-func take_test_damage(amount: float) -> void:
-    damage_recipient(body, amount)
+    return amount - absorbed
 
 func _step_recipient_states(delta: float) -> void:
     for state in recipient_state.values():
         if not is_instance_valid(state.node):
             continue
         state.shield_left = maxf(0.0, state.shield_left - delta)
-        state.focus_left = maxf(0.0, state.focus_left - delta)
-        if state.focus_left == 0.0:
-            state.focus = 0
         if state.shield_left == 0.0:
             state.shield = 0.0
             state.stacks = 0
@@ -497,25 +582,43 @@ func _start_barrier() -> void:
         var light_anchor := Node2D.new()
         preload("res://scripts/terrain_skill_light.gd").attach(light_anchor, "barrier_field", _audio_class(), self)
         barrier_body.add_child(light_anchor)
-    for lower in [false, true]:
-        var fx := _make_effect("barrier_appearance")
-        add_child(fx)
-        var visual_scale := BARRIER_RADIUS / 50.0
-        fx.scale = Vector2(visual_scale, -visual_scale if lower else visual_scale)
-        fx.global_position = barrier_center + Vector2(0, (28.0 if lower else -28.0) * visual_scale)
-        fx.modulate.a = 0.45
-        fx.play("barrier_appearance")
-        fx.animation_finished.connect(_barrier_hold.bind(fx))
-        barrier_visuals.append(fx)
-
-func _barrier_hold(fx: AnimatedSprite2D) -> void:
-    if barrier_left <= 0.0 or not is_instance_valid(fx):
-        return
     var frames := SpriteFrames.new()
     frames.remove_animation("default")
-    _add_skill_animation(frames, "barrier_hold")
-    fx.sprite_frames = frames
-    fx.play("barrier_hold")
+    for action in BARRIER_PHASES:
+        var spec: Dictionary = skill_assets[action].duplicate()
+        spec.cell = [spec.cell, BARRIER_MIRROR_EDGE]
+        spec.filter_clip = true
+        preload("res://scripts/characters/shared/character_frame_loader.gd").add_skill_clip(frames, action, spec)
+    var visual_scale := Vector2(BARRIER_RADIUS / BARRIER_ART_HALF_WIDTH, BARRIER_RADIUS / (BARRIER_MIRROR_EDGE - BARRIER_ART_CROWN))
+    for vertical in [1.0, -1.0]:
+        var fx := AnimatedSprite2D.new()
+        _tag_lan_effect(fx)
+        fx.sprite_frames = frames
+        fx.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+        fx.centered = false
+        fx.scale = Vector2(visual_scale.x, vertical * visual_scale.y)
+        fx.modulate.a = 0.45
+        add_child(fx)
+        fx.global_position = barrier_center
+        barrier_visuals.append(fx)
+    var upper := barrier_visuals[0]
+    var lower := barrier_visuals[1]
+    upper.frame_changed.connect(func(): lower.frame = upper.frame)
+    upper.animation_finished.connect(_barrier_hold, CONNECT_ONE_SHOT)
+    _play_barrier_phase("barrier_appearance")
+
+func _barrier_hold() -> void:
+    _play_barrier_phase("barrier_hold")
+
+func _play_barrier_phase(action: String) -> void:
+    # Join in the continuous fill, above the artwork's transparent lower edge.
+    var width := float(skill_assets[action].cell)
+    var x := -width * 0.5 + (0.5 if action == "barrier_disappearance" else 0.0)
+    for fx in barrier_visuals:
+        fx.offset = Vector2(x, -BARRIER_MIRROR_EDGE)
+    # The lower half samples the upper half's frame so the join stays synchronized.
+    barrier_visuals[1].animation = action
+    barrier_visuals[0].play(action)
 
 func _end_barrier() -> void:
     barrier_left = 0.0
@@ -523,17 +626,13 @@ func _end_barrier() -> void:
         barrier_body.collision_layer = 0
         barrier_body.queue_free()
         barrier_body = null
-    for fx in barrier_visuals:
-        if is_instance_valid(fx):
-            var frames := SpriteFrames.new()
-            frames.remove_animation("default")
-            _add_skill_animation(frames, "barrier_disappearance")
-            fx.sprite_frames = frames
-            # Match the disappearance's first solid outline to the appearance:
-            # x=12..114, y=42 versus x=14..113, y=41 in the native cells.
-            fx.offset = Vector2(0.5, -1.0)
-            fx.animation_finished.connect(fx.queue_free, CONNECT_ONE_SHOT)
-            fx.play("barrier_disappearance")
+    if not barrier_visuals.is_empty():
+        var upper := barrier_visuals[0]
+        if upper.animation_finished.is_connected(_barrier_hold):
+            upper.animation_finished.disconnect(_barrier_hold)
+        for fx in barrier_visuals:
+            upper.animation_finished.connect(fx.queue_free, CONNECT_ONE_SHOT)
+        _play_barrier_phase("barrier_disappearance")
     barrier_visuals.clear()
 
 func _repel_enemies(delta: float) -> void:
@@ -641,6 +740,7 @@ func _update_camera_and_pointer(delta: float) -> void:
     target_cursor.visible = false
     powder_guide.visible = false
     aim_pointer.visible = false
+    _style_skill_guides(active_slot, [range_preview, area_preview, target_cursor, powder_guide])
     var selected_target: CanvasItem
     if active_slot == 0 and transition in ["rogue_priest_prepare", "rogue_priest_hold"]:
         range_preview.show_area(body.global_position + Vector2(0, -40), CAST_RANGE)
@@ -656,15 +756,16 @@ func _update_camera_and_pointer(delta: float) -> void:
             direction = Vector2(facing, 0)
         powder_guide.visible = true
         var excluded := PENANCE_BOLT.collision_exclusions(self)
-        powder_guide.update_trajectory(get_world_2d().direct_space_state, body.global_position + _staff_tip_offset(), direction * BOLT_SPEED, 0.0, BOLT_LIFETIME, 1.0 / Engine.physics_ticks_per_second, excluded, PENANCE_BOLT.MASK, 1, PENANCE_BOLT.trace, BOLT_TRAVEL_DISTANCE)
+        powder_guide.update_trajectory(get_world_2d().direct_space_state, _penance_origin(), direction * BOLT_SPEED, 0.0, BOLT_LIFETIME, 1.0 / Engine.physics_ticks_per_second, excluded, PENANCE_BOLT.MASK, 1, PENANCE_BOLT.trace, BOLT_TRAVEL_DISTANCE)
         if powder_guide.impact_found:
             area_preview.show_area(powder_guide.impact_position, BOLT_RADIUS)
     elif active_slot in [2, 3] and transition in ["rogue_priest_prepare", "rogue_priest_hold"]:
         area_preview.show_area(body.global_position + Vector2(0, -40), CIRCLE_RADIUS if active_slot == 2 else BARRIER_RADIUS)
-    _update_target_highlight(selected_target)
+    _update_target_highlight(selected_target, active_slot)
     $Camera2D.global_position = $Camera2D.global_position.lerp(desired + (get_meta("stage_camera_pan", Vector2.ZERO) if stage_character_index >= 0 else Vector2.ZERO), 1.0 - exp(-6.0 * delta))
     queue_redraw()
 
 func get_qa_status() -> String:
     var shield := float(_state(body).shield)
-    return "PRIEST QA | WASD move • J attack • Shift dash • Z/X/C/V skills • Q cancel • E ally revive\nO projectiles • L damage allies • H self damage • R reset • T down • Y revive • U ghost\nI dummy movement • [ / ] clips • P preview\n%s | HP %.0f | shield %.0f | Barrier %.1f" % [skill_note, test_health, shield, barrier_left]
+    var ally_key := "" if qa_use_skill_arena_shortcuts else " • L damage allies"
+    return "PRIEST QA | WASD move • J attack • Shift dash • Z/X/C/V skills • Q cancel • E ally revive\nO projectiles%s • H self damage • R reset • T down • Y revive • U ghost\nI dummy movement%s\n%s | HP %.0f | shield %.0f | Barrier %.1f" % [ally_key, _qa_clip_hint(), skill_note, test_health, shield, barrier_left]

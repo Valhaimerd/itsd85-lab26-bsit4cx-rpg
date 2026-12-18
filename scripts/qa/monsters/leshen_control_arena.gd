@@ -1,10 +1,13 @@
 extends "res://scripts/qa/monsters/monster_ai_arena.gd"
 
+const SCENARIOS := preload("res://scripts/stages/ancient_forest/stage1_scenarios.gd")
+
 var selected_actor := 1
 var camera: Camera2D
 var leshen: CharacterBody2D
 var ai_enabled := false
 var boss_ai: Node
+var scenario_tier: int = SCENARIOS.Tier.DIM
 
 func _ready() -> void:
     _build_grid_map(active_map)
@@ -22,6 +25,7 @@ func _ready() -> void:
     _spawn_actors()
 
 func _spawn_actors() -> void:
+    pursuit.reset()
     player = load("res://tests/fixtures/class_qa/FireMageSkillQA.tscn").instantiate()
     player.set_script(preload("res://scripts/qa/monsters/leshen_arena_fire_mage.gd"))
     add_child(player)
@@ -54,10 +58,15 @@ func _spawn_actors() -> void:
     leshen.name = "Leshen"
     leshen.target = player
     leshen.position = monster_spawn
+    var rules := SCENARIOS.get_rules(scenario_tier)
+    leshen.configure_encounter(rules.boss_health, rules.boss_damage_percent)
+    leshen.stage_root_warnings = true
     add_child(leshen)
     boss_ai = preload("res://scripts/monsters/bosses/leshen/leshen_boss_ai.gd").new()
     boss_ai.boss = leshen
     boss_ai.target = player
+    boss_ai.routes = platform_routes
+    boss_ai.pursuit_points = pursuit.points
     add_child(boss_ai)
     boss_ai.setup_navigation(navigation_map)
     boss_ai.set_enabled(ai_enabled)
@@ -81,12 +90,21 @@ func select_actor(index: int) -> void:
     _update_info()
 
 func _update_info() -> void:
-    info.text = "LESHEN QA | MAP %d | MAGE %.0f HP | LESHEN %.0f HP | CONTROL: %s | AI: %s\n1 Mage | 2 Leshen | M map | R reset\nLeshen: A/D move, W jump, P + A/D charge | J claw, K branch, L roots\nI airborne scream | G grounded scream | B entrance | H defeat | 3 half/full HP | 4 AI toggle" % [active_map + 1, player.test_health, leshen.health, "MAGE" if selected_actor == 1 else "LESHEN", "ON" if ai_enabled else "OFF"]
+    var pursuit_label := _pursuit_status() if ai_enabled else "Pursuit off"
+    info.text = "SET 1 BOSS | MAP %d | %s | MAGE %.0f HP | LESHEN %.0f / %.0f HP | CONTROL: %s | AI: %s | %s\n1 Mage | 2 Leshen | M map | R reset | 3 half/full HP | 4 AI toggle | 5 scenario\nLeshen: A/D move, W jump, P + A/D charge | J claw, K branch, L roots\nI airborne scream | G grounded scream | B entrance | H defeat" % [
+        active_map + 1, SCENARIOS.TIER_NAMES[scenario_tier], player.test_health, leshen.health, leshen.max_health,
+        "MAGE" if selected_actor == 1 else "LESHEN", "ON" if ai_enabled else "OFF", pursuit_label,
+    ]
 
 func _physics_process(delta: float) -> void:
+    super._physics_process(delta)
     if is_instance_valid(camera):
         camera.global_position = camera.global_position.lerp(_camera_target(), 1.0 - exp(-6.0 * delta))
         _update_info()
+
+func _pursuit_running() -> bool:
+    return ai_enabled and is_instance_valid(leshen) and leshen.alive and not leshen.appearance_locked \
+        and leshen.action not in ["awaken", "rise", "settle"]
 
 func _input(event: InputEvent) -> void:
     if not event is InputEventKey or not event.pressed or event.echo:
@@ -98,6 +116,11 @@ func _input(event: InputEvent) -> void:
         KEY_R: _reset_actors.call_deferred()
         KEY_3: _toggle_leshen_health()
         KEY_4: _set_ai(not ai_enabled)
+        KEY_5: _cycle_scenario.call_deferred()
+
+func _cycle_scenario() -> void:
+    scenario_tier = (scenario_tier + 1) % SCENARIOS.TIER_NAMES.size()
+    _reset_actors()
 
 func _set_ai(value: bool) -> void:
     ai_enabled = value
@@ -107,6 +130,8 @@ func _set_ai(value: bool) -> void:
         selected_actor = 1
         player.set_arena_controlled(true)
         leshen.set_arena_controlled(false)
+    else:
+        pursuit.reset()
     _update_info()
 
 func _toggle_leshen_health() -> void:
@@ -117,7 +142,9 @@ func _toggle_leshen_health() -> void:
 
 func _clear_actors() -> void:
     if is_instance_valid(boss_ai): boss_ai.free()
-    for projectile in get_tree().get_nodes_in_group("leshen_arena_projectiles"): projectile.free()
+    for projectile in get_tree().get_nodes_in_group("leshen_arena_projectiles"):
+        if projectile.get_parent() == self:
+            projectile.free()
     if is_instance_valid(leshen): leshen.free()
     if is_instance_valid(player): player.free()
 

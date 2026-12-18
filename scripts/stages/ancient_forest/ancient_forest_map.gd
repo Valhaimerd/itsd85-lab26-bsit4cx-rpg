@@ -236,10 +236,10 @@ func _add_forest() -> void:
 	trees.name = "ForestTrees"
 	trees.z_index = -2
 	add_child(trees)
-	var material: ShaderMaterial = forest.tree_material()
+	var tree_material: ShaderMaterial = forest.tree_material()
 	var tree_placements := [[2, 0], [8, 1], [32, 0], [41, 1], [57, 3], [63, 0]]
 	for entry in tree_placements:
-		var tree: Sprite2D = forest.add_tree(trees, entry[1], Vector2.ZERO, material)
+		var tree: Sprite2D = forest.add_tree(trees, entry[1], Vector2.ZERO, tree_material)
 		_root_sprite(tree, entry[0], 28.0)
 	var plants := Node2D.new()
 	plants.name = "ForestPlants"
@@ -297,9 +297,9 @@ func _add_cell(x: int, y: int, kind: String, suffix: String = "") -> void:
 		var collision := CollisionShape2D.new()
 		collision.name = "CollisionShape2D"
 		var shape := RectangleShape2D.new()
-		shape.size = Vector2(CELL, 8 if kind == "=" else CELL)
+		shape.size = Vector2(CELL, 8.0 if kind == "=" else CELL)
 		collision.shape = shape
-		collision.position = Vector2(CELL / 2, 4 if kind == "=" else CELL / 2)
+		collision.position = Vector2(CELL / 2, 4.0 if kind == "=" else CELL / 2)
 		collision.one_way_collision = kind == "="
 		body.add_child(collision)
 		if kind == "=":
@@ -427,9 +427,9 @@ func _add_fades() -> void:
 	edge.z_index = 10
 	var shader := preload("res://scripts/forest_terrain_shared.gd").edge_shader()
 	shader.code = shader.code.replace("world_pos.y - 432.0", "world_pos.y - 1280.0").replace("-640.0 + curve", "-256.0 + curve").replace("128.0 + curve", "512.0 + curve").replace("3712.0 - curve", "7680.0 - curve").replace("4480.0 - curve", "8448.0 - curve")
-	var material := ShaderMaterial.new()
-	material.shader = shader
-	edge.material = material
+	var edge_material := ShaderMaterial.new()
+	edge_material.shader = shader
+	edge.material = edge_material
 	add_child(edge)
 	var upper := ColorRect.new()
 	upper.name = "UpperForestFade"

@@ -9,7 +9,7 @@ const IDS := ["wolf", "boar", "treant", "giant_spider", "wisp", "mushroom_folk",
 const VITALS := {
     "wolf": Vector2i(35, 120), "boar": Vector2i(60, 90), "treant": Vector2i(50, 110),
     "giant_spider": Vector2i(30, 80), "wisp": Vector2i(25, 95), "mushroom_folk": Vector2i(25, 150),
-    "golem": Vector2i(90, 80), "troll": Vector2i(70, 85), "moss_monster": Vector2i(75, 85),
+    "golem": Vector2i(180, 80), "troll": Vector2i(140, 85), "moss_monster": Vector2i(160, 85),
     "goblin": Vector2i(25, 160),
 }
 

@@ -24,7 +24,7 @@ func _physics_process(delta: float) -> void:
         stack.x -= delta
         while stack.y <= 0.0001 and actor.mode == "alive":
             stack.y += 1.0
-            actor.take_test_damage(1.0)
+            actor.take_poison_damage(1.0)
         if actor.mode != "alive":
             stacks.clear()
             return

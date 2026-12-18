@@ -10,7 +10,7 @@
 
 **Tech stack:** Godot 4.7.2, GDScript, existing Godot assets and test infrastructure.
 
-**Spec:** `C:/Users/Valhaimerd/Desktop/resources/arena-platformer-foundation/ANCIENT-FOREST-SPAWN-DESIGN.md`; read the workspace AGENTS.md, `monster definitions/Monster AI and Combat Integration Playbook.md`, `Monster Godot Integration Guide.md`, the forest monster integration and selected monster designs, and Leshen's integration and encounter records before implementation.
+**Spec:** [Ancient Forest spawn design](<C:/Users/Valhaimerd/Desktop/resources/stages/Stage 1 - Ancient Forest/ANCIENT-FOREST-SPAWN-DESIGN.md>); read the workspace AGENTS.md, `monster definitions/Monster AI and Combat Integration Playbook.md`, `Monster Godot Integration Guide.md`, the forest monster integration and selected monster designs, and Leshen's integration and encounter records before implementation.
 
 ## Global constraints
 
@@ -33,7 +33,7 @@
 
 ## Task 1 — Stage surface points and physical validity
 
-**Files:** `scenes/Stage1SpawnQA.tscn` (new map-based QA wrapper), `scripts/stage1_spawn_points.gd` (new), `tests/stage1_spawn_points.gd` (new); reuse `scenes/Stage1QA.tscn` without changing its map-only purpose.
+**Files:** `scenes/Stage1SpawnQA.tscn` (new map-based QA wrapper), `scripts/stage1_spawn_points.gd` (new), `tests/stage1_spawn_points.gd` (new). This plan reused the map-only `Stage1QA.tscn`. Its live successor is `scenes/stages/Stage1/Stage1QA.tscn`.
 
 - [ ] Define the 11 accepted point IDs A–K and coordinates from the spec, including both H and I at x=6208 with different y values. Keep surface identity explicit for one-way platforms.
 - [ ] Write and run a failing test for the exact point positions, supported surface, summit exclusion, per-player circular distance at 383.9/384/384.1 scene units and both H/I distances. Implement the point list and distance filter; run the test until it passes.

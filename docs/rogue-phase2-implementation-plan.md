@@ -6,7 +6,7 @@
 
 **Tech stack:** Godot 4.7.2, GDScript, existing 64 × 64 sprite sheets.
 
-**Spec:** `C:/Users/Valhaimerd/Desktop/resources/arena-platformer-foundation/ROGUE-PHASE2-INTEGRATION-DRAFT.md` (approved 17 November 2026). Values and open collision policies are temporary QA fixtures.
+**Spec:** [Rogue Phase 2 integration draft](<C:/Users/Valhaimerd/Desktop/resources/docs/Integrations/ROGUE-PHASE2-INTEGRATION-DRAFT.md>) (approved 17 November 2026). Values and open collision policies are temporary QA fixtures.
 
 ## Tasks
 

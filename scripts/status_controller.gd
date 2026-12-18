@@ -8,6 +8,7 @@ var root_immunity_duration := 0.0
 var root_immunity_remaining := 0.0
 var effects: Dictionary = {}
 var visuals: Dictionary = {}
+var visual_expiry_actions: Dictionary = {}
 
 func apply_status(kind: String, duration: float, source: Node = null, strength: float = 0.0) -> bool:
     if kind not in ["root", "stun", "slow", "freeze", "poison"] or duration <= 0.0 or immunities.get(kind, false): return false
@@ -36,6 +37,10 @@ func apply_status(kind: String, duration: float, source: Node = null, strength: 
 func has_status(kind: String) -> bool:
     return effects.has(kind)
 
+func set_status_visual(kind: String, visual: Node, on_expiry: Callable) -> void:
+    visuals[kind] = visual
+    visual_expiry_actions[kind] = on_expiry
+
 func movement_multiplier() -> float:
     if has_status("root") or has_status("stun") or has_status("freeze"): return 0.0
     return 1.0 - float(effects["slow"].strength) if has_status("slow") else 1.0
@@ -48,6 +53,7 @@ func clear_all() -> void:
     for visual in visuals.values():
         if is_instance_valid(visual): visual.queue_free()
     visuals.clear()
+    visual_expiry_actions.clear()
     root_immunity_remaining = 0.0
 
 func _physics_process(delta: float) -> void:
@@ -61,4 +67,7 @@ func _physics_process(delta: float) -> void:
             effects.erase(kind)
             if is_instance_valid(visuals.get(kind)): visuals[kind].queue_free()
             visuals.erase(kind)
+            var on_expiry: Callable = visual_expiry_actions.get(kind, Callable())
+            visual_expiry_actions.erase(kind)
+            if on_expiry.is_valid(): on_expiry.call()
             if kind == "root": root_immunity_remaining = root_immunity_duration

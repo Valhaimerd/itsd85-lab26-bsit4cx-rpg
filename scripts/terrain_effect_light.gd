@@ -1,5 +1,6 @@
 extends PointLight2D
 
+const PERCEPTION := preload("res://scripts/terrain_perception.gd")
 var qa: Node2D
 const BASE_ENERGY := 0.24
 var base_energy := BASE_ENERGY
@@ -11,7 +12,7 @@ var ending := false
 var fade_in := 0.0
 var fade_out := 1.0
 var visibility := 0.0
-var pulse_enabled := false
+var pulse_depth := 0.0
 var pulse_elapsed := 0.0
 var projectile_observer: WeakRef
 var world_observer: WeakRef
@@ -39,15 +40,16 @@ func _physics_process(delta: float) -> void:
         if fade_out <= 0.0:
             queue_free()
             return
+    var prior_visibility := visibility
     visibility = 1.0
     if projectile_observer:
         var observer = projectile_observer.get_ref()
         if not is_instance_valid(observer):
             visibility = 0.0
         elif is_instance_valid(effect):
-            visibility = float(effect.visibility_layer != 0)
+            visibility = observer.opacity_for(effect)
         else:
-            visibility = float(observer.sees(global_position, true))
+            visibility = PERCEPTION.fade_opacity(prior_visibility, observer.sees(global_position, true), delta)
     elif world_observer:
         var observer = world_observer.get_ref()
         visibility = float(is_instance_valid(observer) and observer.sees(global_position, true))
@@ -61,5 +63,5 @@ func _physics_process(delta: float) -> void:
         energy = flash_strength * visibility * fade_out
     else:
         pulse_elapsed += delta
-        var pulse := 1.0 + 0.08 * sin(pulse_elapsed * 4.0) if pulse_enabled else 1.0
+        var pulse := 1.0 + pulse_depth * sin(pulse_elapsed * 4.0)
         energy = base_energy * fade_in * fade_out * visibility * pulse

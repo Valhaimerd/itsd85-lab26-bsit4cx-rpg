@@ -1,5 +1,7 @@
 extends SceneTree
 
+const SCENARIOS := preload("res://scripts/stages/ancient_forest/stage1_scenarios.gd")
+
 func _initialize() -> void:
     run.call_deferred()
 
@@ -10,8 +12,26 @@ func check(condition: bool, message: String) -> bool:
         return false
     return true
 
+func check_wall_cooldown_across_control(arena: Node) -> bool:
+    var mage = arena.player
+    if not check(mage._place_wall(arena.player_spawn + Vector2(-128.0, 0.0)), "Could not place the arena test wall"): return false
+    mage.wall_window = 0.001
+    mage.walls[0].remaining = 0.2
+    arena.select_actor(2)
+    for frame in range(5): await physics_frame
+    if not check(mage.wall_cast_active and not mage.walls.is_empty() and is_zero_approx(mage.skill_cooldowns[3]),
+        "Wall of Flames must stay active until the wall ends while controlling Leshen"): return false
+    for frame in range(19): await physics_frame
+    var remaining: float = mage.skill_cooldowns[3]
+    if not check(not mage.wall_cast_active and mage.walls.is_empty() and remaining > 11.6 and remaining < 11.9,
+        "Wall of Flames cooldown must tick after expiry while controlling Leshen (%.2fs left)" % remaining): return false
+    arena.select_actor(1)
+    for frame in range(3): await physics_frame
+    return check(mage.skill_cooldowns[3] < remaining and not mage._eligible(3),
+        "Returning to Fire Mage must continue the existing wall cooldown")
+
 func run() -> void:
-    var arena = load("res://scenes/qa/monsters/LeshenControlArena.tscn").instantiate()
+    var arena = load("res://scenes/qa/monsters/boss/set1/set1boss.tscn").instantiate()
     root.add_child(arena)
     current_scene = arena
     for i in range(5): await physics_frame
@@ -19,18 +39,31 @@ func run() -> void:
     if not check(get_nodes_in_group("rogue_test_enemies").size() == 1, "Only Leshen should be an active enemy"): return
     if not check(not arena.player.has_node("TestEnemy") and not arena.player.has_node("TestEnemy2"), "Dummy nodes remain in the arena"): return
     if not check(arena.selected_actor == 1 and arena.player.arena_controlled, "Initial selection failed"): return
+    if not check(arena.scenario_tier == SCENARIOS.Tier.DIM and arena.leshen.health == 600.0 and not arena.ai_enabled,
+        "Arena must start with Dim balance and wait for the AI control"): return
+    var args := OS.get_cmdline_user_args()
+    var tier := 2 if "pitch-black" in args else (1 if "dark" in args else 0)
+    var cycle := InputEventKey.new()
+    cycle.pressed = true
+    cycle.physical_keycode = KEY_5
+    for step in range(1, SCENARIOS.TIER_NAMES.size() + tier + 1):
+        arena._input(cycle)
+        await process_frame
+        var expected_tier := step % SCENARIOS.TIER_NAMES.size()
+        var expected := SCENARIOS.get_rules(expected_tier)
+        if not check(arena.scenario_tier == expected_tier and arena.leshen.health == expected.boss_health
+            and arena.leshen.claw_damage == SCENARIOS.scale_boss_damage(14, expected.boss_damage_percent)
+            and arena.leshen.thorn_damage == SCENARIOS.scale_boss_damage(10, expected.boss_damage_percent)
+            and arena.leshen.root_damage == SCENARIOS.scale_boss_damage(20, expected.boss_damage_percent),
+            "Scenario control did not respawn Leshen with Stage 1 balance"): return
+    if not await check_wall_cooldown_across_control(arena): return
     arena.select_actor(2)
     await physics_frame
     if not check(arena.selected_actor == 2 and arena.leshen.controlled and not arena.player.arena_controlled, "Leshen selection failed"): return
     var boss = arena.leshen
-    if not check(boss.health == 800.0 and boss.SPEED == 250.0, "New boss base stats missing"): return
-    var args := OS.get_cmdline_user_args()
-    var tier := 2 if "pitch-black" in args else (1 if "dark" in args else 0)
-    var maximum := 800 + tier * 400
+    if not check(boss.SPEED == 250.0, "Boss base speed changed"): return
+    var maximum: int = SCENARIOS.get_rules(tier).boss_health
     var hits: Array = [[14, 10, 20], [17, 12, 24], [20, 14, 28]][tier]
-    if tier > 0:
-        if not check(boss.has_method("configure_encounter"), "Leshen cannot load tier stats"): return
-        boss.configure_encounter(maximum, tier * 20)
     arena._toggle_leshen_health()
     if not check(boss.health == maximum * 0.5, "Half-health toggle failed"): return
     arena._toggle_leshen_health()
@@ -56,7 +89,7 @@ func run() -> void:
         if animation == &"ground_scream": expected *= 0.8
         if not check(is_equal_approx(boss.sprite.sprite_frames.get_animation_speed(animation), expected), "Incorrect animation speed: %s" % animation): return
     var before: float = boss.health
-    arena.player._fire_hit(boss, 10.0, false)
+    arena.player._combat_hit(boss, 10.0)
     if not check(boss.health < before, "Fire Mage damage failed"): return
     boss.receive_ongoing_test_damage(2.0)
     if not check(boss.health < before - 10.0, "Ongoing damage failed"): return
@@ -73,6 +106,15 @@ func run() -> void:
     if not check(arena.player.test_health == mage_hp - hits[0], "Claw hit duplicated"): return
     while arena.player.get_node("TrollKnockback").remaining > 0.0: await physics_frame
     arena.player.body.global_position = Vector2(200, 512)
+    boss.action = ""
+    arena.player.untargetable_left = 1.0
+    boss._start("throw")
+    boss.sprite.frame = 4
+    var unaimed = get_first_node_in_group("leshen_arena_projectiles")
+    if not check(is_instance_valid(unaimed) and unaimed.target == null,
+        "Manual thorn must use the same target eligibility as Stage 1"): return
+    unaimed.free()
+    arena.player.untargetable_left = 0.0
     boss.action = ""
     boss._start("throw")
     if not check(is_equal_approx(boss.sprite.scale.x, 1.8), "Throw registration not applied"): return
@@ -116,24 +158,39 @@ func run() -> void:
     arena.terrain.get_child(terrain_count + 1).free()
     arena.terrain.get_child(terrain_count).free()
     boss.global_position = Vector2(300, 512)
-    boss._start("root")
-    if not check(is_equal_approx(boss.sprite.scale.x, 1.87), "Root registration not applied"): return
+    var before_roots: float = arena.player.test_health
+    var root_status = arena.player.get_node("MossRoot")
+    arena.player.body.global_position = Vector2(200, 400)
+    arena.player.set_physics_process(false)
+    var cast := InputEventKey.new()
+    cast.pressed = true
+    cast.physical_keycode = KEY_L
+    boss._input(cast)
+    if not check(boss.action == "root" and is_equal_approx(boss.sprite.scale.x, 1.87), "Root cast input or registration failed"): return
     boss.sprite.frame = 6
     if not check(not boss.sprite.is_playing() and boss.root_points.size() > 0, "Root cast did not hold and warn"): return
-    await create_timer(0.7).timeout
-    if not check(arena.player.test_health == mage_hp - hits[0] - hits[1] - hits[2], "Root eruption hit failed"): return
-    if not check(arena.player.get_node("MossRoot").remaining > 1.7 and arena.player.get_node("MossRoot").remaining <= 2.0, "AoE root duration failed"): return
-    await create_timer(1.3).timeout
-    if not check(boss.sprite.is_playing(), "Root recovery did not resume"): return
+    await create_timer(1.05).timeout
+    if not check(arena.player.test_health == before_roots and root_status.remaining == 0.0,
+        "Airborne Mage above all visible spikes must avoid damage and root"): return
+    # Land between adjacent clusters during the eruption; both bases reach the collider.
+    arena.player.body.global_position = Vector2(300, 512)
+    await create_timer(0.12).timeout
+    if not check(arena.player.test_health == before_roots - hits[2], "Landing on the spikes must deal one hit"): return
+    if not check(root_status.remaining > 1.7 and root_status.remaining <= 2.0, "Eruption root duration failed"): return
+    await create_timer(0.83).timeout
+    if not check(arena.player.test_health == before_roots - hits[2] and boss.sprite.is_playing(),
+        "Overlapping spikes must not repeat damage before recovery"): return
     boss.action = ""
     boss.ai_active = true
-    arena.player.get_node("MossRoot").clear_root()
-    arena.player.get_node("MossRoot").immunity = 0.0
-    arena.player.body.global_position = Vector2(350, 450)
+    root_status.clear_root()
+    root_status.immunity = 0.0
+    arena.player.body.global_position = Vector2(332, 475)
     boss._start("root")
     boss.sprite.frame = 6
-    await create_timer(0.7).timeout
-    if not check(arena.player.test_health == mage_hp - hits[0] - hits[1] - 2 * hits[2], "Autonomous root eruption damage or single-hit limit failed"): return
+    await create_timer(1.05).timeout
+    if not check(arena.player.test_health == before_roots - 2 * hits[2],
+        "A jumping player who touches a rising spike must take exactly one hit"): return
+    arena.player.set_physics_process(true)
     boss.ai_active = false
     boss.action = ""
     boss.sprite.play("idle")
@@ -185,7 +242,7 @@ func run() -> void:
     if not check(arena.leshen.global_position.x > start_x, "Leshen cannot move on map 2"): return
     arena._reset_actors()
     await process_frame
-    if not check(arena.selected_actor == 2 and arena.leshen.health == 800.0 and arena.leshen.controlled, "Reset failed"): return
+    if not check(arena.selected_actor == 2 and arena.leshen.health == maximum and arena.leshen.controlled, "Reset failed"): return
     boss = arena.leshen
     boss.global_position = Vector2(300, 512)
     await physics_frame
@@ -222,14 +279,20 @@ func run() -> void:
     if not check(is_equal_approx(boss.sprite.position.y, -162.0), "Fall to idle registration failed"): return
     boss.sprite.play("walk")
     if not check(is_equal_approx(boss.sprite.scale.x, 1.92), "Walk registration failed"): return
-    boss._start("awaken")
+    var entrance_key := InputEventKey.new()
+    entrance_key.pressed = true
+    entrance_key.physical_keycode = KEY_B
+    boss._input(entrance_key)
     if not check(is_equal_approx(boss.sprite.scale.x, 1.7), "Awaken registration failed"): return
+    if not check(boss.appearance_locked and boss.damage_area.collision_layer == 0
+        and not boss.receive_test_hit(10.0), "Manual entrance must share the Stage 1 damage gate"): return
     boss._on_finished()
     if not check(boss.action == "rise" and is_equal_approx(boss.sprite.scale.x, 1.7), "Entrance did not advance to rise"): return
     boss._on_finished()
     if not check(boss.action == "settle" and is_equal_approx(boss.sprite.scale.x, 1.7), "Entrance did not advance to settle"): return
     boss._on_finished()
-    if not check(boss.action == "", "Entrance did not return to idle"): return
+    if not check(boss.action == "" and not boss.appearance_locked and boss.damage_area.collision_layer == 4,
+        "Settle must restore Leshen's combat hurtbox"): return
     boss._start("scream_rise")
     boss._on_finished()
     if not check(boss.action == "scream_loop" and is_equal_approx(boss.sprite.scale.x, 1.9) and boss.sprite.material == null and is_equal_approx(boss.sprite.position.x, (-28.0 * 0.95 - 15.4) * boss.facing), "Scream loop registration failed"): return

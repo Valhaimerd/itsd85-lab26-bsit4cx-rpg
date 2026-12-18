@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bilw423tycvyf"
-path="res://.godot/imported/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_CHANNEL_LOOP.png-7f0d61ea45f8a4cdd93218673d410365.ctex"
+uid="uid://c77hq10n8nwhr"
+path="res://.godot/imported/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_RISE_V4.png-9e72ec5c57f4a1844af0ebf01a6fb8eb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_CHANNEL_LOOP.png"
-dest_files=["res://.godot/imported/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_CHANNEL_LOOP.png-7f0d61ea45f8a4cdd93218673d410365.ctex"]
+source_file="res://assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_RISE_V4.png"
+dest_files=["res://.godot/imported/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_RISE_V4.png-9e72ec5c57f4a1844af0ebf01a6fb8eb.ctex"]
 
 [params]
 

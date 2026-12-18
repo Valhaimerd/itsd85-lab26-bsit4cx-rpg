@@ -135,6 +135,9 @@ func switch_class(index: int) -> void:
     var replacement := _instantiate_class(index)
     if replacement == null:
         return
+    if not replacement.prepare_practice_body(index):
+        replacement.free()
+        return
     var saved_position: Vector2 = GEOMETRY.SPAWN
     var saved_facing := 1
     if is_instance_valid(active):

@@ -20,6 +20,7 @@ const GOLD := Color("ffe1aa")
 const BIOMES = preload("res://scripts/biome_catalog.gd")
 const ART := "res://assets/ui/map_selection/"
 const DETAILS_ART := ART + "details/"
+const DIRECTION_TRIANGLE := preload("res://assets/ui/map_selection/RENDERED_MAP_DIRECTION_TRIANGLE_V1.png")
 const DIFFICULTY_WIDTH := 460.0
 const DIFFICULTY_THUMB_SIZE := 28
 const DIFFICULTY_TRAVEL := DIFFICULTY_WIDTH - DIFFICULTY_THUMB_SIZE
@@ -38,7 +39,7 @@ var canvas: Control
 var content: Control
 var button_skin: StyleBoxTexture
 var back_skin: StyleBoxTexture
-var stage_arrow: Texture2D
+var back_arrow: Texture2D
 var biome_down: Texture2D
 var biome_up: Texture2D
 var scrollbar_rail: StyleBoxTexture
@@ -67,7 +68,7 @@ var detail_close_skin: StyleBoxTexture
 var detail_opener: Button
 var details_focus_modes := {}
 var portrait_textures := {}
-var stage_border: StyleBoxTexture
+var card_border: StyleBoxTexture
 var biome_scroll: ScrollContainer
 var wheel_tween: Tween
 var wheel_target := 0.0
@@ -115,21 +116,23 @@ func _ready() -> void:
     selector_art = AtlasTexture.new()
     selector_art.atlas = load(ART + "GENERATE_MAP_SELECTION_SHELL_V1.png")
     selector_art.region = Rect2(13, 13, 1809, 831)
-    button_skin = _skin("res://assets/ui/shared/leather_button.png", Rect2i(133, 142, 1907, 436), Vector2i(381, 87), Vector2(19, 16))
-    back_skin = _skin(ART + "GENERATE_MAP_BACK_TAB_V1.png", Rect2i(46, 135, 2099, 435), Vector2i(158, 52), Vector2(22, 10))
-    back_skin.content_margin_left = 12
-    stage_border = _skin(ART + "Card Border Source.png", Rect2i(86, 109, 1091, 1044), Vector2i(182, 174), Vector2(17, 16))
-    stage_border.draw_center = false
-    stage_border.modulate_color = Color(0.82, 0.73, 0.63)
-    var arrow := (load(ART + "GENERATE_MAP_DIRECTION_ARROW_V1.png") as Texture2D).get_image()
-    arrow = arrow.get_region(Rect2i(432, 344, 568, 385))
-    arrow.resize(40, 27, Image.INTERPOLATE_NEAREST)
-    stage_arrow = ImageTexture.create_from_image(arrow)
-    arrow.resize(27, 18, Image.INTERPOLATE_NEAREST)
-    arrow.rotate_90(CLOCKWISE)
-    biome_down = ImageTexture.create_from_image(arrow)
-    arrow.rotate_180()
-    biome_up = ImageTexture.create_from_image(arrow)
+    var button_art := "res://assets/ui/shared/leather_button.png"
+    var button_region := Rect2i(133, 142, 1907, 436)
+    button_skin = _skin(button_art, button_region, Vector2i(381, 87), Vector2(19, 16))
+    back_skin = _skin(button_art, button_region, Vector2i(254, 58), Vector2(13, 11))
+    card_border = _skin(ART + "Card Border Source.png", Rect2i(86, 109, 1091, 1044), Vector2i(182, 174), Vector2(17, 16))
+    card_border.draw_center = false
+    card_border.modulate_color = Color(0.82, 0.73, 0.63)
+    var triangle := DIRECTION_TRIANGLE.get_image()
+    var return_arrow := triangle.duplicate() as Image
+    return_arrow.flip_x()
+    back_arrow = ImageTexture.create_from_image(return_arrow)
+    var scroll_indicator := triangle.duplicate() as Image
+    scroll_indicator.rotate_90(CLOCKWISE)
+    biome_down = ImageTexture.create_from_image(scroll_indicator)
+    var up_indicator := scroll_indicator.duplicate() as Image
+    up_indicator.rotate_180()
+    biome_up = ImageTexture.create_from_image(up_indicator)
     scrollbar_rail = _skin(ART + "GENERATE_MAP_SCROLLBAR_RAIL_V1.png", Rect2i(401, 87, 85, 1600), Vector2i(SCROLLBAR_WIDTH, 320), Vector2(10, 10))
     scrollbar_thumb = _skin(ART + "GENERATE_MAP_SCROLLBAR_THUMB_V1.png", Rect2i(222, 133, 280, 1950), Vector2i(SCROLLBAR_WIDTH, 196), Vector2(10, 8))
     scrollbar_rail.set_content_margin_all(0)
@@ -234,6 +237,27 @@ func _button(parent: Control, title: String, rect: Rect2, callback: Callable, sk
     parent.add_child(button)
     return button
 
+func _back_button(parent: Control, rect: Rect2, callback: Callable, guest: bool) -> Button:
+    var button := _button(parent, "Leave Party" if guest else "Back", rect, callback, back_skin)
+    if not guest:
+        button.icon = back_arrow
+        button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+        button.add_theme_constant_override("h_separation", 9)
+    var tones := {"normal": 0.83, "hover": 1.04, "pressed": 0.67, "disabled": 0.55}
+    for state in tones:
+        var style := button.get_theme_stylebox(state) as StyleBoxTexture
+        var tone: float = tones[state]
+        style.modulate_color = Color(tone, tone, tone)
+        style.content_margin_top = 6
+        style.content_margin_bottom = 6
+        if not guest:
+            style.content_margin_left = 31
+    for state in ["font_hover_color", "font_pressed_color", "font_focus_color"]:
+        button.add_theme_color_override(state, GOLD)
+    button.add_theme_stylebox_override("focus", _rounded_style(Color.TRANSPARENT, Color("e1bc85"), 6, 1))
+    button.size = rect.size
+    return button
+
 func _clear() -> void:
     _close_detail_popup()
     _stop_difficulty_tween()
@@ -276,7 +300,7 @@ func show_selection() -> void:
     _clear()
     _label(content, "Map Selection (test access)" if show_test_access else "Map Selection", Rect2(350, 18, 580, 70), 34 if show_test_access else 38)
     var guest := lan_session != null and not _lan_host()
-    var back := _button(content, "Leave Party" if guest else "Back", Rect2(BIOME_AREA.position.x, 28, 172 if guest else 158, 52), _cancel_selection, back_skin)
+    var back := _back_button(content, Rect2(BIOME_AREA.position.x, 28, 172 if guest else 144, 52), _cancel_selection, guest)
     if lan_session != null:
         lan_notice = _label(content, "", Rect2(280, 654, 720, 36), 19)
 
@@ -323,8 +347,8 @@ func show_selection() -> void:
         back.grab_focus()
         return
 
-    var up := _image(content, biome_up, Rect2(632, 77, 16, 24))
-    var down := _image(content, biome_down, Rect2(632, 639, 16, 24))
+    var up := _image(content, biome_up, Rect2(628, 79, 24, 20))
+    var down := _image(content, biome_down, Rect2(628, 641, 24, 20))
     up.name = "PreviousBiomeIndicator"
     down.name = "NextBiomeIndicator"
     up.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -488,14 +512,13 @@ func _stage_preview(selector: Control, biome: Dictionary) -> Button:
     stage_button.accessibility_name = biome.title
     stage_button.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
     for state in ["hover", "pressed", "focus"]:
-        var border := stage_border.duplicate() as StyleBoxTexture
+        var border := card_border.duplicate() as StyleBoxTexture
         border.modulate_color = Color("9e744c") if state == "pressed" else Color.WHITE
         stage_button.add_theme_stylebox_override(state, border)
     stage_button.add_theme_stylebox_override("hover_pressed", stage_button.get_theme_stylebox("pressed"))
     _planned_stage(selector, 1, 2, "Planned")
-    var route := _image(selector, stage_arrow, Rect2(STAGE_CARD.end.x + 4, STAGE_CARD.get_center().y - 8, 24, 16))
+    var route := _image(selector, DIRECTION_TRIANGLE, Rect2(STAGE_CARD.end.x + 4, STAGE_CARD.get_center().y - 12, 24, 24))
     route.name = "ProgressionArrow"
-    route.modulate = Color(0.9, 0.81, 0.74)
     return stage_button
 
 func _open_biome(biome: Dictionary) -> void:
@@ -520,12 +543,16 @@ func _planned_stage(parent: Control, slot: int, number: int, status: String) -> 
 func _stage_card(parent: Control, slot: int, node_name: String) -> Panel:
     var rect := STAGE_CARD
     rect.position.x += slot * (STAGE_CARD.size.x + STAGE_GAP)
-    var card := _panel(parent, rect, stage_border)
+    var card := _framed_panel(parent, rect)
     card.name = node_name
-    card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    # Inset the fill behind the brass so the stepped corners stay open.
-    _fill(card, Rect2(5, 5, rect.size.x - 10, rect.size.y - 10), Color("24160d")).show_behind_parent = true
     return card
+
+func _framed_panel(parent: Control, rect: Rect2) -> Panel:
+    var panel := _panel(parent, rect, card_border)
+    panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    # Inset the fill behind the brass so the stepped corners stay open.
+    _fill(panel, Rect2(Vector2.ONE * 5, rect.size - Vector2.ONE * 10), Color("24160d")).show_behind_parent = true
+    return panel
 
 func _lock(parent: Control, rect: Rect2) -> void:
     _art(parent, ART + "Locked Marker Source.png", Rect2(302, 165, 698, 831), rect).name = "LockedMarker"
@@ -592,9 +619,8 @@ func show_details(biome: Dictionary = {}) -> void:
 
     _place(_fill(card, Rect2(), Color("855334cc")), Vector4(0, 1, 1, 1), Vector4(24, -122, -24, -120))
     var guest := lan_session != null and not _lan_host()
-    var back := _button(card, "Leave Party" if guest else "Back", Rect2(), _back_from_details, back_skin)
-    back.add_theme_stylebox_override("focus", _rounded_style(Color.TRANSPARENT, Color("be925a"), 5, 2))
-    _place(back, Vector4(0, 1, 0, 1), Vector4(24, -77, 191, -25))
+    var back := _back_button(card, Rect2(), _back_from_details, guest)
+    _place(back, Vector4(0, 1, 0, 1), Vector4(24, -77, 196 if guest else 168, -25))
     var select := _button(card, "Select", Rect2(), _select_map)
     select.disabled = guest
     _place(select, Vector4(1, 1, 1, 1), Vector4(-249, -78, -24, -23))
@@ -681,7 +707,7 @@ func _rounded_style(color: Color, border: Color, radius: int, width: int) -> Sty
     style.set_border_width_all(width)
     return style
 
-func _portrait_button(parent: Control, profile: Dictionary, dimensions: Vector2, diameter: float) -> Button:
+func _portrait_button(parent: Control, profile: Dictionary, dimensions: Vector2, frame_size: float) -> Button:
     var button := Button.new()
     button.name = profile.name.replace(" ", "")
     button.tooltip_text = "View %s details" % profile.name
@@ -691,12 +717,13 @@ func _portrait_button(parent: Control, profile: Dictionary, dimensions: Vector2,
     for state in ["normal", "hover", "pressed", "focus"]:
         var color := Color("bb884d") if state == "focus" else Color("745232")
         var fill := Color(0.27, 0.15, 0.08, 0.5) if state in ["hover", "pressed"] else Color.TRANSPARENT
-        button.add_theme_stylebox_override(state, _rounded_style(fill, color, 9, 2) if state != "normal" else StyleBoxEmpty.new())
-    var circle := _panel(button, Rect2((dimensions.x - diameter) * 0.5, 4, diameter, diameter), _rounded_style(Color("24170fee"), Color("b58750"), ceili(diameter * 0.5), 2))
-    circle.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    var margin := roundf(diameter * 0.13)
-    _image(circle, _portrait_texture(profile), Rect2(margin, margin, diameter - margin * 2, diameter - margin * 2))
-    _label(button, profile.name, Rect2(0, diameter + 6, dimensions.x, dimensions.y - diameter - 6), 28 if diameter > 100 else 17)
+        button.add_theme_stylebox_override(state, _rounded_style(fill, color, 0, 2) if state != "normal" else StyleBoxEmpty.new())
+    var frame := _framed_panel(button, Rect2((dimensions.x - frame_size) * 0.5, 4, frame_size, frame_size))
+    frame.name = "PortraitFrame"
+    var margin := roundf(frame_size * 0.13)
+    var art_size := frame_size - margin * 2
+    _image(frame, _portrait_texture(profile), Rect2(margin, margin, art_size, art_size))
+    _label(button, profile.name, Rect2(0, frame_size + 6, dimensions.x, dimensions.y - frame_size - 6), 28 if frame_size > 100 else 17)
     preload("res://scripts/ui/ui_sound.gd").bind_button(button)
     button.set_meta("monster_profile", profile)
     button.pressed.connect(func(): _open_monster_details(button.get_meta("monster_profile"), button))

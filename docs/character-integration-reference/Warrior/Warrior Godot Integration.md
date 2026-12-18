@@ -20,7 +20,7 @@ All listed character-registry sheets are horizontal rows of 64 x 64 native cells
 | `stand_up` | [RENDERED_WARRIOR_DOUBLEAXE_STAND_UP.png](<Stand Up/RENDERED_WARRIOR_DOUBLEAXE_STAND_UP.png>) | 0, 1, 2, 3, 4, 5 | 8 fps, once | review required |
 | `jump` | [RENDERED_WARRIOR_DOUBLEAXE_JUMP.png](<Jump/RENDERED_WARRIOR_DOUBLEAXE_JUMP.png>) | 0, 1, 2, 3 | 10 fps, once | review required |
 | `fall` | [RENDERED_WARRIOR_DOUBLEAXE_FALL.png](<Fall/RENDERED_WARRIOR_DOUBLEAXE_FALL.png>) | 0, 1, 2, 3 | 8 fps, loop | review required |
-| `attack` | [RENDERED_WARRIOR_DOUBLEAXE_ATTACK.png](<Attack/RENDERED_WARRIOR_DOUBLEAXE_ATTACK.png>) | 0, 1, 2, 3, 4, 5, 6, 7 | 10 fps, once | review required |
+| `attack` | [Character runtime manifest](../../character-phase1-manifest.json) | 0, 1, 2, 3, 4, 5, 6, 7 | 10 fps, once | approved COLOR_V1 export |
 | `attack_move_forward` | [RENDERED_WARRIOR_DOUBLEAXE_ATTACK_MOVE_FORWARD.png](<Attack Move Forward/RENDERED_WARRIOR_DOUBLEAXE_ATTACK_MOVE_FORWARD.png>) | 0, 1, 2, 3, 4, 5, 6, 7 | 10 fps, once | review required |
 | `attack_move_backward` | [RENDERED_WARRIOR_DOUBLEAXE_ATTACK_MOVE_BACKWARD.png](<Attack Move Backward/RENDERED_WARRIOR_DOUBLEAXE_ATTACK_MOVE_BACKWARD.png>) | 0, 1, 2, 3, 4, 5, 6, 7 | 10 fps, once | review required |
 | `attack_airborne` | [RENDERED_WARRIOR_DOUBLEAXE_ATTACK_AIRBORNE.png](<Attack Airborne/RENDERED_WARRIOR_DOUBLEAXE_ATTACK_AIRBORNE.png>) | 0, 1, 2, 3, 4, 5, 6, 7 | 10 fps, once | review required |
@@ -93,17 +93,18 @@ Artwork registry: [warrior_doubleaxe_wildcharge_animations.json](<Skills/Wild Ch
 
 ### Berserker
 
-Use the approved channel-start and channel-loop body art and detached completion pulse, aura loop and aura expiry. Drive visual start/end from authoritative status and the selected channel decisions, not from a visual pulse. Numeric timing, interruption and buff values remain open.
+The stationary cast lasts two seconds at normal action speed. The cast timer plays the stomp at 14 FPS for 0.5 seconds, one planted breath at 8 FPS for 1 second, and the rise at 16 FPS for the last 0.5 seconds. All three clips use the approved idle palette and foot anchor. Cancellation is available through the rise. Completing the cast activates the buff and the separate red pulse and aura. The expiry effect follows the buff’s end.
 
-Artwork registry: [warrior_doubleaxe_berserker_animations.json](<Skills/Berserker/warrior_doubleaxe_berserker_animations.json>).
+Artwork registry with source links, hashes and preview measurements. [warrior_doubleaxe_berserker_animations.json](<C:/Users/Valhaimerd/Desktop/resources/character definitions/Warrior/Skills/Berserker/warrior_doubleaxe_berserker_animations.json>)
 
 | Component | Native sheet | Frame grid | Decoded GIF preview | Recorded status |
 | --- | --- | --- | --- | --- |
-| `channel_start` | [RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_CHANNEL_START.png](<Skills/Berserker/Channel Start/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_CHANNEL_START.png>) | 8 x 64x64 | 100 ms/frame, once | approved source exported review required |
-| `channel_loop` | [RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_CHANNEL_LOOP.png](<Skills/Berserker/Channel Loop/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_CHANNEL_LOOP.png>) | 8 x 64x64 | 100 ms/frame, loop | approved source exported review required |
-| `completion_pulse` | [RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_COMPLETION_PULSE.png](<Skills/Berserker/Completion Pulse/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_COMPLETION_PULSE.png>) | 8 x 64x64 | 100 ms/frame, once | approved source exported review required |
-| `aura_loop` | [RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_AURA_LOOP.png](<Skills/Berserker/Aura Loop/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_AURA_LOOP.png>) | 8 x 64x64 | 100 ms/frame, loop | approved source exported review required |
-| `aura_expiry` | [RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_AURA_EXPIRY.png](<Skills/Berserker/Aura Expiry/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_AURA_EXPIRY.png>) | 8 x 64x64 | 100 ms/frame, once | approved source exported review required |
+| `stomp` | [RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_STOMP_V4.png](<../../../assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_STOMP_V4.png>) | 7 × 64 × 64 | 500 ms, once | approved exact V4 set |
+| `breathe` | [RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_BREATHE_V4.png](<../../../assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_BREATHE_V4.png>) | 8 × 64 × 64 | 1000 ms per preview loop, once per cast | approved exact V4 set |
+| `rise` | [RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_RISE_V4.png](<../../../assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_RISE_V4.png>) | 8 × 64 × 64 | 500 ms, once | approved exact V4 set |
+| `completion_pulse` | [RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_COMPLETION_PULSE.png](<../../../assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_COMPLETION_PULSE.png>) | 8 × 64 × 64 | 100 ms/frame, once | approved source exported review required |
+| `aura_loop` | [RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_AURA_LOOP.png](<../../../assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_AURA_LOOP.png>) | 8 × 64 × 64 | 100 ms/frame, loop | approved source exported review required |
+| `aura_expiry` | [RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_AURA_EXPIRY.png](<../../../assets/characters/warrior/skills/RENDERED_WARRIOR_DOUBLEAXE_BERSERKER_AURA_EXPIRY.png>) | 8 × 64 × 64 | 100 ms/frame, once | approved source exported review required |
 
 ### Killing Spree
 

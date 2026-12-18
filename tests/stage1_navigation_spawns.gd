@@ -6,7 +6,7 @@ func _initialize() -> void:
 func run() -> void:
     var args := OS.get_cmdline_user_args()
     var tier := 2 if "pitch-black" in args else (1 if "dark" in args else 0)
-    var stage = load("res://scenes/stages/ancient_forest/Stage1QA.tscn").instantiate()
+    var stage = load("res://scenes/stages/Stage1/Stage1QA.tscn").instantiate()
     stage.difficulty_tier = tier
     root.add_child(stage)
     current_scene = stage

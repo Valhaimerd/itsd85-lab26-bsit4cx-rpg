@@ -3,7 +3,7 @@ func _initialize() -> void: run.call_deferred()
 func run() -> void:
     var aligned_cases := 0
     for layout in [[0, 650.0, 661.0], [0, 1000.0, 1003.0], [1, 1418.0, 1429.0], [1, 1900.0, 1899.0]]:
-        var a=load("res://scenes/qa/monsters/LeshenControlArena.tscn").instantiate()
+        var a=load("res://scenes/qa/monsters/boss/set1/set1boss.tscn").instantiate()
         root.add_child(a)
         if layout[0]==1: a._switch_map()
         a.leshen.global_position=Vector2(layout[1],512)

@@ -106,19 +106,19 @@ func _sees_actor(actor) -> bool:
     return TARGETING.can_detect_actor(actor) and PERCEPTION.overlaps(boss.global_position, boss.facing, _target_bounds(actor)) and PERCEPTION.clear_line(boss, actor.body.global_position + Vector2(0, -30))
 
 func _visible_alternative() -> Node:
-    var best: Node
+    var best: Node = null
     var best_distance := INF
     for actor in get_tree().get_nodes_in_group("wolf_target_actors"):
         if actor == target or not _sees_actor(actor):
             continue
         var distance := boss.global_position.distance_squared_to(actor.body.global_position)
-        if distance < best_distance or (distance == best_distance and TARGETING.target_order(actor) < TARGETING.target_order(best)):
+        if best == null or distance < best_distance or (distance == best_distance and TARGETING.target_order(actor) < TARGETING.target_order(best)):
             best = actor
             best_distance = distance
     return best
 
 func _on_direct_hit(attacker: Node) -> void:
-    if not enabled or not is_instance_valid(boss) or not boss.alive: return
+    if not enabled or not is_instance_valid(boss) or not boss.alive or boss.appearance_locked: return
     if not is_instance_valid(attacker) or not attacker.is_in_group("wolf_target_actors") or not TARGETING.can_detect_actor(attacker): return
     if _target_committed() and attacker != target: return
     if memory <= 0.0 and not encounter_scream_active:
@@ -479,9 +479,9 @@ func _pursue(destination: Vector2, delta: float, charging: bool, prefer_direct :
     if destination.y > boss.global_position.y + 70.0 and boss.is_on_floor() and not is_instance_valid(drop_platform):
         if _try_platform_drop(delta): return
     if _firewall_ahead(destination, charging): return
+    var direction := signf(destination.x - boss.global_position.x)
     if charging and absf(destination.y - boss.global_position.y) < 70.0:
         # Charge follows the current known target, not stale route waypoints.
-        var direction := signf(destination.x - boss.global_position.x)
         boss.ai_axis = direction
         boss.ai_charge = true
         if direction != 0.0 and boss.is_on_floor() and jump_retry <= 0.0:
@@ -502,7 +502,6 @@ func _pursue(destination: Vector2, delta: float, charging: bool, prefer_direct :
                 boss.ai_axis = 0.0
         return
     var same_level := absf(destination.y - boss.global_position.y) < 64.0
-    var direction := signf(destination.x - boss.global_position.x)
     if prefer_direct and same_level and direction != 0.0 and _safe_ground_ahead(direction):
         route.clear()
         route_timer = 0.0

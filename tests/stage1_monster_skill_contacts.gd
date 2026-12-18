@@ -1,6 +1,6 @@
 extends SceneTree
 
-const STAGE := preload("res://scenes/stages/ancient_forest/Stage1QA.tscn")
+const STAGE := preload("res://scenes/stages/Stage1/Stage1QA.tscn")
 const MONSTERS := preload("res://scripts/game_terrain_monsters.gd")
 const SCENARIOS := preload("res://scripts/stages/ancient_forest/stage1_scenarios.gd")
 const TARGET := preload("res://scripts/projectile_enemy_target.gd")
@@ -125,9 +125,7 @@ func projectile_hit(actor: Node, enemy: Node2D, point: Vector2, kind: String, da
         "rain":
             shot = preload("res://scripts/archer_test_projectile.gd").new()
             actor.add_child(shot)
-            var floor_at := CONTACT + Vector2(0, 1)
-            shot.configure_rain(floor_at, actor.RAIN_RADIUS, actor.get_parent().get_node("Terrain/9_10"))
-            shot.launch(actor, CONTACT - Vector2(0, 235), Vector2.DOWN * 1000.0, kind)
+            shot.launch(actor, CONTACT - Vector2(0, 235), Vector2.DOWN * 1000.0, kind, CONTACT.y + 1.0)
         "penance":
             shot = preload("res://scripts/priest_penance_bolt.gd").new()
             actor.add_child(shot)
@@ -139,7 +137,7 @@ func projectile_hit(actor: Node, enemy: Node2D, point: Vector2, kind: String, da
         "icicle", "lance":
             shot = preload("res://scripts/frost_projectile.gd").new()
             actor.add_child(shot)
-            shot.launch(actor, kind, point - Vector2(100, 0), Vector2.RIGHT, 1.0)
+            shot.launch(actor, kind, 0 if kind == "icicle" else 2, point - Vector2(100, 0), Vector2.RIGHT, 1.0)
         "shard":
             shot = preload("res://scripts/frost_projectile.gd").new()
             actor.add_child(shot)
@@ -188,8 +186,9 @@ func check_edges() -> void:
     enemy = manager.monster_owner
     enemy.set_physics_process(false)
     await physics_frame
+    var initial_health: float = enemy.health
     actor._meteor_impact(CONTACT + Vector2(170, -65))
-    check(enemy.health == 74.0, "Meteor must damage the near edge of Golem's hurtbox")
+    check(is_equal_approx(initial_health - enemy.health, 16.0), "Meteor must damage the near edge of Golem's hurtbox")
     var staff_offset: Vector2 = actor._staff_tip_global() - actor.body.global_position
     actor.body.global_position = CONTACT + Vector2(-390, -65) - staff_offset
     actor.fire_direction = Vector2.RIGHT
@@ -197,10 +196,7 @@ func check_edges() -> void:
     actor.fire_emission_timer = 1.0
     actor.skill_time = 0.0
     actor.transition = "rogue_fire_fan"
-    actor.fire_status[enemy.get_instance_id()] = {
-        "target": enemy, "stacks": 0, "vulnerability_left": 0.0, "burn_left": 0.0,
-        "burn_tick": 1.0, "burn_emit_left": 0.0, "fx": null,
-    }
+    actor._clear_burning()
     var before: float = enemy.health
     actor._step_skill(1.0 / 60.0)
     check(is_equal_approx(enemy.health, before - 4.0), "Fire Breath reaches the edge of Golem's hurtbox")
@@ -236,9 +232,10 @@ func check_edges() -> void:
     enemy = manager.monster_owner
     enemy.set_physics_process(false)
     actor.body.global_position = CONTACT + Vector2(155, -115)
+    initial_health = enemy.health
     actor._drop_hammer(actor.body)
-    await create_timer(0.44).timeout
-    check(enemy.health == 56.0, "Divine Oath must hit the upper edge of Troll's hurtbox")
+    await create_timer(0.44, true, true).timeout
+    check(is_equal_approx(initial_health - enemy.health, 14.0), "Divine Oath must hit the upper edge of Troll's hurtbox")
     stage.queue_free()
     await process_frame
 
@@ -252,10 +249,11 @@ func check_edges() -> void:
     var missile := preload("res://scripts/arcane_missile.gd").new()
     actor.add_child(missile)
     actor.fissile_cooldown = 3.0
+    initial_health = enemy.health
     missile.launch(actor, CONTACT + Vector2(0, -58), enemy, Vector2.RIGHT)
     await physics_frame
     await physics_frame
-    check(enemy.health == 86.0, "Arcane Missiles must register a launch inside Golem's hurtbox")
+    check(is_equal_approx(initial_health - enemy.health, 4.0), "Arcane Missiles must register a launch inside Golem's hurtbox")
     manager.queue_free()
     await process_frame
     manager = spawn(stage, 10)
@@ -289,9 +287,10 @@ func check_edges() -> void:
     actor.body.move_and_collide(Vector2(0, 2))
     actor.body.velocity.y = 1.0
     actor.body.move_and_slide()
+    initial_health = enemy.health
     check(actor._commit_skill(0, Vector2.RIGHT, Vector2.ZERO), "Rogue can start Swipe on flat ground")
     actor._step_skill(1.0 / 60.0)
-    check(enemy.health == 76.0, "Swipe hits the edge of Golem one time")
+    check(is_equal_approx(initial_health - enemy.health, 14.0), "Swipe hits the edge of Golem one time")
     stage.queue_free()
     await process_frame
 
@@ -304,8 +303,9 @@ func check_edges() -> void:
     actor.body.global_position = CONTACT + Vector2(20, 0)
     actor.facing = 1
     await physics_frame
+    initial_health = enemy.health
     actor._deliver_basic_hit()
-    check(enemy.health == 76.0, "Warrior axe must hit Golem's hurtbox in front of the swing")
+    check(is_equal_approx(initial_health - enemy.health, 14.0), "Warrior axe must hit Golem's hurtbox in front of the swing")
     stage.queue_free()
     await process_frame
 

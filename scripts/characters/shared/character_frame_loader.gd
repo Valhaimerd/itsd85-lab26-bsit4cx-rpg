@@ -10,8 +10,8 @@ static func create_selected(classes: Dictionary, character: String) -> AnimatedS
         return null
     return sprite
 
-static func configure(sprite: AnimatedSprite2D, actions: Dictionary) -> bool:
-    var library := build_library(actions)
+static func configure(sprite: AnimatedSprite2D, actions: Dictionary, prepared_frames: SpriteFrames = null) -> bool:
+    var library := prepared_frames if prepared_frames != null else build_library(actions)
     if library == null:
         return false
     sprite.sprite_frames = library
@@ -52,4 +52,5 @@ static func add_skill_clip(library: SpriteFrames, action: String, spec: Dictiona
         var frame := AtlasTexture.new()
         frame.atlas = texture
         frame.region = Rect2((start + index) * cell.x, 0, cell.x, cell.y)
+        frame.filter_clip = bool(spec.get("filter_clip", false))
         library.add_frame(action, frame)

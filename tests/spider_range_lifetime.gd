@@ -1,7 +1,7 @@
 extends SceneTree
 func _initialize(): run.call_deferred()
 func run():
- var a=load("res://scenes/qa/monsters/MonsterAIArena.tscn").instantiate()
+ var a=load("res://tests/fixtures/set1_mobs_mechanics.tscn").instantiate()
  root.add_child(a)
  current_scene=a
  await process_frame
@@ -12,7 +12,9 @@ func run():
  var origin=s.global_position
  if not s._inside_bite_trigger(origin+Vector2(660,0),1.0) or s._inside_bite_trigger(origin+Vector2(661,0),1.0):
   push_error("horizontal trigger edge failed"); quit(1); return
- if not s._inside_bite_trigger(origin+Vector2(0,-800),1.0) or s._inside_bite_trigger(origin+Vector2(0,-811),1.0):
+ # Detection extends six cells to the nearest edge of the player's hurtbox.
+ var vertical_edge: float = 6 * s.CELL + s.target.collision.shape.size.y * s.target.collision.global_scale.y * 0.5
+ if not s._inside_bite_trigger(origin+Vector2(0,-vertical_edge),1.0) or s._inside_bite_trigger(origin+Vector2(0,-vertical_edge-1),1.0):
   push_error("vertical trigger extent failed"); quit(1); return
  if not s._inside_bite_trigger(origin+Vector2(-660,0),-1.0) or s._inside_bite_trigger(origin+Vector2(-661,0),-1.0):
   push_error("mirrored trigger edge failed"); quit(1); return

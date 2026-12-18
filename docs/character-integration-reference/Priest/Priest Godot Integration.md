@@ -124,7 +124,7 @@ Artwork registry: [priest_staff_barrier_animations.json](<Skills/Barrier/priest_
 
 ### Healing Focus
 
-The passive modifies eligible recipient healing/absorption; a dedicated visual is not yet selected. Reuse an existing subtle recipient cue only if its meaning and lifecycle fit; do not add a new automatic healing event.
+The Priest gains one stack per delivered tier or weapon cast. Stacks improve outgoing healing and shield absorption by 5% each, up to five. The Priest's status strip displays stacks and the shared eight-second timer. Penance's separate shield effect remains attached to its recipient.
 
 No dedicated skill folder/registry was found in this workspace snapshot; use the class skill overview and decide whether a separate visual is needed.
 

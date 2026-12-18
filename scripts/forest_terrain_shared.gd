@@ -50,11 +50,11 @@ static func light_texture() -> GradientTexture2D:
 	light_gradient.add_point(0.20, Color(1, 1, 1, 0.78))
 	light_gradient.add_point(0.48, Color(1, 1, 1, 0.34))
 	light_gradient.add_point(0.75, Color(1, 1, 1, 0.09))
-	var light_texture := GradientTexture2D.new()
-	light_texture.width = 256
-	light_texture.height = 256
-	light_texture.fill = GradientTexture2D.FILL_RADIAL
-	light_texture.fill_from = Vector2(0.5, 0.5)
-	light_texture.fill_to = Vector2(1.0, 0.5)
-	light_texture.gradient = light_gradient
-	return light_texture
+	var texture := GradientTexture2D.new()
+	texture.width = 256
+	texture.height = 256
+	texture.fill = GradientTexture2D.FILL_RADIAL
+	texture.fill_from = Vector2(0.5, 0.5)
+	texture.fill_to = Vector2(1.0, 0.5)
+	texture.gradient = light_gradient
+	return texture

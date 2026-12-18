@@ -1,13 +1,21 @@
 extends Node2D
 
 const TEST_MAPS := [
-    preload("res://scenes/qa/monsters/maps/MonsterTestMap01.tscn"),
-    preload("res://scenes/qa/monsters/maps/MonsterTestMap02.tscn"),
+    preload("res://scenes/qa/monsters/maps/set1/set1map1.tscn"),
+    preload("res://scenes/qa/monsters/maps/set1/set1map2.tscn"),
 ]
 const CATALOG = preload("res://scripts/forest_monster_catalog.gd")
+const MONSTER_MANAGER = preload("res://scripts/game_terrain_monsters.gd")
+const PURSUIT = preload("res://scripts/monster_pursuit.gd")
+
+@export var skip_spawn_appearance := false
+
+var pursuit := PURSUIT.new()
 var player: Node
 var monster: AnimatedSprite2D
 var monster_owner: Node
+var monster_manager: Node
+var _monster_id := 0
 var monster_data: Array
 var info: Label
 var platform_routes
@@ -34,6 +42,20 @@ func _ready() -> void:
     info.add_theme_constant_override("outline_size", 4)
     overlay.add_child(info)
     _select_monster(0)
+
+func _physics_process(delta: float) -> void:
+    if is_instance_valid(player) and _pursuit_running():
+        var seconds := ceili(pursuit.seconds_left)
+        var was_active: bool = pursuit.active
+        pursuit.advance(delta, [player])
+        if was_active != pursuit.active or seconds != ceili(pursuit.seconds_left):
+            _update_info()
+
+func _pursuit_running() -> bool:
+    return is_instance_valid(monster_owner) and monster_owner.alive
+
+func _pursuit_status() -> String:
+    return "Pursuit active" if pursuit.active else "Pursuit in %ds" % ceili(pursuit.seconds_left)
 
 func _spawn_player() -> void:
     player = load("res://tests/fixtures/class_qa/FireMageSkillQA.tscn").instantiate()
@@ -107,16 +129,19 @@ func _publish_navigation() -> void:
     if navigation_map.generation == navigation_generation:
         navigation_map.mark_ready()
 
-func _clear_monster_effects() -> void:
-    var owner_id := monster_owner.get_instance_id()
-    for child in get_children():
-        if child.get_meta("monster_effect_owner", 0) == owner_id:
-            child.free()
+func _clear_monster() -> void:
+    if is_instance_valid(monster_manager):
+        monster_manager.free()
+    if is_instance_valid(monster_owner):
+        monster_owner.free()
+    if _monster_id != 0:
+        for child in get_children():
+            if child.get_meta("monster_effect_owner", 0) == _monster_id:
+                child.free()
+        _monster_id = 0
 
 func _switch_map() -> void:
-    if is_instance_valid(monster_owner):
-        _clear_monster_effects()
-        monster_owner.free()
+    _clear_monster()
     if is_instance_valid(player): player.free()
     active_map = 1 - active_map
     _build_grid_map(active_map)
@@ -147,11 +172,24 @@ func _select_monster(index: int) -> void:
     if index < 0 or index >= monster_data.size():
         return
     selected_monster = index
-    if is_instance_valid(monster_owner):
-        _clear_monster_effects()
-        monster_owner.free()
-    monster_owner = CATALOG.create_actor(monster_data[index], player, platform_routes, monster_spawn)
+    _clear_monster()
+    pursuit.reset()
+    monster_manager = MONSTER_MANAGER.new()
+    monster_manager.regular_actor_root = self
+    monster_manager.platform_routes = platform_routes
+    monster_manager.navigation_map = navigation_map
+    monster_manager.pursuit_points = pursuit.points
+    monster_manager.skip_regular_appearance = skip_spawn_appearance
+    if skip_spawn_appearance:
+        monster_manager.health_orb_drop_chance = 0.0
+    add_child(monster_manager)
+    monster_manager.spawn(index, player, true, to_global(monster_spawn))
+    monster_owner = monster_manager.monster_owner
+    if not is_instance_valid(monster_owner):
+        return
+    _monster_id = monster_owner.get_instance_id()
     monster = monster_owner.get_node("Sprite")
-    add_child(monster_owner)
-    monster_owner.setup_navigation(navigation_map)
-    info.text = "MONSTER AI ARENA | MAP %d | M switch | 1-9 / 0: %s | WASD move | T down | Y revive | U ghost | N normal" % [active_map + 1, monster_data[index].name]
+    _update_info()
+
+func _update_info() -> void:
+    info.text = "SET 1 MOBS | MAP %d | M switch | 1-9 / 0: %s | %s\nWASD move | T down | Y revive | U ghost | N normal" % [active_map + 1, monster_data[selected_monster].name, _pursuit_status()]

@@ -5,9 +5,18 @@ This is the Dark Bebu RPG Godot runtime. The companion asset workspace is at C:/
 ## Before editing
 
 1. Open [Architecture and file map](docs/architecture.md). Find the owner for the requested change and trace its live entry scene, script, and data. Reuse the owning catalog, controller, or UI component when it already covers the responsibility.
-2. Check callers before moving or renaming a file. Search scenes, scripts, manifests, exports, and fixtures for both its path and Godot UID. Some live controllers and scenes carry a QA suffix. Follow the registered paths and runtime callers. Before moving scene files on disk, close every affected scene tab in Godot and verify the old paths are absent from the open tabs.
-3. Preserve existing class and species IDs, LAN authority, and save formats unless the task requires a compatibility change. Keep scope local and update the owner map when a responsibility moves or a new runtime entry point is added.
-4. Run the closest fixture and the relevant suite from [Testing and release](docs/testing-and-release.md). Record actual failures and any unverified behavior.
+2. For a bug, reproduce it through the reported entry point when feasible. Capture the error and identify which scene, script, data, or runtime state produces it. Use a fresh run from disk when editor state or script reload may affect the result.
+3. Check callers before moving or renaming a file. Search scenes, scripts, manifests, exports, and fixtures for both its path and Godot UID. Some live controllers and scenes carry a QA suffix. Follow the registered paths and runtime callers. Before moving scene files on disk, close every affected scene tab in Godot and verify the old paths are absent from the open tabs.
+
+## Implementation and verification
+
+Fix the cause in the component that owns the behavior. If the defect comes from a shared contract, scene structure, or lifecycle, correct that structure and update its affected callers. Give investigation, implementation, and testing the time they need. Reserve temporary workarounds for explicitly requested mitigations.
+
+For the current character QA pass, implement confirmed sizing, lighting, and effect-placement corrections in Godot as you work through the queue. Keep the companion source art intact. When the user approves an already prepared sprite set, apply its verified exact bytes and update the selection record.
+
+Preserve existing class and species IDs, LAN authority, and save formats unless the task requires a compatibility change. Update the owner map when a responsibility moves or a new runtime entry point is added.
+
+Verify the original user flow and affected callers. Run the closest regression fixture and the relevant suites from [Testing and release](docs/testing-and-release.md#verifying-a-fix). Use a rendered run when the issue depends on on-screen behavior. Report actual failures and any unverified behavior.
 
 ## Component migration record
 
